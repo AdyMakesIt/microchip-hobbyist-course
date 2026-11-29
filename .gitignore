@@ -37,3 +37,6 @@ _autosave-*
 
 # Working directory for iterative changes (never pushed)
 working/
+/extracted_mods
+/memory
+test_noisy.py
