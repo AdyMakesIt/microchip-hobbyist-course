@@ -60,11 +60,11 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 6,lab stock,"LED, 5 mm, red","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",9,,https://www.aliexpress.com/wholesale?SearchText=5mm+red+LED+assortment+100
 6,lab stock,Resistor 330 Ω,LED resistor at 3.3 V,9,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
 6,lab stock,Resistor 10 kΩ,reset and button pull-ups,2,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
-6,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,4,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
+6,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,3,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 6,lab stock,"Capacitor 10 µF, ceramic",low-ESR core-regulator capacitor,1,,https://www.aliexpress.com/wholesale?SearchText=10uF+ceramic+capacitor
-6,lab stock,"Push button, 6 mm",4-leg tact switch,2,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
-6,lab stock,"Jumper wires, male-to-male",assorted lengths,40,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
-6,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
+6,lab stock,"Push button, 6 mm",4-leg tact switch,1,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
+6,lab stock,"Jumper wires, male-to-male",assorted lengths,32,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+6,lab stock,"Dupont leads, female-to-male",programmer leads,4,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 7,sample (free),MCP23S17-E/SP,16-bit SPI I/O expander,3,SPDIP-28,https://www.microchip.com/en-us/product/MCP23S17
 7,sample (free),MCP23008-E/P,8-bit I2C I/O expander,3,PDIP-18,https://www.microchip.com/en-us/product/MCP23008
 7,lab stock,"LED, 5 mm, red","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",16,,https://www.aliexpress.com/wholesale?SearchText=5mm+red+LED+assortment+100

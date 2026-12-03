@@ -1,0 +1,30 @@
+Reference,Value / part,Type,Suggested KiCad footprint (check it matches your part),Added in build
+J1,PICkit 3 ICSP,connector,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,1
+U1,PIC24FJ64GA002-I/SP,IC,Package_DIP:DIP-28_W7.62mm,1
+U2,25LC1024-I/P (EEPROM),IC,Package_DIP:DIP-8_W7.62mm,1
+U3,23LC1024-I/P (SRAM),IC,Package_DIP:DIP-8_W7.62mm,2
+C1,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C2,10uF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C3,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C4,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
+D1,red,LED,LED_THT:LED_D5.0mm,1
+D2,red,LED,LED_THT:LED_D5.0mm,1
+D3,red,LED,LED_THT:LED_D5.0mm,1
+D4,red,LED,LED_THT:LED_D5.0mm,1
+D5,red,LED,LED_THT:LED_D5.0mm,1
+D6,red,LED,LED_THT:LED_D5.0mm,1
+D7,red,LED,LED_THT:LED_D5.0mm,1
+D8,red,LED,LED_THT:LED_D5.0mm,1
+D9,red,LED,LED_THT:LED_D5.0mm,1
+R1,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R2,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R3,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R4,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R5,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R6,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R7,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R8,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R9,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R10,330 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R11,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+SW1,VIEW,push button,Button_Switch_THT:SW_PUSH_6mm,3

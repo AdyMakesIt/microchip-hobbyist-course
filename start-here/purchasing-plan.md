@@ -150,7 +150,7 @@ Order the next month's chips **about four weeks ahead**. Order three of each. Al
 |     [3](../month-03-analogue-in-out/README.md)     | MCP3008-I/P, MCP4822-E/P            | LED ×10, Resistor 680 Ω ×9, Resistor 1 kΩ ×1, Resistor 10 kΩ ×1, Capacitor 100 nF ×4, Potentiometer 10 kΩ ×1, Jumper wires ×34, Dupont leads ×4                                                                                                           | nothing new                                                                                            |
 |      [4](../month-04-binary-clock/README.md)       | PIC16F18446-I/P, MCP7940N-I/P       | LED ×8, Resistor 680 Ω ×8, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×1, Capacitor 10 pF ×2, Capacitor 100 nF ×2, Push button ×1, Crystal ×1, Jumper wires ×17, Dupont leads ×4                                                                                  | Crystal (round A)                                                                                      |
 | [5](../month-05-sixteen-bit-and-memory/README.md)  | PIC24FJ64GA002-I/SP, 24LC512-I/P    | LED ×9, Resistor 330 Ω ×9, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×2, Capacitor 100 nF ×2, Capacitor 10 µF ×1, Push button ×1, Jumper wires ×24, Dupont leads ×4                                                                                              | nothing new                                                                                            |
-|                         6                          | 25LC1024-I/P, 23LC1024-I/P          | LED ×9, Resistor 330 Ω ×9, Resistor 10 kΩ ×2, Capacitor 100 nF ×4, Capacitor 10 µF ×1, Push button ×2, Jumper wires ×40, Dupont leads ×5                                                                                                                  | nothing new                                                                                            |
+|       [6](../month-06-spi-memory/README.md)        | 25LC1024-I/P, 23LC1024-I/P          | LED ×9, Resistor 330 Ω ×9, Resistor 10 kΩ ×2, Capacitor 100 nF ×3, Capacitor 10 µF ×1, Push button ×1, Jumper wires ×32, Dupont leads ×4                                                                                                                  | nothing new                                                                                            |
 |                         7                          | MCP23S17-E/SP, MCP23008-E/P         | LED ×16, Resistor 680 Ω ×16, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×2, Capacitor 100 nF ×4, Push button ×2, Keypad ×1, Jumper wires ×45, Dupont leads ×5                                                                                                     | Keypad (round B)                                                                                       |
 |                         8                          | MCP2221A-I/P, PIC16F1454-I/P        | LED ×4, Resistor 680 Ω ×4, Resistor 10 kΩ ×1, Capacitor 100 nF ×3, Capacitor 1 µF ×2, Push button ×1, USB socket breakout board ×1, Jumper wires ×30, Dupont leads ×5                                                                                     | USB socket breakout board (round B)                                                                    |
 |                         9                          | MCP9700A-E/TO, TC74A0-5.0VAT        | LED ×8, Resistor 680 Ω ×8, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×2, Capacitor 100 nF ×3, Capacitor 1 µF ×2, Push button ×1, Jumper wires ×40, Dupont leads ×5                                                                                               | nothing new                                                                                            |
@@ -186,11 +186,11 @@ Order the next month's chips **about four weeks ahead**. Order three of each. Al
 | Resistor 0.1 Ω, 1 W             |   Month 21   |            1             |         2         |               1               |
 | Capacitor 10 pF, ceramic        |   Month 4    |            2             |         4         |               6               |
 | Capacitor 22 pF, ceramic        |   Month 1    |            4             |         6         |               8               |
-| Capacitor 100 nF, ceramic       |   Month 1    |            6             |         8         |              78               |
+| Capacitor 100 nF, ceramic       |   Month 1    |            6             |         8         |              77               |
 | Capacitor 1 µF, ceramic         |   Month 8    |            2             |         4         |               6               |
 | Capacitor 10 µF, ceramic        |   Month 5    |            2             |         4         |               9               |
 | Capacitor 100 µF, electrolytic  |   Month 14   |            1             |         3         |               3               |
-| Push button, 6 mm               |   Month 1    |            3             |         5         |              34               |
+| Push button, 6 mm               |   Month 1    |            3             |         5         |              33               |
 | Potentiometer 10 kΩ, linear     |   Month 3    |            2             |         4         |              11               |
 | Piezo disc, passive             |   Month 2    |            1             |         3         |               1               |
 | LDR (light-dependent resistor)  |   Month 10   |            1             |         2         |               2               |
@@ -206,8 +206,8 @@ Order the next month's chips **about four weeks ahead**. Order three of each. Al
 | Keypad, 4×4 membrane (optional) |   Month 7    |            1             |         2         |               1               |
 | CR2032 cell and holder          |   Month 19   |            1             |         2         |               2               |
 | Second breadboard               |   Month 20   |            1             |         3         |               1               |
-| Jumper wires, male-to-male      |   Month 1    |            60            |        75         |              871              |
-| Dupont leads, female-to-male    |   Month 1    |            9             |        12         |              120              |
+| Jumper wires, male-to-male      |   Month 1    |            60            |        75         |              863              |
+| Dupont leads, female-to-male    |   Month 1    |            9             |        12         |              119              |
 
 ## 6. Keeping every project built
 

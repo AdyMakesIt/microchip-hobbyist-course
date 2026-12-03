@@ -3,12 +3,15 @@ from .month_02 import month_02, MONTH_02_BUILDS
 from .month_03 import month_03, MONTH_03_BUILDS
 from .month_04 import month_04, MONTH_04_BUILDS
 from .month_05 import month_05, MONTH_05_BUILDS
+from .month_06 import month_06, MONTH_06_BUILDS
 
 __all__ = [
     "month_01", "month_01_avr", "month_01_isp",
     "month_02", "month_03", "month_04", "month_05",
+    "month_06",
     "MONTH_01_PIC_BUILDS", "MONTH_01_AVR_BUILDS", "MONTH_01_ISP_BUILDS",
     "MONTH_02_BUILDS", "MONTH_03_BUILDS", "MONTH_04_BUILDS", "MONTH_05_BUILDS",
+    "MONTH_06_BUILDS",
     "CIRCUITS",
 ]
 
@@ -124,5 +127,21 @@ CIRCUITS = [
         "pages": ["month-05-build-1-blink.md", "month-05-build-2-eeprom-hello.md", "month-05-build-3-boot-counter.md"],
         "tools": "MPLAB X v6.20, XC16, PICkit 3, multimeter",
         "assumptions": [1, 2, 10],
+    },
+    {
+        "id": "month_06",
+        "month": 6,
+        "folder": "month-06-spi-memory",
+        "prefix": "month-06",
+        "img_prefix": "month-06-build",
+        "title": "Month 6",
+        "hw_title": "Month 6",
+        "builds": MONTH_06_BUILDS,
+        "fn": month_06,
+        "sheet_file": "month-06-bench",
+        "sheet_title": "Month 6 (PIC24FJ64GA002 + 25LC1024 + 23LC1024)",
+        "pages": ["month-06-build-1-hello-spi.md", "month-06-build-2-sram.md", "month-06-build-3-fast-slow.md"],
+        "tools": "MPLAB X v6.20, XC16, PICkit 3, multimeter",
+        "assumptions": [1, 2, 11],
     },
 ]
