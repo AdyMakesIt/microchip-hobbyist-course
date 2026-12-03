@@ -25,12 +25,12 @@ only make a constant buzz with this program.
 <!-- placement:4 -->
 | Step | Part               | Pin(s) | Where it goes                                                     | Notes                                                                                                  |
 | ---: | ------------------ | :----: | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-|    1 | SW2 push button    |   –    | straddling the centre channel with legs in **26e, 28e, 26f, 28f** | only the diagonal legs (26e and 28f) are wired; keep strips 28e and 26f empty. Works either way round. |
-|    2 | jumper wire        |   –    | **26a** → top **blue** rail (−), near column 26                   | ground (black)                                                                                         |
-|    3 | jumper wire        |  U2:2  | **28h** → **31h**                                                 | signal GPB1 (any colour)                                                                               |
-|    4 | jumper wire        | U1:22  | **21c** → **55a**                                                 | signal RD3 (any colour)                                                                                |
-|    5 | R14 100 Ω resistor |   –    | **55d** and **55g**                                               | either way round                                                                                       |
-|    6 | BZ1 piezo          |   –    | **55h** and bottom **blue** rail (−), near column 55              | a bare piezo disc has no polarity                                                                      |
+|    1 | SW2 push button    |   –    | straddling the centre channel with legs in **55e, 57e, 55f, 57f** | only the diagonal legs (55e and 57f) are wired; keep strips 57e and 55f empty. Works either way round. |
+|    2 | jumper wire        |   –    | **55a** → top **blue** rail (−), near column 55                   | ground (black)                                                                                         |
+|    3 | jumper wire        |  U2:2  | **57g** → **31h**                                                 | signal GPB1 (any colour)                                                                               |
+|    4 | jumper wire        | U1:22  | **26c** → **58a**                                                 | signal RD3 (any colour)                                                                                |
+|    5 | R14 100 Ω resistor |   –    | **58d** and **58g**                                               | either way round                                                                                       |
+|    6 | BZ1 piezo          |   –    | **58h** and bottom **blue** rail (−), near column 58              | a bare piezo disc has no polarity                                                                      |
 <!-- /placement -->
 
 Same circuit as a connection list:

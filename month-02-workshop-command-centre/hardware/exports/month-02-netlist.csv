@@ -1,5 +1,5 @@
 Net,Pins on this net
-+5V,C1.1; C2.1; C3.1; J1.2 (VDD); R1.2; R3.2; R4.2; R5.2; U1.11 (VDD); U1.32 (VDD); U2.9 (VDD)
++5V,C1.1; C2.1; C3.1; R1.2; R3.2; R4.2; R5.2; U1.11 (VDD); U1.32 (VDD); U2.9 (VDD)
 GND,BZ1.2; C1.2; C2.2; C3.2; D1.K; D2.K; D3.K; D4.K; D5.K; D6.K; D7.K; D8.K; D9.K; J1.3 (VSS); SW1.2; SW2.2; U1.12 (VSS); U1.31 (VSS); U2.10 (VSS); U2.15 (A0); U2.16 (A1); U2.17 (A2)
 (unnamed) BZ1.1/R14.2,BZ1.1; R14.2
 (unnamed) D1.A/R2.2,D1.A; R2.2

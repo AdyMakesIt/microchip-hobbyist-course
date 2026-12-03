@@ -56,8 +56,8 @@ The MCP23017 is a *skinny* chip: it goes across the centre channel in rows **e**
 |    2 | jumper wire        |     U2:9      | **38h** → bottom **red** rail (+), near column 38                                                                                                            | +5 V power (red)                                                                       |
 |    3 | jumper wire        |     U2:10     | **39h** → bottom **blue** rail (−), near column 39                                                                                                           | ground (black)                                                                         |
 |    4 | C3 100nF capacitor | U2:9 / U2:10  | **38g** and **39g**                                                                                                                                          | ceramic: either way round; keep the legs short                                         |
-|    5 | jumper wire        | U1:18 / U2:12 | **20i** → **41g**                                                                                                                                            | signal SCL (any colour)                                                                |
-|    6 | jumper wire        | U1:23 / U2:13 | **20c** → **42g**                                                                                                                                            | signal SDA (any colour)                                                                |
+|    5 | jumper wire        | U1:18 / U2:12 | **25i** → **41g**                                                                                                                                            | signal SCL (any colour)                                                                |
+|    6 | jumper wire        | U1:23 / U2:13 | **25c** → **42g**                                                                                                                                            | signal SDA (any colour)                                                                |
 |    7 | R3 4.7 kΩ resistor |     U2:12     | **41i** and bottom **red** rail (+), near column 41                                                                                                          | either way round                                                                       |
 |    8 | R4 4.7 kΩ resistor |     U2:13     | **42i** and bottom **red** rail (+), near column 42                                                                                                          | either way round                                                                       |
 |    9 | jumper wire        |     U2:17     | **41b** → top **blue** rail (−), near column 41                                                                                                              | ground (black)                                                                         |
@@ -82,7 +82,7 @@ Same circuit as a connection list:
 | U2 pin **13** (SDA)       | net **SDA**                                                 |
 | U2 pin **9** (VDD)        | **+5 V**                                                    |
 | U2 pin **10** (VSS)       | **GND**                                                     |
-| net **+5V**               | C3 100nF → **GND**                                          |
+| U2 pin **9** (VDD)        | C3 100nF → U2 pin **10** (VSS)                              |
 | U2 pin **15** (A0)        | **GND**                                                     |
 | U2 pin **16** (A1)        | **GND**                                                     |
 | U2 pin **17** (A2)        | **GND**                                                     |

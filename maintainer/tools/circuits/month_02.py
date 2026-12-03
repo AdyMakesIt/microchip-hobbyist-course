@@ -62,8 +62,10 @@ def month_02():
     b.two("R1", "8i", "BP8", 1); b.lead("J1", 1, "8j", 1, "MCLR")
     b.lead("J1", 3, "TN6", 1, "VSS")
     b.lead("J1", 4, "8c", 1, "PGD"); b.lead("J1", 5, "9c", 1, "PGC")
-    # heartbeat LED unit at column 53 - pin 19 (RD0) is 26h
-    b.wire("26i", "53a", 1, "RD0"); b.two("R2", "53d", "53g", 1); b.two("D1", "53h", "BN53", 1)
+    # heartbeat LED unit at column 28 - pin 19 (RD0) is 26h
+    # column 28 is the gap between U1 (ends at 27) and U2 (starts at 30), so the unit
+    # does not sit under the body of SW1 (legs at 52 and 54, body over 52-54).
+    b.wire("26i", "28a", 1, "RD0"); b.two("R2", "28d", "28g", 1); b.two("D1", "28h", "BN28", 1)
     # ---- build 2: MCP23017 (c0=30: pin1 col30 ... pin14 col43; top: pin28 col30 ... pin15 col43)
     b.wire("38h", "BP38", 2, "+5V"); b.wire("39h", "BN39", 2, "GND"); b.two("C3", "38g", "39g", 2)
     b.wire("25i", "41g", 2, "SCL"); b.wire("25c", "42g", 2, "SDA")     # pin 18 RC3, pin 23 RC4
