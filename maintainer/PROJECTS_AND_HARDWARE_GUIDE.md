@@ -39,6 +39,7 @@ Generated. Edit `code/…/main.c` (or the `.ino`), then run `python3 maintainer/
 
 * **Version:** use a current KiCad (7 or newer) and say which in the project's notes.
 * **Where:** `hardware/kicad/` in each month, named `<month-folder>.kicad_pro` / `.kicad_sch` (see the `README.md` there). One project per month.
+* **A KiCad project may live in its own subfolder** (KiCad creates one when you open a project from a different location). Month 1's AVR schematic is in `hardware/kicad/month-01-avr-electronic-dice/`. `make_hardware.py` lists every schematic it finds under `hardware/kicad/` in that month's `README.md`, and `make_projects.py` counts them in `PROJECT_STATUS.md`, so a subfolder is visible rather than hidden. Keep KiCad backups (`*-backups/`) out of the listing by leaving them named as KiCad creates them.
 * **Start from the exports:** `hardware/exports/*-bom.csv` lists every part with a *suggested* KiCad footprint, and `*-netlist.csv` lists every net with its pins. Use them to draw the schematic and then to check it against the verified circuit.
 * **Libraries:** use KiCad's standard libraries where possible. If you create a symbol or footprint, keep the library in the month's `hardware/kicad/` folder so the project opens anywhere.
 * **Also commit** a PDF of the schematic (`<name>-schematic.pdf`) so people can read it without KiCad.
