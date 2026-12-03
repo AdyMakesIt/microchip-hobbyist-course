@@ -46,7 +46,7 @@ Answer = (the two bits B9 and B8) × 256 + byte 3. That is a number from 0 to 10
 
 ![Breadboard layout for build 1](images/month-03-build-1-breadboard.svg)
 
-(Sharper [SVG](images/month-03-build-1-breadboard.svg).) Power OFF. The PIC18F47K42 is a *wide* chip: rows **d** and **h**, as in Month 2. The MCP3008 is *skinny*: rows **e** and **f**.
+Power OFF. The PIC18F47K42 is a *wide* chip: rows **d** and **h**, as in Month 2. The MCP3008 is *skinny*: rows **e** and **f**.
 
 <!-- placement:1 -->
 | Step | Part                                |    Pin(s)     | Where it goes                                                                                                                                              | Notes                                                                                                                                                                      |

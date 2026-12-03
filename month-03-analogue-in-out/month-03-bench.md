@@ -94,7 +94,7 @@ These were written from datasheets and published examples, not from a real build
 
 |  #  | Assumption                                                                                                                                                                                                                                               | Confirmed? |
 | :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins                      |    [ ]     |
+|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, 25LC1024, 23LC1024, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins  |    [ ]     |
 |  8  | Month 3: MCP3008 pin table and the 3-byte read; the MCP4822 gain-2x setting gives 1 mV per step; the loop-back test limits (readings rise by at least 60 counts per step; 3.5 V reads 600 to 850 counts) are loose enough for a real 4.5 to 5.5 V supply |    [ ]     |
 
 ## Summary

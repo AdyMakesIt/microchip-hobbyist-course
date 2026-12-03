@@ -1,6 +1,6 @@
 # MPLAB X projects
 
-Complete MPLAB X projects for this month's PIC builds: **device None**, **compiler XC8**, tool **PICkit 3**.
+Complete MPLAB X projects for this month's PIC builds: **device PIC18F47K42**, **compiler XC8**, tool **PICkit 3**.
 
 Each project is a folder ending in `.X`. Open it with **File → Open Project** in MPLAB X. A project is added here only **after** its build has compiled and run on a real board.
 

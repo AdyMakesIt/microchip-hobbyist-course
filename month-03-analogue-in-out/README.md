@@ -72,9 +72,10 @@ Everything from Month 2. Nothing else.
 month-03-analogue-in-out/
   README.md                          this page
   month-03-build-1-adc-bar-graph.md ... month-03-build-3-loopback.md
+  month-03-bench.md                    printable validation sheet
   images/                            schematic + breadboard picture for every build
   projects/              ready-to-open projects (see projects/README.md)
-  hardware/              KiCad schematic, parts list and connection list
+  hardware/              KiCad folder, parts list and connection list
   code/
     month-03-build-1-adc-bar-graph/main.c     one complete file per build
     month-03-build-2-dac/main.c
