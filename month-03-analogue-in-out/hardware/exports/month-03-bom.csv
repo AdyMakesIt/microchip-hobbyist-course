@@ -1,5 +1,5 @@
 Reference,Value / part,Type,Suggested KiCad footprint (check it matches your part),Added in build
-J1,PICkit 3 ICSP,connector,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,1
+J1,PICkit 3 ICSP,connector,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,1
 U1,PIC18F47K42-I/P,IC,Package_DIP:DIP-40_W15.24mm,1
 U2,MCP3008-I/P,IC,Package_DIP:DIP-16_W7.62mm,1
 U3,MCP4822-E/P,IC,Package_DIP:DIP-8_W7.62mm,2

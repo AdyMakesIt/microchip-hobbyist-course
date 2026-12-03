@@ -21,7 +21,7 @@ A single wire from **DAC output A (MCP4822 pin 8)** to **ADC channel 1 (MCP3008 
 <!-- placement:3 -->
 | Step | Part        |   Pin(s)    | Where it goes     | Notes                     |
 | ---: | ----------- | :---------: | ----------------- | ------------------------- |
-|    1 | jumper wire | U3:8 / U2:2 | **36b** → **27h** | signal DAC A (any colour) |
+|    1 | jumper wire | U3:8 / U2:2 | **40b** → **31h** | signal DAC A (any colour) |
 <!-- /placement -->
 
 Same circuit as a connection list:

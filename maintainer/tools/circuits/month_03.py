@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Circuit definitions for Month 3: schematic chains + breadboard holes."""
 from mhc_draw import Circuit, Board
-from ._helpers import _picks, _unit, _rail_bridges
+from ._helpers import _picks, _unit
 
 # ---------------------------------------------------------------------------------
 # MONTH 3 - analogue in, analogue out (PIC18F47K42 + MCP3008 + MCP4822, SPI by hand)
@@ -54,25 +54,25 @@ def month_03():
     c.chain(("U2", 2), ["NET:DACA"], 3)
 
     b = Board(c)
-    b.ic("U1", 3, 1); b.ic("U2", 26, 1); b.ic("U3", 36, 2)
-    _rail_bridges(b, 1)
-    b.wire("13j", "BP13", 1, "+5V"); b.wire("14j", "BN14", 1, "GND"); b.two("C1", "13i", "14i", 1)
-    b.wire("11a", "TP11", 1, "+5V"); b.wire("12a", "TN12", 1, "GND"); b.two("C2", "11b", "12b", 1)
-    b.two("R1", "3i", "BP3", 1); b.lead("J1", 1, "3j", 1, "MCLR")
-    b.lead("J1", 3, "TN6", 1, "VSS"); b.lead("J1", 4, "3c", 1, "PGD"); b.lead("J1", 5, "4c", 1, "PGC")
-    _unit(b, "10b", 51, "R2", "D1", 1, "RB0")
-    for i, ph in enumerate(("21i", "22i", "22b", "21b", "16b", "15b", "14b", "13b")):
-        _unit(b, ph, 42 + i, f"R{3+i}", f"D{2+i}", 1, f"RD{i}")
+    b.mb102(build=1, col=1, voltage="5 V")      # board supply, plugged on at columns 1-3
+    b.ic("U1", 8, 1); b.ic("U2", 30, 1); b.ic("U3", 40, 2)
+    b.wire("18j", "BP18", 1, "+5V"); b.wire("19j", "BN19", 1, "GND"); b.two("C1", "18i", "19i", 1)
+    b.wire("16a", "TP16", 1, "+5V"); b.wire("17a", "TN17", 1, "GND"); b.two("C2", "16b", "17b", 1)
+    b.two("R1", "8i", "BP8", 1); b.lead("J1", 1, "8j", 1, "MCLR")
+    b.lead("J1", 3, "TN6", 1, "VSS"); b.lead("J1", 4, "8c", 1, "PGD"); b.lead("J1", 5, "9c", 1, "PGC")
+    _unit(b, "15b", 52, "R2", "D1", 1, "RB0")
+    for i, ph in enumerate(("26i", "27i", "27b", "26b", "21b", "20b", "19b", "18b")):
+        _unit(b, ph, 44 + i, f"R{3+i}", f"D{2+i}", 1, f"RD{i}")
     # SPI wires (build 1: to the ADC)
-    b.wire("17i", "29c", 1, "SCK"); b.wire("18i", "31c", 1, "MOSI"); b.wire("30b", "19i", 1, "MISO"); b.wire("32b", "20i", 1, "CS")
-    b.wire("26b", "TP26", 1, "+5V"); b.wire("27b", "TP27", 1, "+5V"); b.wire("28b", "TN28", 1, "GND"); b.wire("33b", "TN33", 1, "GND")
-    b.two("C3", "26c", "28c", 1)
-    b.wire("32g", "BP32", 1, "+5V"); b.wire("33g", "BN33", 1, "GND")
-    b.pot("RV1", "55c", "56c", "57c", 1); b.wire("55a", "TP55", 1, "+5V"); b.wire("57a", "TN57", 1, "GND"); b.wire("56b", "26h", 1, "AIN0")
+    b.wire("22i", "33c", 1, "SCK"); b.wire("23i", "35c", 1, "MOSI"); b.wire("34b", "24i", 1, "MISO"); b.wire("36b", "25i", 1, "CS")
+    b.wire("30b", "TP30", 1, "+5V"); b.wire("31b", "TP31", 1, "+5V"); b.wire("32b", "TN32", 1, "GND"); b.wire("37b", "TN37", 1, "GND")
+    b.two("C3", "30c", "32c", 1)
+    b.wire("36g", "BP36", 1, "+5V"); b.wire("37g", "BN37", 1, "GND")
+    b.pot("RV1", "55c", "56c", "57c", 1); b.wire("55a", "TP55", 1, "+5V"); b.wire("57a", "TN57", 1, "GND"); b.wire("56b", "30h", 1, "AIN0")
     # build 2: the DAC
-    b.wire("36h", "BP36", 2, "+5V"); b.two("C4", "36i", "BN36", 2); b.wire("37b", "TN37", 2, "GND"); b.wire("39b", "TN39", 2, "GND")
-    b.wire("37h", "20c", 2, "CS DAC"); b.wire("38i", "29d", 2, "SCK"); b.wire("39g", "31d", 2, "MOSI")
-    _unit(b, "38b", 53, "R11", "D10", 2, "VOUTB")
+    b.wire("40h", "BP40", 2, "+5V"); b.two("C4", "40i", "BN40", 2); b.wire("41b", "TN41", 2, "GND"); b.wire("43b", "TN43", 2, "GND")
+    b.wire("41h", "25c", 2, "CS DAC"); b.wire("42i", "33d", 2, "SCK"); b.wire("43g", "35d", 2, "MOSI")
+    _unit(b, "42b", 54, "R11", "D10", 2, "VOUTB")
     # build 3: loopback
-    b.wire("36b", "27h", 3, "DAC A")
+    b.wire("40b", "31h", 3, "DAC A")
     return c, b
