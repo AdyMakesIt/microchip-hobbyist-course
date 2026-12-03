@@ -21,9 +21,9 @@
 <!-- placement:3 -->
 | Step | Part               | Pin(s) | Where it goes                                                 | Notes                                                                                              |
 | ---: | ------------------ | :----: | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-|    1 | SW1 push button    |   –    | straddling the centre channel with legs in **3e, 5e, 3f, 5f** | only the diagonal legs (3e and 5f) are wired; keep strips 5e and 3f empty. Works either way round. |
-|    2 | jumper wire        |   –    | **3a** → top **blue** rail (−), near column 3                 | ground (black)                                                                                     |
-|    3 | jumper wire        |  U1:3  | **5g** → **10h**                                              | signal RA1 (any colour)                                                                            |
+|    1 | SW1 push button    |   –    | straddling the centre channel with legs in **4e, 6e, 4f, 6f** | only the diagonal legs (4e and 6f) are wired; keep strips 6e and 4f empty. Works either way round. |
+|    2 | jumper wire        |   –    | **4a** → top **blue** rail (−), near column 4                 | ground (black)                                                                                     |
+|    3 | jumper wire        |  U1:3  | **6g** → **10h**                                              | signal RA1 (any colour)                                                                            |
 |    4 | R13 10 kΩ resistor |  U1:3  | **10i** and bottom **red** rail (+), near column 10           | either way round                                                                                   |
 <!-- /placement -->
 

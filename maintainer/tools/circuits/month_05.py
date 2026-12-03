@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Circuit definitions for Month 5: schematic chains + breadboard holes."""
 from mhc_draw import Circuit, Board
-from ._helpers import _picks, _unit, _rail_bridges
+from ._helpers import _picks, _unit
 
 # ---------------------------------------------------------------------------------
 # MONTH 5 - a 16-bit chip at 3.3 V (PIC24FJ64GA002 + 24LC512)
@@ -40,8 +40,8 @@ def month_05():
     c.chain(("U1", 3), ["NET:BTN"], 3); c.chain(("NET", "BTN"), ["R:R13:10k", "+5V"], 3); c.chain(("NET", "BTN"), ["SW:SW1:ADD", "GND"], 3)
 
     b = Board(c)
+    b.mb102(build=1, col=1, voltage="3.3 V")   # board supply, plugged on at columns 1-3
     b.ic("U1", 8, 1); b.ic("U2", 41, 2)
-    _rail_bridges(b, 1)
     b.wire("20j", "BP20", 1, "+5V"); b.two("C1", "20i", "BN20", 1); b.wire("15j", "BN15", 1, "GND")
     b.wire("17b", "TN17", 1, "GND"); b.two("C2", "16b", "TN16", 1)
     b.wire("8b", "TP8", 1, "+5V"); b.wire("9b", "TN9", 1, "GND")
@@ -55,5 +55,5 @@ def month_05():
     b.wire("44h", "BN44", 2, "GND"); b.wire("42b", "TN42", 2, "GND"); b.wire("41b", "TP41", 2, "+5V"); b.two("C3", "41c", "TN41", 2)
     b.wire("19b", "43b", 2, "SCL"); b.wire("18c", "44c", 2, "SDA"); b.two("R3", "43c", "TP43", 2); b.two("R4", "44d", "TP44", 2)
     # build 3
-    b.switch("SW1", 3, 3); b.wire("3a", "TN3", 3, "GND"); b.wire("5g", "10h", 3, "RA1"); b.two("R13", "10i", "BP10", 3)
+    b.switch("SW1", 4, 3); b.wire("4a", "TN4", 3, "GND"); b.wire("6g", "10h", 3, "RA1"); b.two("R13", "10i", "BP10", 3)
     return c, b

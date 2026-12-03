@@ -83,7 +83,7 @@ Same circuit as a connection list:
 | U2 pin **4** (VSS)        | **GND**                                                      |
 | U2 pin **7** (WP)         | **GND**                                                      |
 | U2 pin **8** (VCC)        | **+3.3 V**                                                   |
-| net **+5V**               | C3 100nF → **GND**                                           |
+| U2 pin **8** (VCC)        | C3 100nF → **GND**                                           |
 | U2 pin **5** (SDA)        | net **SDA**                                                  |
 | U2 pin **6** (SCL)        | net **SCL**                                                  |
 | net **SCL**               | R3 4.7 kΩ → **+3.3 V**                                       |

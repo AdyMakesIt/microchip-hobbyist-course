@@ -46,8 +46,8 @@ Nothing here has been run on a real bench yet. If something does not work, that 
 | Ceramic capacitor                                        | 10uF             |        1 |            2 |
 | LED, 5 mm                                                | red              |        9 |           11 |
 | Push button (4-leg tact switch)                          | 6 mm             |        1 |            2 |
-| Jumper wires, solid or male-to-male                      | assorted lengths |       30 |           36 |
-| Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        5 |            6 |
+| Jumper wires, solid or male-to-male                      | assorted lengths |       24 |           30 |
+| Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        4 |            5 |
 <!-- /bom -->
 
 **One part needs care:** the **10 µF capacitor on pin 20 (VCAP)**. The chip has a small internal regulator that makes its 2.5 V core supply, and that regulator needs a capacitor to be stable.
