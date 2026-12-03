@@ -424,6 +424,8 @@ for entry in CIRCUITS:
 
 * Image names come from `entry["img_prefix"]`, for example `month-01-isp-build-2-breadboard.svg`.
 * Files go to `<entry["folder"]>/images/`.
+* The breadboard drawing prints **reference designators only** (`R5`, `C1`, `Y1`). Values stay on the
+  schematic and in the build tables, so the board stays readable at the size the pages show it.
 * `--no-png` skips the Node/`sharp` step (SVG only, much faster).
 * The breadboard crop uses the columns of **all** items in the circuit, not just the current
   build, so every build of a month has the same framing. Moving a part can therefore widen the

@@ -629,8 +629,6 @@ class BBDraw:
         L = math.hypot(xb - xa, yb - ya) or 1
         ang = math.degrees(math.atan2(yb - ya, xb - xa))
         ref, k = it["ref"], it["kind"]
-        raw_val = self.b.c.parts[ref][1]
-        val_txt = pretty_ohms(raw_val) if (k == "R" and raw_val) else raw_val
 
         s = []
         if new:
@@ -645,16 +643,11 @@ class BBDraw:
                 f'<text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">{esc(ref)}</text>'
                 f'</g>'
             )
-            if val_txt:
-                vy = min(ya, yb) - 10 if abs(xa - xb) < 1 else my - 13
-                s.append(f'<text x="{mx}" y="{vy}" font-size="9" font-weight="600" fill="#222" text-anchor="middle">{esc(val_txt)}</text>')
 
         elif k == "LED":
             s.append(f'<circle cx="{mx}" cy="{my}" r="8.6" fill="#d32f2f" stroke="#7a1010"/>')
             s.append(f'<text x="{mx}" y="{my+3}" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">{esc(ref)}</text>')
             s.append(f'<text x="{xa+6}" y="{ya-4}" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>')
-            if val_txt:
-                s.append(f'<text x="{mx}" y="{my-14}" font-size="9" font-weight="600" fill="#222" text-anchor="middle">{esc(val_txt)}</text>')
 
         elif k == "XTAL":
             s.append(
@@ -665,21 +658,14 @@ class BBDraw:
                 f'<text x="0" y="3" font-size="7.5" font-weight="bold" fill="#222" text-anchor="middle">{esc(ref)}</text>'
                 f'</g>'
             )
-            if val_txt:
-                vy = min(ya, yb) - 14 if abs(xa - xb) < 1 else my - 15
-                s.append(f'<text x="{mx}" y="{vy}" font-size="9" font-weight="600" fill="#222" text-anchor="middle">{esc(val_txt)}</text>')
 
         elif k == "C":
             s.append(f'<ellipse cx="{mx}" cy="{my}" rx="9.5" ry="8.5" fill="#f2c94c" stroke="#8a6d00"/>')
             s.append(f'<text x="{mx}" y="{my+3}" font-size="8" font-weight="bold" fill="#3b2a00" text-anchor="middle">{esc(ref)}</text>')
-            if val_txt:
-                s.append(f'<text x="{mx}" y="{my-14}" font-size="9" font-weight="600" fill="#222" text-anchor="middle">{esc(val_txt)}</text>')
 
         else:  # piezo
             s.append(f'<circle cx="{mx}" cy="{my}" r="9" fill="#d4af37" stroke="#7a6310"/>')
             s.append(f'<text x="{mx}" y="{my+3}" font-size="8" font-weight="bold" fill="#4a3b00" text-anchor="middle">{esc(ref)}</text>')
-            if val_txt:
-                s.append(f'<text x="{mx}" y="{my-15}" font-size="9" font-weight="600" fill="#222" text-anchor="middle">{esc(val_txt)}</text>')
 
         for (x, y) in ((xa, ya), (xb, yb)):
             s.append(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#555"/>')
@@ -691,7 +677,7 @@ class BBDraw:
         if new: s.append(f'<rect x="{xa-13}" y="{ya-6}" width="{xb-xa+26}" height="{(yb-ya)+ (46 if ya < self.Y0 + 8*P else -46)}" rx="8" fill="#ffe34d" opacity=".6"/>' if False else f'<rect x="{xa-14}" y="{ya-48}" width="{xb-xa+28}" height="60" rx="8" fill="#ffe34d" opacity=".6"/>')
         s.append(f'<rect x="{xa-10}" y="{ya-42}" width="{xb-xa+20}" height="48" rx="6" fill="#2d6cdf" stroke="#12347a" stroke-width="1.5"/>')
         s.append(f'<circle cx="{xw}" cy="{ya-20}" r="14" fill="#cfd6e4" stroke="#12347a"/><line x1="{xw}" y1="{ya-20}" x2="{xw+8}" y2="{ya-28}" stroke="#12347a" stroke-width="2.5"/>')
-        s.append(f'<text x="{xw}" y="{ya-45}" font-size="9" fill="#12347a" text-anchor="middle">{esc(it["ref"])} {esc(pretty_ohms(self.b.c.parts[it["ref"]][1]))} pot</text>')
+        s.append(f'<text x="{xw}" y="{ya-45}" font-size="9" fill="#12347a" text-anchor="middle">{esc(it["ref"])} pot</text>')
         for (x, y, lab) in ((xa, ya, "end"), (xw, yw, "wiper"), (xb, yb, "end")):
             s.append(f'<circle cx="{x}" cy="{y}" r="2.8" fill="#555"/>')
         return "\n".join(s)
