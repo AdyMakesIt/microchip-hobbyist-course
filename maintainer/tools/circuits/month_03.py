@@ -10,7 +10,7 @@ MONTH_03_BUILDS = {1: "Build 1 - Read a knob (ADC bar graph)", 2: "Build 2 - Add
 
 def month_03():
     c = Circuit("Month 3")
-    _picks(c)
+    _picks(c, vdd=False)          # board is powered by the MB102: no PICkit VDD lead
     n1 = {1: "MCLR", 11: "VDD", 12: "VSS", 15: "RC0 (SCK)", 16: "RC1 (MOSI)", 17: "RC2 (MISO)", 18: "RC3 (CS ADC)",
           19: "RD0", 20: "RD1", 21: "RD2", 22: "RD3", 23: "RC4 (CS DAC)", 27: "RD4", 28: "RD5", 29: "RD6", 30: "RD7",
           31: "VSS", 32: "VDD", 33: "RB0 (heartbeat)", 39: "RB6/PGC", 40: "RB7/PGD"}
@@ -26,9 +26,9 @@ def month_03():
     for p in (11, 32): c.chain(("U1", p), ["+5V"], 1)
     for p in (12, 31): c.chain(("U1", p), ["GND"], 1)
     c.chain(("U1", 1), ["NET:MCLR"], 1); c.chain(("NET", "MCLR"), ["R:R1:10k", "+5V"], 1)
-    c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], 1); c.chain(("NET", "+5V"), ["C:C2:100nF", "GND"], 1)
+    c.decoupleIC(("U1", 11), ("U1", 12), "C:C1:100nF", 1); c.decoupleIC(("U1", 32), ("U1", 31), "C:C2:100nF", 1)
     c.chain(("U1", 40), ["NET:PGD"], 1); c.chain(("U1", 39), ["NET:PGC"], 1)
-    c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 2), ["+5V"], 1); c.chain(("J1", 3), ["GND"], 1)
+    c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
     c.chain(("U1", 33), ["R:R2:680R", "LED:D1:red", "GND"], 1)
     for i, p in enumerate((19, 20, 21, 22, 27, 28, 29, 30)):
@@ -37,7 +37,7 @@ def month_03():
     c.chain(("U1", 17), ["NET:MISO"], 1); c.chain(("U1", 18), ["NET:CS_ADC"], 1)
     for p in (15, 16): c.chain(("U2", p), ["+5V"], 1)
     for p in (9, 14): c.chain(("U2", p), ["GND"], 1)
-    c.chain(("NET", "+5V"), ["C:C3:100nF", "GND"], 1)
+    c.decoupleIC(("U2", 16), ("U2", 14), "C:C3:100nF", 1)
     c.chain(("U2", 13), ["NET:SCK"], 1); c.chain(("U2", 11), ["NET:MOSI"], 1)
     c.chain(("U2", 12), ["NET:MISO"], 1); c.chain(("U2", 10), ["NET:CS_ADC"], 1)
     c.chain(("U2", 7), ["+5V"], 1); c.chain(("U2", 8), ["GND"], 1)          # CH6 to 5 V, CH7 to GND: known values for the self-test
@@ -46,7 +46,7 @@ def month_03():
     # ---- build 2: the DAC
     c.chain(("U1", 23), ["NET:CS_DAC"], 2)
     c.chain(("U3", 1), ["+5V"], 2); c.chain(("U3", 7), ["GND"], 2); c.chain(("U3", 5), ["GND"], 2)
-    c.chain(("NET", "+5V"), ["C:C4:100nF", "GND"], 2)
+    c.decouple(("U3", 1), "C:C4:100nF", 2)
     c.chain(("U3", 2), ["NET:CS_DAC"], 2); c.chain(("U3", 3), ["NET:SCK"], 2); c.chain(("U3", 4), ["NET:MOSI"], 2)
     c.chain(("U3", 6), ["R:R11:1k", "LED:D10:red", "GND"], 2)
     c.chain(("U3", 8), ["NET:DACA"], 2)
@@ -59,7 +59,7 @@ def month_03():
     b.wire("13j", "BP13", 1, "+5V"); b.wire("14j", "BN14", 1, "GND"); b.two("C1", "13i", "14i", 1)
     b.wire("11a", "TP11", 1, "+5V"); b.wire("12a", "TN12", 1, "GND"); b.two("C2", "11b", "12b", 1)
     b.two("R1", "3i", "BP3", 1); b.lead("J1", 1, "3j", 1, "MCLR")
-    b.lead("J1", 2, "TP6", 1, "VDD"); b.lead("J1", 3, "TN6", 1, "VSS"); b.lead("J1", 4, "3c", 1, "PGD"); b.lead("J1", 5, "4c", 1, "PGC")
+    b.lead("J1", 3, "TN6", 1, "VSS"); b.lead("J1", 4, "3c", 1, "PGD"); b.lead("J1", 5, "4c", 1, "PGC")
     _unit(b, "10b", 51, "R2", "D1", 1, "RB0")
     for i, ph in enumerate(("21i", "22i", "22b", "21b", "16b", "15b", "14b", "13b")):
         _unit(b, ph, 42 + i, f"R{3+i}", f"D{2+i}", 1, f"RD{i}")

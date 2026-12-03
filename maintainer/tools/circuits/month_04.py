@@ -10,7 +10,7 @@ MONTH_04_BUILDS = {1: "Build 1 - Blink on a new chip", 2: "Build 2 - Meet the re
 
 def month_04():
     c = Circuit("Month 4")
-    _picks(c)
+    _picks(c, vdd=False)          # board is powered by the MB102: no PICkit VDD lead
     n1 = {1: "VDD", 4: "RA3 (MCLR)", 20: "VSS", 19: "RA0 (PGD)", 18: "RA1 (PGC)", 17: "RA2 (button)", 16: "RC0", 15: "RC1",
           14: "RC2", 7: "RC3", 6: "RC4", 5: "RC5", 8: "RC6", 9: "RC7", 13: "RB4 (SDA)", 11: "RB6 (SCL)"}
     c.ic("U1", "PIC16F18446-I/P", 20, "skinny", n1, at=(330, 40),
@@ -19,15 +19,15 @@ def month_04():
     c.ic("U2", "MCP7940N-I/P", 8, "skinny", n2, at=(330, 640), sides={p: "L" for p in (1, 2, 3, 4, 5, 6, 8)})
     # ---- build 1
     c.chain(("U1", 1), ["+5V"], 1); c.chain(("U1", 20), ["GND"], 1)
-    c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], 1)
+    c.decoupleIC(("U1", 1), ("U1", 20), "C:C1:100nF", 1)
     c.chain(("U1", 4), ["NET:MCLR"], 1); c.chain(("NET", "MCLR"), ["R:R1:10k", "+5V"], 1)
     c.chain(("U1", 19), ["NET:PGD"], 1); c.chain(("U1", 18), ["NET:PGC"], 1)
-    c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 2), ["+5V"], 1); c.chain(("J1", 3), ["GND"], 1)
+    c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
     c.chain(("U1", 16), ["R:R2:680R", "LED:D1:red", "GND"], 1)
     # ---- build 2: the clock chip and LEDs RC1..RC5
     c.chain(("U2", 8), ["+5V"], 2); c.chain(("U2", 4), ["GND"], 2); c.chain(("U2", 3), ["GND"], 2)
-    c.chain(("NET", "+5V"), ["C:C2:100nF", "GND"], 2)
+    c.decouple(("U2", 8), "C:C2:100nF", 2)
     c.chain(("U2", 1), ["NET:X1"], 2); c.chain(("U2", 2), ["NET:X2"], 2)
     c.chain(("NET", "X1"), ["XTAL:Y1:32.768kHz", "NET:X2"], 2)
     c.chain(("NET", "X1"), ["C:C3:10pF", "GND"], 2); c.chain(("NET", "X2"), ["C:C4:10pF", "GND"], 2)
@@ -46,7 +46,7 @@ def month_04():
     _rail_bridges(b, 1, right=False); _rail_bridges(b, 2, left=False)
     b.wire("8j", "BP8", 1, "+5V"); b.wire("8a", "TN8", 1, "GND"); b.two("C1", "8g", "8d", 1)
     b.two("R1", "11i", "BP11", 1); b.lead("J1", 1, "11j", 1, "MCLR")
-    b.lead("J1", 2, "TP5", 1, "VDD"); b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "9b", 1, "PGD"); b.lead("J1", 5, "10b", 1, "PGC")
+    b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "9b", 1, "PGD"); b.lead("J1", 5, "10b", 1, "PGC")
     _unit(b, "12b", 28, "R2", "D1", 1, "RC0")
     # build 2
     b.wire("22b", "TP22", 2, "+5V"); b.wire("25h", "BN25", 2, "GND"); b.wire("24h", "BN24", 2, "GND"); b.two("C2", "22c", "TN22", 2)

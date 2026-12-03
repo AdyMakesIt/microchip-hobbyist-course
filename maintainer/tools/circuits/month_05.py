@@ -10,7 +10,7 @@ MONTH_05_BUILDS = {1: "Build 1 - Blink at 3.3 V", 2: "Build 2 - Say hello to the
 
 def month_05():
     c = Circuit("Month 5"); c.supply_label = "+3.3 V"
-    _picks(c)
+    _picks(c, vdd=False)          # board is powered by the MB102: no PICkit VDD lead
     n1 = {1: "MCLR", 2: "RA0 (heartbeat)", 3: "RA1 (button)", 4: "RB0 (PGED1)", 5: "RB1 (PGEC1)", 6: "RB2", 7: "RB3", 8: "VSS",
           13: "VDD", 17: "RB8 (SCL)", 18: "RB9 (SDA)", 19: "VSS", 20: "VCAP", 21: "RB10", 22: "RB11", 23: "RB12", 24: "RB13",
           25: "RB14", 26: "RB15", 27: "AVSS", 28: "AVDD"}
@@ -22,15 +22,15 @@ def month_05():
     for p in (13, 28): c.chain(("U1", p), ["+5V"], 1)
     for p in (8, 19, 27): c.chain(("U1", p), ["GND"], 1)
     c.chain(("U1", 20), ["C:C2:10uF", "GND"], 1)
-    c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], 1)
+    c.decouple(("U1", 13), "C:C1:100nF", 1)
     c.chain(("U1", 1), ["NET:MCLR"], 1); c.chain(("NET", "MCLR"), ["R:R1:10k", "+5V"], 1)
     c.chain(("U1", 4), ["NET:PGD"], 1); c.chain(("U1", 5), ["NET:PGC"], 1)
-    c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 2), ["+5V"], 1); c.chain(("J1", 3), ["GND"], 1)
+    c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
     c.chain(("U1", 2), ["R:R2:330R", "LED:D1:red", "GND"], 1)
     # ---- build 2: EEPROM + 8 LEDs
     for p in (1, 2, 3, 4, 7): c.chain(("U2", p), ["GND"], 2)
-    c.chain(("U2", 8), ["+5V"], 2); c.chain(("NET", "+5V"), ["C:C3:100nF", "GND"], 2)
+    c.chain(("U2", 8), ["+5V"], 2); c.decouple(("U2", 8), "C:C3:100nF", 2)
     c.chain(("U2", 5), ["NET:SDA"], 2); c.chain(("U2", 6), ["NET:SCL"], 2)
     c.chain(("NET", "SCL"), ["R:R3:4k7", "+5V"], 2); c.chain(("NET", "SDA"), ["R:R4:4k7", "+5V"], 2)
     c.chain(("U1", 17), ["NET:SCL"], 2); c.chain(("U1", 18), ["NET:SDA"], 2)
@@ -46,7 +46,7 @@ def month_05():
     b.wire("17b", "TN17", 1, "GND"); b.two("C2", "16b", "TN16", 1)
     b.wire("8b", "TP8", 1, "+5V"); b.wire("9b", "TN9", 1, "GND")
     b.two("R1", "8i", "BP8", 1); b.lead("J1", 1, "8j", 1, "MCLR")
-    b.lead("J1", 2, "TP5", 1, "VDD"); b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "11j", 1, "PGD"); b.lead("J1", 5, "12j", 1, "PGC")
+    b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "11j", 1, "PGD"); b.lead("J1", 5, "12j", 1, "PGC")
     _unit(b, "9h", 39, "R2", "D1", 1, "RA0")
     # build 2
     for i, ph in enumerate(("13h", "14h", "15b", "14b", "13b", "12b", "11b", "10b")):
