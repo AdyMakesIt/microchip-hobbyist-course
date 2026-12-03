@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Circuit definitions for Month 4: schematic chains + breadboard holes."""
 from mhc_draw import Circuit, Board
-from ._helpers import _picks, _unit, _rail_bridges
+from ._helpers import _picks, _unit
 
 # ---------------------------------------------------------------------------------
 # MONTH 4 - a clock that keeps time (PIC16F18446 + MCP7940N)
@@ -42,8 +42,8 @@ def month_04():
     c.chain(("U1", 17), ["SW:SW1:MODE", "GND"], 3)
 
     b = Board(c)
+    b.mb102(build=1, col=1, voltage="5 V")      # board supply, plugged on at columns 1-3
     b.ic("U1", 8, 1); b.ic("U2", 22, 2)
-    _rail_bridges(b, 1, right=False); _rail_bridges(b, 2, left=False)
     b.wire("8j", "BP8", 1, "+5V"); b.wire("8a", "TN8", 1, "GND"); b.two("C1", "8g", "8d", 1)
     b.two("R1", "11i", "BP11", 1); b.lead("J1", 1, "11j", 1, "MCLR")
     b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "9b", 1, "PGD"); b.lead("J1", 5, "10b", 1, "PGC")
@@ -56,6 +56,6 @@ def month_04():
         _unit(b, ph, 29 + i, r, d, 2, f"RC{i+1}")
     # build 3
     _unit(b, "15h", 34, "R10", "D7", 3, "RC6"); _unit(b, "16h", 35, "R11", "D8", 3, "RC7")
-    b.switch("SW1", 3, 3); b.wire("3a", "TN3", 3, "GND"); b.wire("5g", "11b", 3, "RA2")
+    b.switch("SW1", 4, 3); b.wire("4a", "TN4", 3, "GND"); b.wire("6g", "11b", 3, "RA2")
     return c, b
 

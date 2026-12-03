@@ -28,9 +28,9 @@
 |    4 | jumper wire        |  U1:9  | **16h** → **35a**                                                                  | signal RC7 (any colour)                                                                            |
 |    5 | R11 680 Ω resistor |   –    | **35d** and **35g**                                                                | either way round                                                                                   |
 |    6 | D8 red LED         |   –    | **long leg** in **35h**, **short leg** in bottom **blue** rail (−), near column 35 | the long leg (+) goes towards the resistor                                                         |
-|    7 | SW1 push button    |   –    | straddling the centre channel with legs in **3e, 5e, 3f, 5f**                      | only the diagonal legs (3e and 5f) are wired; keep strips 5e and 3f empty. Works either way round. |
-|    8 | jumper wire        |   –    | **3a** → top **blue** rail (−), near column 3                                      | ground (black)                                                                                     |
-|    9 | jumper wire        | U1:17  | **5g** → **11b**                                                                   | signal RA2 (any colour)                                                                            |
+|    7 | SW1 push button    |   –    | straddling the centre channel with legs in **4e, 6e, 4f, 6f**                      | only the diagonal legs (4e and 6f) are wired; keep strips 6e and 4f empty. Works either way round. |
+|    8 | jumper wire        |   –    | **4a** → top **blue** rail (−), near column 4                                      | ground (black)                                                                                     |
+|    9 | jumper wire        | U1:17  | **6g** → **11b**                                                                   | signal RA2 (any colour)                                                                            |
 <!-- /placement -->
 
 Same circuit as a connection list:
