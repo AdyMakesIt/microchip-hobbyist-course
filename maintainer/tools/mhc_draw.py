@@ -32,8 +32,10 @@ class IC:
         self.sides = {}         # pin -> 'L'|'R' on the schematic
 
 class Chain:
-    def __init__(self, start, elems, build, side=None, until=99):
+    def __init__(self, start, elems, build, side=None, until=99, branch=False, across=None):
         self.start, self.elems, self.build, self.side, self.until = start, elems, build, side, until
+        self.branch = branch      # False | 'gnd' (one pin to GND) | 'ic' (bridges two pins)
+        self.across = across      # second pin for branch == 'ic'
 
 class Circuit:
     """elems are strings:  'R:R2:680R'  'LED:D1:red'  'C:C1:100nF'  'SW:SW1:MODE'
@@ -57,6 +59,38 @@ class Circuit:
             k = e.split(":")
             if k[0] in ("R", "LED", "C", "SW", "PIEZO", "XTAL", "POT"):
                 self.parts[k[1]] = (k[0], k[2] if len(k) > 2 else "")
+
+    def decouple(self, pin, cap, build, until=99):
+        """A supply decoupling capacitor from an IC pin to GND.
+
+        Use this instead of chain(('NET', '+5V'), [cap, 'GND']) for supply
+        capacitors. The schematic then draws the capacitor at the pin it belongs
+        to, with +5V above and GND below, instead of listing it separately in the
+        'parts hanging on a net' panel where the reader cannot see which pins it
+        is across.
+        """
+        self.chains.append(Chain(pin, [cap, "GND"], build, until=until, branch="gnd"))
+        k = cap.split(":")
+        self.parts[k[1]] = (k[0], k[2] if len(k) > 2 else "")
+
+    def decoupleIC(self, pin_a, pin_b, cap, build, until=99):
+        """A supply decoupling capacitor that bridges two pins of the same IC.
+
+        Use this when the capacitor sits across a supply pin and its ground pin
+        (for example VCC pin 7 and GND pin 8). The schematic draws the capacitor
+        between the two pins, with +5V at the supply pin and GND at the ground
+        pin, so the reader sees the exact pair it is across. Both pins keep their
+        own +5V / GND chains for the netlist; the renderer hides those plain
+        flags because the branch draws the symbols itself.
+        """
+        if pin_a[0] != pin_b[0]:
+            raise ValueError("decoupleIC: both pins must belong to the same IC")
+        if tuple(pin_a) == tuple(pin_b):
+            raise ValueError("decoupleIC: the two pins must be different")
+        self.chains.append(Chain(pin_a, [cap, f"PIN:{pin_b[0]}:{pin_b[1]}"],
+                                 build, until=until, branch="ic", across=tuple(pin_b)))
+        k = cap.split(":")
+        self.parts[k[1]] = (k[0], k[2] if len(k) > 2 else "")
 
     # ---- netlist --------------------------------------------------------
     def netlist(self, upto):
@@ -84,6 +118,7 @@ class Circuit:
                 elif k[0] == "GND": u(cur, ("net", "GND"))
                 elif k[0] == "+5V": u(cur, ("net", "+5V"))
                 elif k[0] == "NET": u(cur, ("net", k[1]))
+                elif k[0] == "PIN": u(cur, ("pin", k[1], int(k[2]) if k[2].isdigit() else k[2]))
         groups = collections.defaultdict(set)
         for x in list(parent):
             groups[f(x)].add(x)
@@ -108,6 +143,7 @@ class Circuit:
                 if k[0] in ("R", "C", "PIEZO", "SW", "XTAL", "POT"): pins |= {(k[1], "1"), (k[1], "2")}
                 if k[0] == "WIPER": pins.add((k[1], "W"))
                 if k[0] == "LED": pins |= {(k[1], "A"), (k[1], "K")}
+                if k[0] == "PIN": pins.add((k[1], int(k[2]) if k[2].isdigit() else k[2]))
         return pins
 
 
@@ -755,6 +791,24 @@ class BBDraw:
 # ----------------------------------------------------------------------------
 ROWP = 46     # vertical pitch of pins on the schematic
 
+
+def chain_len(ch):
+    """Rough drawn width of a horizontal chain, in SVG units (for clearance)."""
+    L = 0
+    for e in ch.elems:
+        k = e.split(":")
+        if k[0] in ("R", "C", "LED", "SW", "PIEZO", "XTAL", "POT"):
+            L += 14 + 54 + 12          # lead, symbol box, trail
+        elif k[0] == "WIPER":
+            L += 14 + 20 + 5.5 * len(k[1])
+        elif k[0] == "GND":
+            L += 52                    # lead, bars and the GND word
+        elif k[0] == "+5V":
+            L += 34
+        elif k[0] == "NET":
+            L += 14 + 12 + 7.2 * len(k[1])
+    return L
+
 class SchDraw:
     def __init__(self, circuit, upto, title, size=None):
         self.c, self.upto, self.title, self.size = circuit, upto, title, size
@@ -780,21 +834,61 @@ class SchDraw:
                 continue      # a connector that is not plugged in during this build is not drawn
             o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>')
             o.append(f'<text x="{x+w/2}" y="{y+17}" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">{esc(ref)}  {esc(ic.part)}</text>')
+            # capacitors that bridge two pins of this chip, drawn after the pins
+            bridges = [ch for ch in c.chains if ch.branch == "ic" and ch.start[0] == ref
+                       and ch.build <= self.upto <= ch.until]
+            covered = set()
+            for ch in bridges:
+                covered.add(tuple(ch.start)); covered.add(tuple(ch.across))
+            piny = {}
             for side, plist in (("L", left), ("R", right)):
                 for i, p in enumerate(plist):
-                    py = y + 34 + i * ROWP + 8
+                    piny[p] = y + 34 + i * ROWP + 8
+            for side, plist in (("L", left), ("R", right)):
+                for i, p in enumerate(plist):
+                    py = piny[p]
                     nm = ic.pins.get(p, "")
                     pnum = "" if ic.named_only else p
                     chains = [ch for ch in c.chains if ch.start == (ref, p)]
                     shown = [ch for ch in chains if ch.build <= self.upto <= ch.until]
+                    branches = [ch for ch in shown if ch.branch == "gnd"]
+                    normal = [ch for ch in shown if not ch.branch]
+                    # a decoupling branch draws the +5V symbol itself, so hide the plain flag
+                    has_supply = any(ch.elems == ["+5V"] for ch in normal)
+                    if branches:
+                        normal = [ch for ch in normal if ch.elems != ["+5V"]]
+                    if (ref, p) in covered:
+                        # the across-the-chip capacitor draws both supply symbols itself
+                        normal = [ch for ch in normal if ch.elems not in (["+5V"], ["GND"])]
                     fade = "" if shown else ' opacity=".28"'
                     if side == "L":
                         o.append(f'<text x="{x+8}" y="{py+4}" font-size="11" fill="#111"{fade}><tspan font-weight="bold">{pnum}</tspan>  {esc(nm)}</text>')
                     else:
                         o.append(f'<text x="{x+w-8}" y="{py+4}" font-size="11" fill="#111" text-anchor="end"{fade}>{esc(nm)}  <tspan font-weight="bold">{pnum}</tspan></text>')
-                    for ch in shown:
-                        sx = x if side == "L" else x + w
-                        o.append(self.draw_chain(sx, py, -1 if side == "L" else 1, ch))
+                    sx = x if side == "L" else x + w
+                    d = -1 if side == "L" else 1
+                    for ch in normal:
+                        o.append(self.draw_chain(sx, py, d, ch))
+                    for ch in branches:
+                        o.append(self.draw_decouple(sx, py, d, ch, has_supply))
+            for ch in bridges:
+                a, b = tuple(ch.start), tuple(ch.across)
+                side = ic.sides.get(a[1], "L")
+                if ic.sides.get(b[1], side) != side:
+                    raise ValueError(f"{ref}: decoupleIC pins {a[1]} and {b[1]} must be on the same side of the symbol")
+                plist = left if side == "L" else right
+                sx = x if side == "L" else x + w
+                d = -1 if side == "L" else 1
+                # keep the capacitor clear of any chain drawn on the rows it spans
+                widest = 0
+                for p in plist[min(plist.index(a[1]), plist.index(b[1])):max(plist.index(a[1]), plist.index(b[1])) + 1]:
+                    for ch2 in c.chains:
+                        if ch2.start != (ref, p) or not (ch2.build <= self.upto <= ch2.until):
+                            continue
+                        if not ch2.branch:
+                            widest = max(widest, chain_len(ch2))
+                jx = sx + d * max(50, widest + 16)
+                o.append(self.draw_decouple_ic(sx, jx, piny[a[1]], piny[b[1]], d, ch))
         # --- free chains (start from a named net) in a panel below
         free = [ch for ch in c.chains if ch.start[0] == "NET" and ch.build <= upto <= ch.until]
         fx0 = 40; fy0 = maxy + 10
@@ -846,6 +940,85 @@ class SchDraw:
                 s.append(self.flag(cur + d * 14, y, d, k[1], col))
         return "\n".join(s)
 
+    def draw_decouple(self, x, y, d, ch, has_supply):
+        """A decoupling capacitor drawn as a vertical branch at its supply pin.
+
+        The pin's horizontal wire runs to a junction. Above the junction is the
+        supply symbol (when the pin also had a plain +5V chain, which the caller
+        suppressed); below it the capacitor and a GND symbol. That is the usual
+        schematic way to show a bypass capacitor and it makes the pin obvious.
+        """
+        new = ch.build == self.upto
+        col = "#0a7a2f" if new else "#222"
+        cap = ch.elems[0].split(":")
+        ref = cap[1]
+        val = cap[2] if len(cap) > 2 else ""
+        jx = x + d * 50
+        s = [f'<line x1="{x}" y1="{y}" x2="{jx}" y2="{y}" stroke="{col}" stroke-width="1.8"/>']
+        if has_supply:
+            s.append(f'<line x1="{jx}" y1="{y}" x2="{jx}" y2="{y-10}" stroke="{col}" stroke-width="1.8"/>')
+            s.append(self.vcc(jx, y - 10, col))
+        s.append(f'<circle cx="{jx}" cy="{y}" r="2.6" fill="{col}"/>')
+        # capacitor: two horizontal plates on a vertical lead
+        s.append(f'<line x1="{jx}" y1="{y}" x2="{jx}" y2="{y+11}" stroke="{col}" stroke-width="1.8"/>')
+        s.append(f'<line x1="{jx-11}" y1="{y+11}" x2="{jx+11}" y2="{y+11}" stroke="{col}" stroke-width="2"/>')
+        s.append(f'<line x1="{jx-11}" y1="{y+19}" x2="{jx+11}" y2="{y+19}" stroke="{col}" stroke-width="2"/>')
+        s.append(f'<line x1="{jx}" y1="{y+19}" x2="{jx}" y2="{y+28}" stroke="{col}" stroke-width="1.8"/>')
+        s.append(self.gnd(jx, y + 28, col, d, label=False))
+        # label on the inside, between the capacitor and the IC, where the area is clear
+        lx = jx - d * 12
+        anchor = "start" if d < 0 else "end"
+        s.append(f'<text x="{lx}" y="{y+12}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="{anchor}">{esc(ref)}</text>')
+        s.append(f'<text x="{lx}" y="{y+23}" font-size="9.5" font-weight="600" fill="{col}" text-anchor="{anchor}">{esc(val)}</text>')
+        return "\n".join(s)
+
+    def draw_decouple_ic(self, x, jx, ya, yb, d, ch):
+        """A capacitor drawn across two pins of one IC (supply pin to ground pin).
+
+        The two pin stubs run out to a vertical wire; the capacitor sits in the
+        middle of that wire. The supply symbol points away from the capacitor at
+        the supply pin, and the ground symbol away from it at the ground pin, so
+        the reader sees "pin 7 - C1 - pin 8" with +5 V and GND attached.
+        """
+        new = ch.build == self.upto
+        col = "#0a7a2f" if new else "#222"
+        cap = ch.elems[0].split(":")
+        ref = cap[1]
+        val = cap[2] if len(cap) > 2 else ""
+        a, b = tuple(ch.start), tuple(ch.across)
+
+        def terminal(pin, term):
+            return any(not c2.branch and c2.elems == [term]
+                       and c2.build <= self.upto <= c2.until
+                       for c2 in self.c.chains if c2.start == pin)
+
+        supply = a if terminal(a, "+5V") else b
+        ground = b if terminal(b, "GND") else a
+        top, bot = min(ya, yb), max(ya, yb)
+        mid = (top + bot) / 2
+        p1, p2 = mid - 4, mid + 4
+        s = []
+        # the two pin stubs and the vertical run between them
+        s.append(f'<line x1="{x}" y1="{ya}" x2="{jx}" y2="{ya}" stroke="{col}" stroke-width="1.8"/>')
+        s.append(f'<line x1="{x}" y1="{yb}" x2="{jx}" y2="{yb}" stroke="{col}" stroke-width="1.8"/>')
+        s.append(f'<line x1="{jx}" y1="{top}" x2="{jx}" y2="{p1}" stroke="{col}" stroke-width="1.8"/>')
+        s.append(f'<line x1="{jx}" y1="{p2}" x2="{jx}" y2="{bot}" stroke="{col}" stroke-width="1.8"/>')
+        s.append(f'<line x1="{jx-11}" y1="{p1}" x2="{jx+11}" y2="{p1}" stroke="{col}" stroke-width="2"/>')
+        s.append(f'<line x1="{jx-11}" y1="{p2}" x2="{jx+11}" y2="{p2}" stroke="{col}" stroke-width="2"/>')
+        s.append(f'<circle cx="{jx}" cy="{ya}" r="2.6" fill="{col}"/>')
+        s.append(f'<circle cx="{jx}" cy="{yb}" r="2.6" fill="{col}"/>')
+        # supply and ground symbols point away from the capacitor
+        ys = ya if supply == a else yb
+        yg = ya if ground == a else yb
+        s.append(self.vcc(jx, ys, col, flip=(ys > mid)))
+        s.append(self.gnd(jx, yg, col, d, label=False, flip=(yg < mid)))
+        # label on the inside, next to the capacitor
+        lx = jx - d * 12
+        anchor = "end" if d > 0 else "start"
+        s.append(f'<text x="{lx}" y="{mid-2}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="{anchor}">{esc(ref)}</text>')
+        s.append(f'<text x="{lx}" y="{mid+11}" font-size="9.5" font-weight="600" fill="{col}" text-anchor="{anchor}">{esc(val)}</text>')
+        return "\n".join(s)
+
     def symbol(self, k, x, y, d, col, new):
         kind, ref = k[0], k[1]; val = k[2] if len(k) > 2 else ""
         cx = x + d * 27
@@ -883,14 +1056,22 @@ class SchDraw:
             s.append(lab.replace(f'y="{y-12}"', f'y="{y-15}"') + val_tag(y + 24, val or "piezo"))
         return "\n".join(s)
 
-    def gnd(self, x, y, col, d=1):
-        return (f'<line x1="{x}" y1="{y-9}" x2="{x}" y2="{y+9}" stroke="{col}" stroke-width="1.8"/>' if False else
-                f'<g stroke="{col}" stroke-width="1.8"><line x1="{x}" y1="{y}" x2="{x}" y2="{y+6}"/><line x1="{x-10}" y1="{y+6}" x2="{x+10}" y2="{y+6}"/><line x1="{x-6}" y1="{y+10}" x2="{x+6}" y2="{y+10}"/><line x1="{x-2.5}" y1="{y+14}" x2="{x+2.5}" y2="{y+14}"/></g>'
-                f'<text x="{x+14*d}" y="{y+13}" font-size="9" fill="{col}" text-anchor="{"start" if d>0 else "end"}">GND</text>')
+    def gnd(self, x, y, col, d=1, label=True, flip=False):
+        bars = (f'<g stroke="{col}" stroke-width="1.8"><line x1="{x}" y1="{y}" x2="{x}" y2="{y+6}"/><line x1="{x-10}" y1="{y+6}" x2="{x+10}" y2="{y+6}"/><line x1="{x-6}" y1="{y+10}" x2="{x+6}" y2="{y+10}"/><line x1="{x-2.5}" y1="{y+14}" x2="{x+2.5}" y2="{y+14}"/></g>')
+        if flip:
+            bars = f'<g transform="translate({x},{y}) scale(1,-1) translate({-x},{-y})">{bars}</g>'
+        if not label:
+            return bars
+        ty = y - 18 if flip else y + 13
+        txt = f'<text x="{x+14*d}" y="{ty}" font-size="9" fill="{col}" text-anchor="{"start" if d>0 else "end"}">GND</text>'
+        return bars + txt
 
-    def vcc(self, x, y, col):
-        return (f'<g stroke="{col}" stroke-width="1.8"><line x1="{x}" y1="{y}" x2="{x}" y2="{y-8}"/><line x1="{x-9}" y1="{y-8}" x2="{x+9}" y2="{y-8}"/></g>'
-                f'<text x="{x}" y="{y-12}" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">{esc(self.c.supply_label)}</text>')
+    def vcc(self, x, y, col, flip=False):
+        g = (f'<g stroke="{col}" stroke-width="1.8"><line x1="{x}" y1="{y}" x2="{x}" y2="{y-8}"/><line x1="{x-9}" y1="{y-8}" x2="{x+9}" y2="{y-8}"/></g>')
+        if flip:
+            g = f'<g transform="translate({x},{y}) scale(1,-1) translate({-x},{-y})">{g}</g>'
+        ty = y + 19 if flip else y - 12
+        return (g + f'<text x="{x}" y="{ty}" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">{esc(self.c.supply_label)}</text>')
 
     def flag(self, x, y, d, name, col):
         w = 12 + 7.2 * len(name)
@@ -928,6 +1109,10 @@ def pin_table(circuit, board, build):
             elif k[0] == "WIPER": steps.append(f"{k[1]} wiper (middle leg)")
             elif k[0] == "XTAL": steps.append(f"{k[1]} {k[2]} crystal")
             elif k[0] == "NET": steps.append(f"net **{k[1]}**")
+            elif k[0] == "PIN":
+                pn = int(k[2]) if k[2].isdigit() else k[2]
+                ic = circuit.ics[k[1]]
+                steps.append(f"{k[1]} pin **{pn}** ({ic.pins.get(pn, '')})")
         rows.append((start, " → ".join(steps)))
     return rows
 

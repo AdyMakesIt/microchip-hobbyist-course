@@ -154,10 +154,40 @@ Element grammar (`mhc_draw.Circuit.chain`, `Circuit.netlist`):
 | `GND`           | terminal: the ground net                                                                                 | -                    |
 | `+5V`           | terminal: the supply net. **The token stays `+5V` even in 3.3 V months**; only the printed label changes | -                    |
 | `NET:NAME`      | terminal: join the named net `NAME`                                                                      | -                    |
+| `PIN:U1:8`      | terminal: join a pin of another part (used by `decoupleIC`)                                              | -                    |
 
 Parts are registered automatically: you never add a part to a BOM list by hand. The moment
 `c.chain` sees `R:R2:680R`, `c.parts["R2"] = ("R", "680R")` exists, and `b.two("R2", ...)`
 can find its kind. **A board item whose ref is not in `c.parts` raises `KeyError`.**
+
+**Decoupling capacitors.** A supply capacitor belongs at the pins it decouples. When the capacitor
+sits across a supply pin and its ground pin (the usual case), name both pins:
+
+```python
+c.decoupleIC(("U1", 7), ("U1", 8), "C:C1:100nF", build=1)
+```
+
+The schematic draws the capacitor between pin 7 and pin 8, with `+5V` at the supply pin and `GND`
+at the ground pin, so the reader sees the exact pair it is across. The pins must be on the same
+side of the symbol; when the ground pin is above the supply pin the symbols are turned to face
+away from the capacitor, so the pair always reads correctly.
+
+When the capacitor goes from a pin to the supply rail rather than to a named second pin, use the
+one-pin form:
+
+```python
+c.decouple(("U3", 1), "C:C4:100nF", build=2)
+```
+
+Both replace `c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], build=1)`. Electrically they are the
+same, because each pin already has its own `+5V` / `GND` chain, but the drawing is clear about
+where the capacitor is. Net-started capacitor chains are still right for parts that really belong
+to a net, such as crystal load capacitors; those appear in the panel under the schematic next to
+the crystal.
+
+Keep the plain `+5V` and `GND` chains on those pins: they are what put the pins on the supply and
+ground nets. When a `decouple` or `decoupleIC` chain is present the renderer hides those plain
+flags on the covered pins and draws the symbols as part of the capacitor branch.
 
 ### 3.4 Builds and `until`
 
@@ -723,7 +753,9 @@ decouples AVCC (pin 20) instead of AREF (pin 21); C1, C5 and C6 use the closest 
 their pins; C4 and its DTR lead were moved right so the MB102 no longer hides them; U2 gained its
 own AVCC decoupling capacitor, C9, across pins 20/22; and the four same-rail `31`/`32` bridges are
 gone because the breadboard rails are continuous. The chains and the LED columns (22/23/24 for U1,
-46 for U2) are otherwise unchanged.
+46 for U2) are otherwise unchanged. All four supply capacitors use `c.decoupleIC(...)` between
+their two pins (7/8 and 20/22), so the schematic draws each one across the pair (`+5V` at the
+supply pin, `GND` at the ground pin) instead of listing it in the panel under the drawing.
 
 ```python
     b = Board(c)
