@@ -51,8 +51,8 @@ Generated. Edit `code/…/main.c` (or the `.ino`), then run `python3 maintainer/
 
 | Tool                 | Writes                                                                   | From                                    |
 | -------------------- | ------------------------------------------------------------------------ | --------------------------------------- |
-| `make_all.py`        | `images/` (SVG, PNG), after verifying every layout                       | `tools/circuits.py`                     |
-| `make_hardware.py`   | `hardware/exports/*.csv` and the `hardware/README.md` files              | `tools/circuits.py`                     |
+| `make_all.py`        | `images/` (SVG, PNG), after verifying every layout                       | `tools/circuits/`                       |
+| `make_hardware.py`   | `hardware/exports/*.csv` and the `hardware/README.md` files              | `tools/circuits/`                       |
 | `make_projects.py`   | `projects/platformio`, `projects/arduino`, `PROJECT_STATUS.md`           | `code/`                                 |
 | `make_purchasing.py` | the overview, purchasing plan, parts catalogue and CSVs in `start-here/` | `tools/course_data.py` and the circuits |
 | `sync_docs.py`       | the generated blocks inside the pages                                    | code and circuits                       |

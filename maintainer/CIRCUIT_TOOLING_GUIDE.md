@@ -49,9 +49,9 @@ the circuit module cannot be imported (a Python error) or `verify()` returned a 
 | `maintainer/tools/svg2png.js`                             | SVG -> PNG with Node + `sharp`                                                                                                        | yes                                                      |
 | `maintainer/tools/course_data.py`                         | course plan, chips, stock, links (not circuit geometry)                                                                               | no                                                       |
 
-`maintainer/README.md` and `maintainer/AUTHORING_GUIDE.md` still mention a single
-`tools/circuits.py`. That file no longer exists; the code is the `tools/circuits/`
-package with one module per month.
+`maintainer/README.md`, `maintainer/AUTHORING_GUIDE.md` and `maintainer/PROJECTS_AND_HARDWARE_GUIDE.md`
+all name the circuit code as the `tools/circuits/` package: one module per month, registered in
+`tools/circuits/__init__.py`. There is no single `tools/circuits.py` file.
 
 A read-only helper, `circuit_status.py`, ships in the same folder
 (`maintainer/tools/circuit_status.py`) and is menu option **12**. It runs the fast verification
@@ -552,6 +552,15 @@ Order of operations:
 
 Each step prints `PASS` or `FAIL` and the tail of its output. The final line is
 `ALL CHECKS PASSED` or `SOME CHECKS FAILED`; the exit code is 1 on any failure.
+
+**Folders the scans skip.** `working/` (the maintainer's scratch copies), `dist/`, `node_modules/`,
+`.git/`, `__pycache__/`, `.pio/` and `.vscode/` are never read by the link, stale-text or file-name
+checks, and are never re-formatted or zipped. The list is `IGNORED_DIRS` in `format_tables.py`,
+which `check_all.py`, `sync_docs.py`, `make_purchasing.py`, `sync_readme_months.py` and
+`make_month_zips.py` all import or repeat, so a half-finished copy under `working/` cannot make a
+check fail. The two maintainer notes at the repository root (`MEMORY.md`, `AGENTS.md`) are skipped
+in the same way: they are maintainer scratch, not learner pages, and `.gitignore` keeps them out of
+the repository.
 
 Important consequences:
 

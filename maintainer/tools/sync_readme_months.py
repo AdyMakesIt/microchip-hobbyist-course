@@ -3,6 +3,8 @@ import os
 import re
 import sys
 
+from format_tables import IGNORED_DIRS
+
 MONTHS_BLOCK_RE = re.compile(
     r"(<!-- months -->\s*).*?(\s*<!-- /months -->)",
     re.DOTALL,
@@ -26,6 +28,8 @@ UPPERCASE_COLS = {"host", "samples"}
 def _find_month_folder(repo_root, n):
   prefix = f"month-{n:02d}-"
   for entry in sorted(os.listdir(repo_root)):
+    if entry in IGNORED_DIRS:
+      continue
     full = os.path.join(repo_root, entry)
     if os.path.isdir(full) and entry.startswith(prefix):
       return entry

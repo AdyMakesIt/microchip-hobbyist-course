@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 from circuits import CIRCUITS
+from format_tables import IGNORED_DIRS
 
 if shutil.which("node") is None:
     sys.exit(
@@ -25,6 +26,11 @@ if shutil.which("node") is None:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+# Maintainer scratch that lives at the repository root and is listed in .gitignore.  Like the
+# working/ folder it is not part of the course, so the page scans skip it: only learner-facing
+# pages have to be link-clean and marker-free.
+SCRATCH_NOTES = {"MEMORY.md", "AGENTS.md"}
 
 IS_WINDOWS = os.name == "nt"
 
@@ -159,8 +165,12 @@ def slug(h):
 
 mds = []
 for dp, dn, fn in os.walk(ROOT):
-    dn[:] = [d for d in dn if d not in (".git", "node_modules", "dist")]
-    mds += [os.path.join(dp, f) for f in fn if f.endswith(".md")]
+    dn[:] = [d for d in dn if d not in IGNORED_DIRS]
+    mds += [
+        os.path.join(dp, f)
+        for f in fn
+        if f.endswith(".md") and not (dp == ROOT and f in SCRATCH_NOTES)
+    ]
 
 anchors = {}
 
@@ -206,7 +216,10 @@ for p in mds:
     ):
         if re.search(pat, t):
             stale.append(f"{os.path.relpath(p, ROOT)}: contains {pat}")
-badnames = [f for dp, _, fs in os.walk(ROOT) for f in fs if re.search(r"_V\d+", f)]
+badnames = []
+for dp, dn, fs in os.walk(ROOT):
+    dn[:] = [d for d in dn if d not in IGNORED_DIRS]
+    badnames += [f for f in fs if re.search(r"_V\d+", f)]
 step("no TODO / placeholder / version stamps in pages or file names", not stale and not badnames, "\n".join(stale + badnames))
 
 print("\nALL CHECKS PASSED" if ok else "\nSOME CHECKS FAILED")

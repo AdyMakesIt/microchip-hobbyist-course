@@ -15,7 +15,7 @@
 
 ## Steps
 
-1. Add the month's chips and circuit to `tools/circuits.py` (schematic chains, then breadboard holes, with a `build` number for each item).
+1. Add the month's chips and circuit to `tools/circuits/month_NN.py` and register it in `tools/circuits/__init__.py` (schematic chains, then breadboard holes, with a `build` number for each item).
 2. Run `python3 maintainer/tools/make_all.py`. If the checker complains, the layout does not match the schematic: fix it before going on.
 3. Write each `main.c` in `code/build-N-name/`.
 4. Add logic tests in `sim/` (copy the nearest existing month). **Break the code on purpose** and make sure the tests notice.

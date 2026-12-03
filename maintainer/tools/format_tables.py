@@ -5,6 +5,12 @@ format_tables.py - pads every Markdown table so the | characters line up in the 
 """
 import os, re, unicodedata
 
+# Folders that are never part of the course itself: the maintainer's scratch area (working/,
+# where copies of changed files wait for the diff), tool caches and build output.  Every tool
+# that walks the repository skips these, so a half-finished copy under working/ can never be
+# checked, re-formatted or zipped as if it were a real page.
+IGNORED_DIRS = {".git", "node_modules", "dist", "working", "__pycache__", ".pio", ".vscode"}
+
 
 def width(s):
     w = 0
@@ -107,7 +113,7 @@ def format_text(text):
 def format_tree(root):
     n = 0
     for dp, dn, fn in os.walk(root):
-        dn[:] = [d for d in dn if d not in (".git", "node_modules", "dist")]
+        dn[:] = [d for d in dn if d not in IGNORED_DIRS]
         for f in fn:
             if f.endswith(".md"):
                 p = os.path.join(dp, f)

@@ -61,6 +61,10 @@ edit  ->  python3 maintainer/tools/check_all.py  ->  commit
 `check_all.py` runs the logic tests, **re-verifies every breadboard layout against its schematic**, regenerates all pictures, re-injects code and
 tables into the pages, and checks every link. If it passes, the package is internally consistent.
 
+It scans only learner-facing files: `working/`, `dist/`, `node_modules/` and the tool caches are
+skipped, as are the maintainer notes `MEMORY.md` and `AGENTS.md` at the repository root, so scratch
+copies can never turn a check red.
+
 ## How the pieces fit
 
 * `tools/course_data.py` holds **the course plan and every part** (chips, lab stock, links). Edit it to change the plan; `make_purchasing.py` regenerates the overview, purchasing plan and parts catalogue.
