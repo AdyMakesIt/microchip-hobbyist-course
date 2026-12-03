@@ -270,6 +270,13 @@ ACTIONS = [
         "hint": "Packages start-here and month-* folders with README.md into dist/",
         "script": "make_month_zips.py",
         "cwd": ROOT,
+    },
+    {
+        "key": "12",
+        "label": "Check circuits only (circuit_status.py)",
+        "hint": "Read-only PASS/FAIL for every build; flags: --id, --verbose, --pins U1",
+        "script": "circuit_status.py",
+        "cwd": ROOT,
     },]
 
 
