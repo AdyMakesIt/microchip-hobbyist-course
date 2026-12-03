@@ -303,11 +303,17 @@ class Board:
         return groups, f
 
     def reserved_strips(self, upto):
-        """strips occupied by the unused legs of a switch: must stay empty."""
+        """Strips a switch makes unusable: must stay empty.
+
+        A tact switch at column N has legs at (N, e) and (N+2, f), so the unused legs
+        claim the bottom strip of N and the top strip of N+2, and its plastic body sits
+        directly over the whole of column N+1 (both its halves).
+        """
         res = set()
         for it in self.items:
             if it["kind"] == "SW" and it["build"] <= upto <= it.get("until", 99):
                 res.add(("strip", it["col"], "B")); res.add(("strip", it["col"] + 2, "T"))
+                res.add(("strip", it["col"] + 1, "T")); res.add(("strip", it["col"] + 1, "B"))
         return res
 
     def verify(self, upto):
@@ -350,7 +356,7 @@ class Board:
         for r in self.reserved_strips(upto):
             for g in groups.values():
                 if r in g and len([x for x in g if x[0] == "pin" and x[1] not in ("SW1", "SW2", "SW3", "SW4")]) > 0:
-                    problems.append(f"something is plugged into a reserved switch-leg strip {r}")
+                    problems.append(f"something is plugged into a strip reserved by a switch ({r[1]}{r[2]})")
         return problems
 
     # ---- tables -------------------------------------------------------------
