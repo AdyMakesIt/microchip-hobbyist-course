@@ -1,4 +1,5 @@
-# MPLAB X build output
+MEMORY.md
+build output
 build/
 dist/
 debug/
@@ -40,3 +41,4 @@ working/
 /extracted_mods
 /memory
 test_noisy.py
+AGENTS.md
