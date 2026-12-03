@@ -39,7 +39,7 @@ class Chain:
 
 class Circuit:
     """elems are strings:  'R:R2:680R'  'LED:D1:red'  'C:C1:100nF'  'SW:SW1:MODE'
-       'PIEZO:BZ1'  and a terminal:  'GND' | '+5V' | 'NET:SCL' """
+       'PIEZO:BZ1'  and a terminal:  'GND' | '+5V' | 'NET:SCL' | 'NC' """
     def __init__(self, title):
         self.title = title
         self.supply_label = "+5 V"      # text shown for the +5V net (set "+3.3 V" for a 3.3 V month)
@@ -793,6 +793,10 @@ def chain_len(ch):
             L += 34
         elif k[0] == "NET":
             L += 14 + 12 + 7.2 * len(k[1])
+        elif k[0] == "PIN":
+            L += 14 + 12 + 55
+        elif k[0] == "NC":
+            L += 14 + 10               # stub and the X marker
     return L
 
 class SchDraw:
@@ -886,9 +890,15 @@ class SchDraw:
                 o.append(self.draw_chain(x, y, 1, ch, start_label=True))
             maxy = fy0 + 44 + ((len(free) + 1) // 2) * 66 + 10
         W = max(maxx, 760); H = maxy + 20
+        has_nc = any(e.split(":")[0] == "NC"
+                     for ch in c.chains if ch.build <= self.upto <= ch.until
+                     for e in ch.elems)
+        legend = (f'<text x="{W-14}" y="24" font-size="11" fill="#444" text-anchor="end">'
+                  'X = not connected</text>') if has_nc else ""
         out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H+34}" width="{W}" height="{H+34}" font-family="{FONT}">',
                '<rect width="100%" height="100%" fill="#fff"/>',
                f'<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">{esc(self.title)}</text>',
+               legend,
                f'<g transform="translate(0,34)">'] + o + ['</g></svg>']
         return "\n".join(out)
 
@@ -924,6 +934,12 @@ class SchDraw:
             elif k[0] == "NET":
                 s.append(f'<line x1="{cur}" y1="{y}" x2="{cur+d*14}" y2="{y}" stroke="{col}" stroke-width="1.8"/>')
                 s.append(self.flag(cur + d * 14, y, d, k[1], col))
+            elif k[0] == "NC":
+                # a deliberate "no connection": short stub ending in an X (legend at the top)
+                s.append(f'<line x1="{cur}" y1="{y}" x2="{cur+d*14}" y2="{y}" stroke="{col}" stroke-width="1.8"/>')
+                x = cur + d * 14
+                s.append(f'<line x1="{x-5}" y1="{y-5}" x2="{x+5}" y2="{y+5}" stroke="{col}" stroke-width="2"/>')
+                s.append(f'<line x1="{x-5}" y1="{y+5}" x2="{x+5}" y2="{y-5}" stroke="{col}" stroke-width="2"/>')
         return "\n".join(s)
 
     def draw_decouple(self, x, y, d, ch, has_supply):
@@ -1095,6 +1111,7 @@ def pin_table(circuit, board, build):
             elif k[0] == "WIPER": steps.append(f"{k[1]} wiper (middle leg)")
             elif k[0] == "XTAL": steps.append(f"{k[1]} {k[2]} crystal")
             elif k[0] == "NET": steps.append(f"net **{k[1]}**")
+            elif k[0] == "NC": steps.append("**not connected**")
             elif k[0] == "PIN":
                 pn = int(k[2]) if k[2].isdigit() else k[2]
                 ic = circuit.ics[k[1]]

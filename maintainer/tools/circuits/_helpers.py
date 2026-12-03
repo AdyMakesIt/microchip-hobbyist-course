@@ -92,9 +92,23 @@ def _unit(b, src_hole, uc, r, d, build, label):
     b.two(r, f"{uc}d", f"{uc}g", build)
     b.two(d, f"{uc}h", f"BN{uc}", build)
 
-def _picks(c, conn_at=(20, 60)):
-    c.ic("J1", "PICkit 3 ICSP", 5, "skinny", {1: "MCLR", 2: "VDD", 3: "VSS", 4: "PGD", 5: "PGC"}, at=conn_at,
-         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True)
+def _picks(c, conn_at=(20, 60), vdd=True, build=1):
+    """Declare the PICkit 3 ICSP header (6 pins).
+
+    Pin 6 of the PICkit 3 is not connected. It is still drawn, with an X and
+    "not connected", so the schematic does not look like a 5-pin plug.
+
+    Pin 2 (VDD) is optional. Set vdd=False when the board has its own supply
+    (an MB102 or a battery pack): the PICkit's VDD lead is then left off, so the
+    programmer and the board supply cannot fight over the rail. The schematic
+    shows pin 2 with the same "not connected" X. Set vdd=True when the PICkit
+    itself powers the board.
+    """
+    pins = {1: "MCLR", 2: "VDD", 3: "VSS", 4: "PGD", 5: "PGC", 6: "NC"}
+    c.ic("J1", "PICkit 3 ICSP", 6, "skinny", pins, at=conn_at,
+         sides={p: "R" for p in pins}, connector=True)
+    c.chain(("J1", 6), ["NC"], build)
+    c.chain(("J1", 2), ["+5V"] if vdd else ["NC"], build)
 
 def _rail_bridges(b, build, left=True, right=True):
     if left:

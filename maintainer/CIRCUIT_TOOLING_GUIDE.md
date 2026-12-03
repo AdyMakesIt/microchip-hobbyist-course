@@ -32,7 +32,7 @@ the circuit module cannot be imported (a Python error) or `verify()` returned a 
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `maintainer/tools/circuits/__init__.py`                   | the registry `CIRCUITS`: id, month, folder, prefix, image prefix, builds, function                                                    | no                                                       |
 | `maintainer/tools/circuits/month_01.py` ... `month_05.py` | the actual circuits (schematic chains + breadboard items)                                                                             | no                                                       |
-| `maintainer/tools/circuits/_helpers.py`                   | shared snippets: rails, decoupling cap, 5-pin ISP header, MB102/battery, LED unit, PICkit header                                      | no                                                       |
+| `maintainer/tools/circuits/_helpers.py`                   | shared snippets: rails, decoupling cap, 5-pin ISP header, MB102/battery, LED unit, 6-pin PICkit header (optional VDD)                 | no                                                       |
 | `maintainer/tools/mhc_draw.py`                            | the model (`Circuit`, `Board`, `IC`), the checker (`verify`), the SVG renderers (`SchDraw`, `BBDraw`), the table helper (`pin_table`) | no                                                       |
 | `maintainer/tools/make_all.py`                            | verify + draw every build                                                                                                             | yes: `<month>/images/*.svg`, `*.png`                     |
 | `maintainer/tools/make_extra.py`                          | three teaching diagrams (dice pips, DIP numbering, breadboard strips)                                                                 | yes: images in month 1 and `start-here/images`           |
@@ -122,6 +122,31 @@ c.ic("U1", "ATmega328P-PU", 28, "skinny", {1: "RESET", 7: "VCC", ...}, at=(470, 
 
 Pins that exist on the package but are not in `pins` still exist on the breadboard and
 still count for shorts; they just have no name and are not highlighted.
+
+**Connectors with unused pins.** A connector pin that is deliberately unused still gets a chain,
+ending in `NC`:
+
+```python
+c.chain(("J1", 6), ["NC"], build=1)
+```
+
+The schematic draws a short stub with an X and adds "X = not connected" at the top right; the
+connection table prints `not connected`. The pin is in `all_pins` but joins no net, so the checker
+does not expect a breadboard lead for it.
+
+The shared PICkit 3 header does this for pin 6, which is not connected on the real plug, and for
+pin 2 (VDD) when the board has its own supply:
+
+```python
+from ._helpers import _picks
+
+_picks(c, vdd=False)     # 6-pin header; pins 6 and 2 are marked not connected
+```
+
+`vdd=True` (the default) joins the PICkit's VDD pin to `+5V` instead, for a board that the
+programmer powers. Use `vdd=False` whenever an MB102 or a battery pack feeds the same rails, so
+two supplies cannot drive them against each other. The breadboard follows the schematic: with
+`vdd=False` there is no VDD lead in the build table.
 
 ### 3.3 Describe connections (`c.chain`)
 
