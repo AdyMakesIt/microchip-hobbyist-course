@@ -508,7 +508,7 @@ class BBDraw:
         o.append(f'<rect width="100%" height="100%" fill="#ffffff"/>')
         o.append(f'<text x="14" y="26" font-size="17" font-weight="bold" fill="#111">{esc(self.title)}</text>')
         o.append(f'<text x="14" y="46" font-size="11.5" fill="#444">Breadboard layout. Yellow glow = parts to add in THIS build. Hole names such as 13j mean column 13, row j.</text>')
-        bx0 = self.X0 - 38; bx1 = self.X0 + (self.cmax - self.cmin) * P + 16
+        bx0 = self.X0 - 38; bx1 = self.X0 + (self.cmax - self.cmin) * P + 38
         by0 = self.Y0 - 22; by1 = self.Y0 + 17 * P + 22
         o.append(f'<rect x="{bx0}" y="{by0}" width="{bx1-bx0}" height="{by1-by0}" rx="6" fill="#f4efe6" stroke="#b9b09f" stroke-width="1.5"/>')
         # centre channel
@@ -533,6 +533,10 @@ class BBDraw:
         for row in ROWS_TOP + ROWS_BOT:
             y = self.xy((self.cmin, row))[1]
             o.append(f'<text x="{bx0+24}" y="{y+3.5}" font-size="9.5" fill="#7a725f" text-anchor="middle">{row}</text>')
+        # repeat the row letters on the right edge: the MB102 covers the left ones
+        for row in ROWS_TOP + ROWS_BOT:
+            y = self.xy((self.cmax, row))[1]
+            o.append(f'<text x="{bx1-24}" y="{y+3.5}" font-size="9.5" fill="#7a725f" text-anchor="middle">{row}</text>')
         for col in range(self.cmin, self.cmax + 1):
             if col % 5 == 0 or col == self.cmin:
                 x = self.xy((col, "a"))[0]
