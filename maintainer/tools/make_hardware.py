@@ -118,8 +118,30 @@ Rules:
 * Use the **parts list** in `../exports/` for values and footprints, and the **connection list** to check your wiring.
 * Do **not** commit KiCad backups or caches (the repository's `.gitignore` already excludes them).
 
-*No schematic has been drawn here yet.*
-"""
+{status}"""
+
+
+def kicad_contents(folder):
+    """KiCad files actually present under hardware/kicad (ignoring backups and autosaves)."""
+    base = os.path.join(ROOT, folder, "hardware", "kicad")
+    out = []
+    for dp, dn, fn in os.walk(base):
+        dn[:] = [d for d in dn if "backup" not in d.lower() and d != "_autosave-"]
+        for f in sorted(fn):
+            if f.endswith((".kicad_pro", ".kicad_sch", ".kicad_pcb")):
+                out.append(os.path.relpath(os.path.join(dp, f), base).replace("\\", "/"))
+    return sorted(out)
+
+
+def kicad_status_line(folder):
+    files = kicad_contents(folder)
+    if not files:
+        return "*No schematic has been drawn here yet.*"
+    lines = ["**Present in this folder:**", ""]
+    lines += [f"* `{f}`" for f in files]
+    lines += ["", "Check the names above against the table: if a KiCad project sits in its own "
+                  "subfolder, say so here so people can find it.", ""]
+    return "\n".join(lines)
 
 
 def write_readmes(folder, title):
@@ -129,8 +151,14 @@ def write_readmes(folder, title):
         HW_README.format(title=title, up="../" * (folder.count("/") + 2))
     )
     slug = os.path.basename(folder) if "/" not in folder else os.path.basename(os.path.dirname(folder)) + "-" + os.path.basename(folder)
-    if not os.path.exists(os.path.join(hw, "kicad", "README.md")):
-        open(os.path.join(hw, "kicad", "README.md"), "w", encoding="utf-8").write(KICAD_README.format(slug=slug))
+    path = os.path.join(hw, "kicad", "README.md")
+    generated = KICAD_README.format(slug=slug, status=kicad_status_line(folder))
+    if os.path.exists(path):
+        old = open(path, encoding="utf-8").read()
+        if old != generated and not old.startswith("# KiCad project files\n\nPut this month's KiCad project here."):
+            print(f"NOTE: {folder}/hardware/kicad/README.md looks hand-written; left alone")
+            return
+    open(path, "w", encoding="utf-8").write(generated)
 
 
 if __name__ == "__main__":
