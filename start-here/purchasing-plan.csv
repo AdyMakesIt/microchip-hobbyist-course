@@ -5,10 +5,10 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 1,lab stock,Resistor 680 Ω,LED resistor at 5 V,7,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
 1,lab stock,Resistor 10 kΩ,reset and button pull-ups,2,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
 1,lab stock,"Capacitor 22 pF, ceramic",crystal load capacitor,4,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit
-1,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,4,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
+1,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,5,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 1,lab stock,"Push button, 6 mm",4-leg tact switch,1,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
 1,lab stock,"Crystal, 16 MHz, HC-49",,2,,https://www.aliexpress.com/wholesale?SearchText=16MHz+crystal+HC-49
-1,lab stock,"Jumper wires, male-to-male",assorted lengths,22,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+1,lab stock,"Jumper wires, male-to-male",assorted lengths,16,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
 1,lab stock,"Dupont leads, female-to-male",programmer leads,9,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 2,sample (free),PIC18F47K42-I/P,"8-bit PIC18, 64 MHz, 128 KB flash, 12-bit ADC: the course's PIC18 all-rounder",3,PDIP-40,https://www.microchip.com/en-us/product/PIC18F47K42
 2,sample (free),MCP23017-E/SP,16-bit I2C I/O expander,3,SPDIP-28,https://www.microchip.com/en-us/product/MCP23017
@@ -20,8 +20,8 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 2,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,3,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 2,lab stock,"Push button, 6 mm",4-leg tact switch,2,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
 2,lab stock,"Piezo disc, passive",no oscillator inside,1,,https://www.aliexpress.com/wholesale?SearchText=passive+piezo+buzzer+disc
-2,lab stock,"Jumper wires, male-to-male",assorted lengths,31,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
-2,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
+2,lab stock,"Jumper wires, male-to-male",assorted lengths,25,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+2,lab stock,"Dupont leads, female-to-male",programmer leads,4,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 3,sample (free),MCP3008-I/P,8-channel 10-bit SPI analogue-to-digital converter,3,PDIP-16,https://www.microchip.com/en-us/product/MCP3008
 3,sample (free),MCP4822-E/P,2-channel 12-bit SPI digital-to-analogue converter,3,PDIP-8,https://www.microchip.com/en-us/product/MCP4822
 3,lab stock,"LED, 5 mm, red","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",10,,https://www.aliexpress.com/wholesale?SearchText=5mm+red+LED+assortment+100
@@ -30,8 +30,8 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 3,lab stock,Resistor 10 kΩ,reset and button pull-ups,1,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
 3,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,4,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 3,lab stock,"Potentiometer 10 kΩ, linear","rotary or trimmer, 3 legs",1,,https://www.aliexpress.com/wholesale?SearchText=10K+potentiometer+B10K
-3,lab stock,"Jumper wires, male-to-male",assorted lengths,40,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
-3,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
+3,lab stock,"Jumper wires, male-to-male",assorted lengths,34,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+3,lab stock,"Dupont leads, female-to-male",programmer leads,4,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 4,sample (free),PIC16F18446-I/P,"20-pin PIC16, a smaller cousin of the PIC16F18857",3,PDIP-20,https://www.microchip.com/en-us/product/PIC16F18446
 4,sample (free),MCP7940N-I/P,I2C real-time clock with battery input; needs a 32.768 kHz crystal,3,PDIP-8,https://www.microchip.com/en-us/product/MCP7940N
 4,lab stock,"LED, 5 mm, red","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",8,,https://www.aliexpress.com/wholesale?SearchText=5mm+red+LED+assortment+100
@@ -42,8 +42,8 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 4,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,2,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 4,lab stock,"Push button, 6 mm",4-leg tact switch,1,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
 4,lab stock,"Crystal, 32.768 kHz watch type","6 pF to 9 pF load, 2 legs",1,,https://www.aliexpress.com/wholesale?SearchText=32.768kHz+crystal+6pF
-4,lab stock,"Jumper wires, male-to-male",assorted lengths,23,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
-4,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
+4,lab stock,"Jumper wires, male-to-male",assorted lengths,17,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+4,lab stock,"Dupont leads, female-to-male",programmer leads,4,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 5,sample (free),PIC24FJ64GA002-I/SP,16-bit PIC24F microcontroller (3.3 V only),3,SPDIP-28,https://www.microchip.com/en-us/product/PIC24FJ64GA002
 5,sample (free),24LC512-I/P,512 Kbit (64 KB) I2C EEPROM,3,PDIP-8,https://www.microchip.com/en-us/product/24LC512
 5,lab stock,"LED, 5 mm, red","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",9,,https://www.aliexpress.com/wholesale?SearchText=5mm+red+LED+assortment+100
@@ -53,8 +53,8 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 5,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,2,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 5,lab stock,"Capacitor 10 µF, ceramic",low-ESR core-regulator capacitor,1,,https://www.aliexpress.com/wholesale?SearchText=10uF+ceramic+capacitor
 5,lab stock,"Push button, 6 mm",4-leg tact switch,1,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
-5,lab stock,"Jumper wires, male-to-male",assorted lengths,30,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
-5,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
+5,lab stock,"Jumper wires, male-to-male",assorted lengths,24,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+5,lab stock,"Dupont leads, female-to-male",programmer leads,4,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 6,sample (free),25LC1024-I/P,1 Mbit (128 KB) SPI EEPROM,3,PDIP-8,https://www.microchip.com/en-us/product/25LC1024
 6,sample (free),23LC1024-I/P,1 Mbit (128 KB) SPI SRAM,3,PDIP-8,https://www.microchip.com/en-us/product/23LC1024
 6,lab stock,"LED, 5 mm, red","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",9,,https://www.aliexpress.com/wholesale?SearchText=5mm+red+LED+assortment+100
