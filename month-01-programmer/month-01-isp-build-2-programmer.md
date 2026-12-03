@@ -29,10 +29,10 @@ D1 is already in place from Build B1.
 <!-- placement:2 -->
 | Step | Part              | Pin(s) | Where it goes                                                                      | Notes                                      |
 | ---: | ----------------- | :----: | ---------------------------------------------------------------------------------- | ------------------------------------------ |
-|    1 | jumper wire       | U1:14  | **18h** → **23a**                                                                  | signal D8 (any colour)                     |
+|    1 | jumper wire       | U1:14  | **21h** → **23a**                                                                  | signal D8 (any colour)                     |
 |    2 | R5 680 Ω resistor |   –    | **23d** and **23g**                                                                | either way round                           |
 |    3 | D2 red LED        |   –    | **long leg** in **23h**, **short leg** in bottom **blue** rail (−), near column 23 | the long leg (+) goes towards the resistor |
-|    4 | jumper wire       | U1:13  | **17h** → **24a**                                                                  | signal D7 (any colour)                     |
+|    4 | jumper wire       | U1:13  | **20h** → **24a**                                                                  | signal D7 (any colour)                     |
 |    5 | R6 680 Ω resistor |   –    | **24d** and **24g**                                                                | either way round                           |
 |    6 | D3 red LED        |   –    | **long leg** in **24h**, **short leg** in bottom **blue** rail (−), near column 24 | the long leg (+) goes towards the resistor |
 <!-- /placement -->

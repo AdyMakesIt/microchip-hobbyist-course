@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Circuit definitions for Month 1: schematic chains + breadboard holes."""
 from mhc_draw import Circuit, Board
+from ._helpers import _picks
 
 # ---------------------------------------------------------------------------------
 # MONTH 1, AVR TRACK - ATmega328P electronic dice (programmed through an ISP programmer)
@@ -17,8 +18,8 @@ def month_01_avr():
          sides={p: "L" for p in (1, 7, 8, 17, 18, 19, 20, 22, 23)} | {p: "R" for p in (2, 3, 4, 5, 6, 11, 12)})
     for p in (7, 20): c.chain(("U1", p), ["+5V"], 1)
     for p in (8, 22): c.chain(("U1", p), ["GND"], 1)
-    c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], 1)
-    c.chain(("NET", "+5V"), ["C:C2:100nF", "GND"], 1)          # AVCC decoupling (added after bench feedback)
+    c.decoupleIC(("U1", 7), ("U1", 8), "C:C1:100nF", 1)
+    c.decoupleIC(("U1", 20), ("U1", 22), "C:C2:100nF", 1)          # AVCC decoupling (added after bench feedback)
     c.chain(("U1", 1), ["NET:RESET"], 1)
     c.chain(("NET", "RESET"), ["R:R1:10k", "+5V"], 1)
     c.chain(("J1", 4), ["NET:RESET"], 1)
@@ -41,10 +42,11 @@ def month_01_avr():
     c.chain(("U1", 23), ["SW:SW1:ROLL", "GND"], 2)
 
     b = Board(c)
+    # IC at column 8 (MB102 occupies cols 1-7, hangs off left end)
     b.ic("U1", 8, 1)
-    # MB102 power supply at left end of rails (column 1) - powers all builds
+    # MB102 power supply at left end of rails (column 1) - powers all builds, hangs off left end
     b.mb102(build=1, col=1, voltage="5 V")
-    # power pins - chip power from rails (no rail bridging wires needed; MB102 feeds left end)
+    # power pins - chip power from rails (no rail bridging needed; breadboard has continuous rails)
     b.wire("14h", "BP14", 1, "+5V"); b.wire("15h", "BN15", 1, "GND"); b.two("C1", "14g", "15g", 1)
     b.wire("16b", "TP16", 1, "+5V"); b.wire("14b", "TN14", 1, "GND"); b.two("C2", "16d", "14d", 1)
     b.two("R1", "8i", "BP8", 1)
@@ -96,9 +98,7 @@ MONTH_01_PIC_BUILDS = {1: "PIC Build 1 - Blink an LED", 2: "PIC Build 2 - Add th
 
 def month_01_pic():
     c = Circuit("Month 1 PIC")
-    c.ic("J1", "PICkit 3 ICSP", 5, "skinny",
-         {1: "MCLR", 2: "VDD", 3: "VSS", 4: "PGD", 5: "PGC"}, at=(20, 60),
-         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True)
+    _picks(c, vdd=False)          # board is powered by the MB102: no PICkit VDD lead
     c.ic("U1", "PIC16F18857-I/SP", 28, "skinny",
          {1: "MCLR", 2: "RA0", 8: "VSS", 11: "RC0", 12: "RC1", 13: "RC2", 14: "RC3", 15: "RC4", 16: "RC5",
           17: "RC6", 19: "VSS", 20: "VDD", 27: "RB6/PGC", 28: "RB7/PGD"}, at=(330, 40),
@@ -110,11 +110,10 @@ def month_01_pic():
     c.chain(("U1", 19), ["GND"], 1)
     c.chain(("U1", 1), ["NET:MCLR"], 1)
     c.chain(("NET", "MCLR"), ["R:R1:10k", "+5V"], 1)
-    c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], 1)
+    c.decoupleIC(("U1", 20), ("U1", 19), "C:C1:100nF", 1)
     c.chain(("U1", 28), ["NET:PGD"], 1)
     c.chain(("U1", 27), ["NET:PGC"], 1)
     c.chain(("J1", 1), ["NET:MCLR"], 1)
-    c.chain(("J1", 2), ["+5V"], 1)
     c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1)
     c.chain(("J1", 5), ["NET:PGC"], 1)
@@ -128,11 +127,11 @@ def month_01_pic():
     c.chain(("U1", 2), ["SW:SW1:ROLL", "GND"], 2)
 
     b = Board(c)
+    # IC at column 8 (MB102 occupies cols 1-7, hangs off left end)
     b.ic("U1", 8, 1)
-    # rails: the supply feeds the LEFT end of the TOP rails; bridge to the bottom rails
+    # MB102 power supply at left end of rails (column 1) - powers all builds, hangs off left end
     b.mb102(build=1, col=1, voltage="5 V")
-    b.wire("TP2", "BP2", 1, "+5V"); b.wire("TN1", "BN1", 1, "GND")
-    # power pins
+    # power pins - chip power from rails (no rail bridging needed; breadboard has continuous rails)
     b.wire("16b", "TP16", 1, "+5V")          # pin 20 VDD
     b.wire("17b", "TN17", 1, "GND")          # pin 19 VSS
     b.wire("15h", "BN15", 1, "GND")          # pin 8 VSS
@@ -140,7 +139,6 @@ def month_01_pic():
     # reset + programmer
     b.two("R1", "8g", "BP8", 1)              # MCLR pull-up
     b.lead("J1", 1, "8h", 1, "MCLR")
-    b.lead("J1", 2, "TP5", 1, "VDD")
     b.lead("J1", 3, "TN5", 1, "VSS")
     b.lead("J1", 4, "8c", 1, "PGD")
     b.lead("J1", 5, "9c", 1, "PGC")
@@ -181,8 +179,8 @@ def month_01_isp():
     # ---- build 1: the minimum board
     for p in (7, 20): c.chain(("U1", p), ["+5V"], 1)
     for p in (8, 22): c.chain(("U1", p), ["GND"], 1)
-    c.chain(("U1", 21), ["C:C5:100nF", "GND"], 1)
-    c.chain(("NET", "+5V"), ["C:C1:100nF", "GND"], 1)
+    c.decoupleIC(("U1", 20), ("U1", 22), "C:C5:100nF", 1)
+    c.decoupleIC(("U1", 7), ("U1", 8), "C:C1:100nF", 1)
     c.chain(("U1", 1), ["NET:RESET"], 1)
     c.chain(("NET", "RESET"), ["R:R1:10k", "+5V"], 1)
     c.chain(("U1", 9), ["NET:XTAL1"], 1); c.chain(("U1", 10), ["NET:XTAL2"], 1)
@@ -206,7 +204,8 @@ def month_01_isp():
     c.chain(("U1", 16), ["NET:TRESET"], 3)
     for p in (7, 20): c.chain(("U2", p), ["+5V"], 3)
     for p in (8, 22): c.chain(("U2", p), ["GND"], 3)
-    c.chain(("NET", "+5V"), ["C:C6:100nF", "GND"], 3)
+    c.decoupleIC(("U2", 7), ("U2", 8), "C:C6:100nF", 3)
+    c.decoupleIC(("U2", 20), ("U2", 22), "C:C9:100nF", 3)
     c.chain(("U2", 1), ["NET:TRESET"], 3)
     c.chain(("NET", "TRESET"), ["R:R3:10k", "+5V"], 3)
     c.chain(("U2", 9), ["NET:XTAL1B"], 3); c.chain(("U2", 10), ["NET:XTAL2B"], 3)
@@ -217,36 +216,36 @@ def month_01_isp():
     c.chain(("U2", 15), ["R:R4:680R", "LED:D4:red", "GND"], 3)
 
     b = Board(c)
-    b.ic("U1", 5, 1)
+    # IC at column 8 (the MB102 covers columns 1-3 and hangs off the left end)
+    b.ic("U1", 8, 1)
+    # MB102 on the rails at column 1: TP/BP = +5V, TN/BN = GND (the rails are continuous)
     b.mb102(build=1, col=1, voltage="5 V")
-    b.wire("TP2", "BP2", 1, "+5V"); b.wire("TN1", "BN1", 1, "GND")
-    # power
-    b.wire("11j", "BP11", 1, "+5V"); b.wire("12j", "BN12", 1, "GND"); b.two("C1", "11i", "12i", 1)
-    b.wire("13b", "TP13", 1, "+5V"); b.wire("11b", "TN11", 1, "GND"); b.two("C5", "12a", "TN12", 1)
-    # reset, DTR capacitor
-    b.two("R1", "5i", "BP5", 1); b.two("C4", "3h", "5h", 1)
-    b.lead("J2", 4, "3j", 1, "DTR")
-    b.lead("J2", 2, "6h", 1, "TXD")
-    b.lead("J2", 3, "7h", 1, "RXD")
+    # power: pin 7 VCC = 14f, pin 8 GND = 15f; C1 sits on the next free holes below the pins
+    b.wire("14j", "BP14", 1, "+5V"); b.wire("15j", "BN15", 1, "GND"); b.two("C1", "14g", "15g", 1)
+    # AVCC pin 20 = 16e, GND pin 22 = 14e; C5 sits across those two strips, just above the chip
+    b.wire("16b", "TP16", 1, "+5V"); b.wire("14b", "TN14", 1, "GND"); b.two("C5", "16d", "14d", 1)
+    # reset (pin 1 = 8f); C4 and its DTR lead sit clear of the MB102 at columns 6-8
+    b.two("R1", "8i", "BP8", 1); b.two("C4", "6h", "8h", 1)
+    b.lead("J2", 4, "6j", 1, "DTR")
+    b.lead("J2", 2, "9h", 1, "TXD")        # pin 2 = 9f
+    b.lead("J2", 3, "10h", 1, "RXD")       # pin 3 = 10f
     b.lead("J2", 1, "BN8", 1, "GND")
-    # crystal
-    b.two("Y1", "13h", "14h", 1); b.two("C2", "13i", "BN13", 1); b.two("C3", "14i", "BN14", 1)
-    # USBasp leads (removed after build 1)
-    b.lead("J3", 1, "15c", 1, "MISO", until=1); b.lead("J3", 3, "14c", 1, "SCK", until=1)
-    b.lead("J3", 4, "16c", 1, "MOSI", until=1); b.lead("J3", 5, "5j", 1, "RESET", until=1)
+    # crystal on pins 9/10 = 16f/17f
+    b.two("Y1", "16h", "17h", 1); b.two("C2", "16i", "BN16", 1); b.two("C3", "17i", "BN17", 1)
+    # USBasp leads (removed after build 1): MISO 18e, SCK 17e, MOSI 19e, RESET 8f
+    b.lead("J3", 1, "18c", 1, "MISO", until=1); b.lead("J3", 3, "17c", 1, "SCK", until=1)
+    b.lead("J3", 4, "19c", 1, "MOSI", until=1); b.lead("J3", 5, "8j", 1, "RESET", until=1)
     b.lead("J3", 6, "TN6", 1, "GND", until=1)
-    # LED units: D9 heartbeat (cols 22), D8 error (23), D7 programming (24)
-    b.wire("18b", "22a", 1, "D9"); b.two("R2", "22d", "22g", 1); b.two("D1", "22h", "BN22", 1)
-    b.wire("18h", "23a", 2, "D8"); b.two("R5", "23d", "23g", 2); b.two("D2", "23h", "BN23", 2)
-    b.wire("17h", "24a", 2, "D7"); b.two("R6", "24d", "24g", 2); b.two("D3", "24h", "BN24", 2)
+    # LED units: D9 pin 15 = 21e, D8 pin 14 = 21f, D7 pin 13 = 20f
+    b.wire("21b", "22a", 1, "D9"); b.two("R2", "22d", "22g", 1); b.two("D1", "22h", "BN22", 1)
+    b.wire("21h", "23a", 2, "D8"); b.two("R5", "23d", "23g", 2); b.two("D2", "23h", "BN23", 2)
+    b.wire("20h", "24a", 2, "D7"); b.two("R6", "24d", "24g", 2); b.two("D3", "24h", "BN24", 2)
     # build 3: the target
     b.ic("U2", 30, 3)
-    for r in ("TP", "BP", "TN", "BN"):
-        b.wire(f"{r}31", f"{r}32", 3, "+5V" if r in ("TP", "BP") else "GND")
-    b.two("R3", "30i", "BP30", 3); b.wire("17c", "30g", 3, "D10 reset")
-    b.wire("36j", "BP36", 3, "+5V"); b.wire("37j", "BN37", 3, "GND"); b.two("C6", "36i", "37i", 3)
-    b.wire("38b", "TP38", 3, "+5V"); b.wire("36b", "TN36", 3, "GND")
+    b.two("R3", "30i", "BP30", 3); b.wire("20c", "30g", 3, "D10 reset")   # U1 pin 16 = 20e
+    b.wire("36j", "BP36", 3, "+5V"); b.wire("37j", "BN37", 3, "GND"); b.two("C6", "36g", "37g", 3)
+    b.wire("38b", "TP38", 3, "+5V"); b.wire("36b", "TN36", 3, "GND"); b.two("C9", "38d", "36d", 3)
     b.two("Y2", "38h", "39h", 3); b.two("C7", "38i", "BN38", 3); b.two("C8", "39i", "BN39", 3)
-    b.wire("16b", "41b", 3, "MOSI"); b.wire("15b", "40b", 3, "MISO"); b.wire("14b", "39b", 3, "SCK")
+    b.wire("19b", "41b", 3, "MOSI"); b.wire("18b", "40b", 3, "MISO"); b.wire("17b", "39b", 3, "SCK")
     b.wire("43b", "46a", 3, "D9"); b.two("R4", "46d", "46g", 3); b.two("D4", "46h", "BN46", 3)
     return c, b

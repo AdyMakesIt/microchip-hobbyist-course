@@ -1,5 +1,5 @@
 Reference,Value / part,Type,Suggested KiCad footprint (check it matches your part),Added in build
-J1,PICkit 3 ICSP,connector,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,1
+J1,PICkit 3 ICSP,connector,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,1
 U1,PIC16F18857-I/SP,IC,Package_DIP:DIP-28_W7.62mm,1
 C1,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
 D1,red,LED,LED_THT:LED_D5.0mm,1

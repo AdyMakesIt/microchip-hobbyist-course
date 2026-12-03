@@ -74,8 +74,8 @@ The same circuit as a connection list:
 | U1 pin **20** (AVCC)       | **+5 V**                                                    |
 | U1 pin **8** (GND)         | **GND**                                                     |
 | U1 pin **22** (GND)        | **GND**                                                     |
-| net **+5V**                | C1 100nF → **GND**                                          |
-| net **+5V**                | C2 100nF → **GND**                                          |
+| U1 pin **7** (VCC)         | C1 100nF → U1 pin **8** (GND)                               |
+| U1 pin **20** (AVCC)       | C2 100nF → U1 pin **22** (GND)                              |
 | U1 pin **1** (RESET)       | net **RESET**                                               |
 | net **RESET**              | R1 10 kΩ → **+5 V**                                         |
 | J1 pin **4** (RESET)       | net **RESET**                                               |

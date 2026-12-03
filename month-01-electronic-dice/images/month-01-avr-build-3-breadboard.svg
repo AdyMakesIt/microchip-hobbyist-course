@@ -2,15 +2,15 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="14" y="26" font-size="17" font-weight="bold" fill="#111">Month 1 (ATmega328P) - AVR Build 3 - The dice (seven LEDs): breadboard</text>
 <text x="14" y="46" font-size="11.5" fill="#444">Breadboard layout. Yellow glow = parts to add in THIS build. Hole names such as 13j mean column 13, row j.</text>
-<rect x="227.0" y="48.0" width="720.0" height="350.0" rx="6" fill="#f4efe6" stroke="#b9b09f" stroke-width="1.5"/>
-<rect x="227.0" y="201.0" width="720.0" height="44.0" fill="#d9d2c2"/>
-<line x1="233.0" y1="61.5" x2="941.0" y2="61.5" stroke="#d62728" stroke-width="1.3" opacity=".7"/>
+<rect x="227.0" y="48.0" width="742.0" height="350.0" rx="6" fill="#f4efe6" stroke="#b9b09f" stroke-width="1.5"/>
+<rect x="227.0" y="201.0" width="742.0" height="44.0" fill="#d9d2c2"/>
+<line x1="233.0" y1="61.5" x2="963.0" y2="61.5" stroke="#d62728" stroke-width="1.3" opacity=".7"/>
 <text x="241.0" y="74.0" font-size="11" font-weight="bold" fill="#d62728">+</text>
-<line x1="233.0" y1="79.5" x2="941.0" y2="79.5" stroke="#1f5fbf" stroke-width="1.3" opacity=".7"/>
+<line x1="233.0" y1="79.5" x2="963.0" y2="79.5" stroke="#1f5fbf" stroke-width="1.3" opacity=".7"/>
 <text x="241.0" y="92.0" font-size="11" font-weight="bold" fill="#1f5fbf">−</text>
-<line x1="233.0" y1="349.5" x2="941.0" y2="349.5" stroke="#1f5fbf" stroke-width="1.3" opacity=".7"/>
+<line x1="233.0" y1="349.5" x2="963.0" y2="349.5" stroke="#1f5fbf" stroke-width="1.3" opacity=".7"/>
 <text x="241.0" y="362.0" font-size="11" font-weight="bold" fill="#1f5fbf">−</text>
-<line x1="233.0" y1="367.5" x2="941.0" y2="367.5" stroke="#d62728" stroke-width="1.3" opacity=".7"/>
+<line x1="233.0" y1="367.5" x2="963.0" y2="367.5" stroke="#d62728" stroke-width="1.3" opacity=".7"/>
 <text x="241.0" y="380.0" font-size="11" font-weight="bold" fill="#d62728">+</text>
 <rect x="262.8" y="121.8" width="4.4" height="4.4" fill="#5b5547"/>
 <rect x="262.8" y="139.8" width="4.4" height="4.4" fill="#5b5547"/>
@@ -530,6 +530,16 @@
 <text x="251.0" y="289.5" font-size="9.5" fill="#7a725f" text-anchor="middle">h</text>
 <text x="251.0" y="307.5" font-size="9.5" fill="#7a725f" text-anchor="middle">i</text>
 <text x="251.0" y="325.5" font-size="9.5" fill="#7a725f" text-anchor="middle">j</text>
+<text x="945.0" y="127.5" font-size="9.5" fill="#7a725f" text-anchor="middle">a</text>
+<text x="945.0" y="145.5" font-size="9.5" fill="#7a725f" text-anchor="middle">b</text>
+<text x="945.0" y="163.5" font-size="9.5" fill="#7a725f" text-anchor="middle">c</text>
+<text x="945.0" y="181.5" font-size="9.5" fill="#7a725f" text-anchor="middle">d</text>
+<text x="945.0" y="199.5" font-size="9.5" fill="#7a725f" text-anchor="middle">e</text>
+<text x="945.0" y="253.5" font-size="9.5" fill="#7a725f" text-anchor="middle">f</text>
+<text x="945.0" y="271.5" font-size="9.5" fill="#7a725f" text-anchor="middle">g</text>
+<text x="945.0" y="289.5" font-size="9.5" fill="#7a725f" text-anchor="middle">h</text>
+<text x="945.0" y="307.5" font-size="9.5" fill="#7a725f" text-anchor="middle">i</text>
+<text x="945.0" y="325.5" font-size="9.5" fill="#7a725f" text-anchor="middle">j</text>
 <text x="265.0" y="106.9" font-size="9" fill="#7a725f" text-anchor="middle">1</text>
 <text x="265.0" y="342.7" font-size="9" fill="#7a725f" text-anchor="middle">1</text>
 <text x="337.0" y="106.9" font-size="9" fill="#7a725f" text-anchor="middle">5</text>
@@ -609,24 +619,20 @@
 <line x1="499.0" y1="268.0" x2="517.0" y2="268.0" stroke="#9aa0a6" stroke-width="2"/>
 <ellipse cx="508.0" cy="268.0" rx="9.5" ry="8.5" fill="#f2c94c" stroke="#8a6d00"/>
 <text x="508.0" y="271.0" font-size="8" font-weight="bold" fill="#3b2a00" text-anchor="middle">C1</text>
-<text x="508.0" y="254.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">100nF</text>
 <circle cx="499.0" cy="268.0" r="2.6" fill="#555"/>
 <circle cx="517.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="535.0" y1="178.0" x2="499.0" y2="178.0" stroke="#9aa0a6" stroke-width="2"/>
 <ellipse cx="517.0" cy="178.0" rx="9.5" ry="8.5" fill="#f2c94c" stroke="#8a6d00"/>
 <text x="517.0" y="181.0" font-size="8" font-weight="bold" fill="#3b2a00" text-anchor="middle">C2</text>
-<text x="517.0" y="164.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">100nF</text>
 <circle cx="535.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="499.0" cy="178.0" r="2.6" fill="#555"/>
 <line x1="391.0" y1="304.0" x2="391.0" y2="376.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(391.0,340.0) rotate(90.0)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R1</text></g>
-<text x="391.0" y="294.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">10 kΩ</text>
 <circle cx="391.0" cy="304.0" r="2.6" fill="#555"/>
 <circle cx="391.0" cy="376.0" r="2.6" fill="#555"/>
 <line x1="697.0" y1="178.0" x2="715.0" y2="142.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="697.0" y1="178.0" x2="715.0" y2="142.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(706.0,160.0) rotate(-63.43494882292201)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R2</text></g>
-<text x="706.0" y="147.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="697.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="715.0" cy="142.0" r="2.6" fill="#555"/>
 <line x1="715.0" y1="124.0" x2="715.0" y2="88.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
@@ -634,13 +640,11 @@
 <circle cx="715.0" cy="106.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="715.0" y="109.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D1</text>
 <text x="721.0" y="120.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="715.0" y="92.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="715.0" cy="124.0" r="2.6" fill="#555"/>
 <circle cx="715.0" cy="88.0" r="2.6" fill="#555"/>
 <line x1="877.0" y1="178.0" x2="859.0" y2="142.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="877.0" y1="178.0" x2="859.0" y2="142.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(868.0,160.0) rotate(-116.56505117707799)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R3</text></g>
-<text x="868.0" y="147.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="877.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="859.0" cy="142.0" r="2.6" fill="#555"/>
 <line x1="859.0" y1="124.0" x2="859.0" y2="88.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
@@ -648,13 +652,11 @@
 <circle cx="859.0" cy="106.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="859.0" y="109.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D2</text>
 <text x="865.0" y="120.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="859.0" y="92.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="859.0" cy="124.0" r="2.6" fill="#555"/>
 <circle cx="859.0" cy="88.0" r="2.6" fill="#555"/>
 <line x1="733.0" y1="196.0" x2="751.0" y2="250.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="733.0" y1="196.0" x2="751.0" y2="250.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(742.0,223.0) rotate(71.56505117707799)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R4</text></g>
-<text x="742.0" y="210.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="733.0" cy="196.0" r="2.6" fill="#555"/>
 <circle cx="751.0" cy="250.0" r="2.6" fill="#555"/>
 <line x1="751.0" y1="268.0" x2="751.0" y2="358.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
@@ -662,25 +664,21 @@
 <circle cx="751.0" cy="313.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="751.0" y="316.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D3</text>
 <text x="757.0" y="264.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="751.0" y="299.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="751.0" cy="268.0" r="2.6" fill="#555"/>
 <circle cx="751.0" cy="358.0" r="2.6" fill="#555"/>
 <line x1="769.0" y1="196.0" x2="787.0" y2="250.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(778.0,223.0) rotate(71.56505117707799)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R5</text></g>
-<text x="778.0" y="210.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="769.0" cy="196.0" r="2.6" fill="#555"/>
 <circle cx="787.0" cy="250.0" r="2.6" fill="#555"/>
 <line x1="787.0" y1="268.0" x2="787.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
 <circle cx="787.0" cy="313.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="787.0" y="316.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D4</text>
 <text x="793.0" y="264.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="787.0" y="299.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="787.0" cy="268.0" r="2.6" fill="#555"/>
 <circle cx="787.0" cy="358.0" r="2.6" fill="#555"/>
 <line x1="805.0" y1="196.0" x2="823.0" y2="250.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="805.0" y1="196.0" x2="823.0" y2="250.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(814.0,223.0) rotate(71.56505117707799)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R6</text></g>
-<text x="814.0" y="210.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="805.0" cy="196.0" r="2.6" fill="#555"/>
 <circle cx="823.0" cy="250.0" r="2.6" fill="#555"/>
 <line x1="823.0" y1="268.0" x2="823.0" y2="358.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
@@ -688,13 +686,11 @@
 <circle cx="823.0" cy="313.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="823.0" y="316.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D5</text>
 <text x="829.0" y="264.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="823.0" y="299.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="823.0" cy="268.0" r="2.6" fill="#555"/>
 <circle cx="823.0" cy="358.0" r="2.6" fill="#555"/>
 <line x1="697.0" y1="268.0" x2="715.0" y2="304.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="697.0" y1="268.0" x2="715.0" y2="304.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(706.0,286.0) rotate(63.43494882292201)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R7</text></g>
-<text x="706.0" y="273.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="697.0" cy="268.0" r="2.6" fill="#555"/>
 <circle cx="715.0" cy="304.0" r="2.6" fill="#555"/>
 <line x1="715.0" y1="322.0" x2="715.0" y2="358.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
@@ -702,13 +698,11 @@
 <circle cx="715.0" cy="340.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="715.0" y="343.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D6</text>
 <text x="721.0" y="318.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="715.0" y="326.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="715.0" cy="322.0" r="2.6" fill="#555"/>
 <circle cx="715.0" cy="358.0" r="2.6" fill="#555"/>
 <line x1="877.0" y1="268.0" x2="859.0" y2="304.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="877.0" y1="268.0" x2="859.0" y2="304.0" stroke="#9aa0a6" stroke-width="2"/>
 <g transform="translate(868.0,286.0) rotate(116.56505117707799)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R8</text></g>
-<text x="868.0" y="273.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
 <circle cx="877.0" cy="268.0" r="2.6" fill="#555"/>
 <circle cx="859.0" cy="304.0" r="2.6" fill="#555"/>
 <line x1="859.0" y1="322.0" x2="859.0" y2="358.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
@@ -716,7 +710,6 @@
 <circle cx="859.0" cy="340.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
 <text x="859.0" y="343.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D7</text>
 <text x="865.0" y="318.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
-<text x="859.0" y="326.0" font-size="9" font-weight="600" fill="#222" text-anchor="middle">red</text>
 <circle cx="859.0" cy="322.0" r="2.6" fill="#555"/>
 <circle cx="859.0" cy="358.0" r="2.6" fill="#555"/>
 <rect x="637.0" y="191.0" width="48.0" height="64.0" rx="3" fill="#6d6d72" stroke="#222"/>
