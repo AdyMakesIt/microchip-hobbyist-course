@@ -25,7 +25,7 @@ Pressing the button connects PC0 to GND, so it reads **LOW (0)**. That is why "p
 | Step | Part            | Pin(s) | Where it goes                                                     | Notes                                                                                                  |
 | ---: | --------------- | :----: | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 |    1 | SW1 push button |   –    | straddling the centre channel with legs in **22e, 24e, 22f, 24f** | only the diagonal legs (22e and 24f) are wired; keep strips 24e and 22f empty. Works either way round. |
-|    2 | jumper wire     |   23   | **22d** → **13b**                                                 | signal PC0 (any colour)                                                                                |
+|    2 | jumper wire     |   23   | **22d** → **13c**                                                 | signal PC0 (any colour)                                                                                |
 |    3 | jumper wire     |   –    | **24g** → bottom **blue** rail (−), near column 24                | ground (black)                                                                                         |
 <!-- /placement -->
 

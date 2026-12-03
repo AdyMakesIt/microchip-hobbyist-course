@@ -654,15 +654,15 @@
 <circle cx="499.0" cy="286.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/><circle cx="499.0" cy="376.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/>
 <path d="M 517.0 286.0 C 531.0 307.6, 531.0 336.4, 517.0 358.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
 <circle cx="517.0" cy="286.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="517.0" cy="358.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
-<path d="M 535.0 142.0 C 521.0 120.4, 521.0 91.6, 535.0 70.0" fill="none" stroke="#d62728" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="535.0" cy="142.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/><circle cx="535.0" cy="70.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/>
-<path d="M 499.0 142.0 C 513.0 125.8, 513.0 104.2, 499.0 88.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="499.0" cy="142.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="499.0" cy="88.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
-<path d="M 463.0 268.0 C 524.2 314.0, 707.8 224.0, 769.0 178.0" fill="none" stroke="#bcbd22" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="463.0" cy="268.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/><circle cx="769.0" cy="178.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/>
-<path d="M 643.0 178.0 C 610.6 135.1, 513.4 99.1, 481.0 142.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 643.0 178.0 C 610.6 135.1, 513.4 99.1, 481.0 142.0" fill="none" stroke="#ff7f0e" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="643.0" cy="178.0" r="3" fill="#ff7f0e" stroke="#fff" stroke-width=".8"/><circle cx="481.0" cy="142.0" r="3" fill="#ff7f0e" stroke="#fff" stroke-width=".8"/>
+<path d="M 535.0 160.0 C 521.0 133.0, 521.0 97.0, 535.0 70.0" fill="none" stroke="#d62728" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="535.0" cy="160.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/><circle cx="535.0" cy="70.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/>
+<path d="M 499.0 160.0 C 513.0 138.4, 513.0 109.6, 499.0 88.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="499.0" cy="160.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="499.0" cy="88.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
+<path d="M 463.0 322.0 C 524.2 368.0, 707.8 224.0, 769.0 178.0" fill="none" stroke="#bcbd22" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="463.0" cy="322.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/><circle cx="769.0" cy="178.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/>
+<path d="M 643.0 178.0 C 610.6 135.7, 513.4 117.7, 481.0 160.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 643.0 178.0 C 610.6 135.7, 513.4 117.7, 481.0 160.0" fill="none" stroke="#ff7f0e" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="643.0" cy="178.0" r="3" fill="#ff7f0e" stroke="#fff" stroke-width=".8"/><circle cx="481.0" cy="160.0" r="3" fill="#ff7f0e" stroke="#fff" stroke-width=".8"/>
 <path d="M 679.0 268.0 C 665.0 295.0, 665.0 331.0, 679.0 358.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
 <path d="M 679.0 268.0 C 665.0 295.0, 665.0 331.0, 679.0 358.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
 <circle cx="679.0" cy="268.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="679.0" cy="358.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
@@ -700,5 +700,5 @@
 <circle cx="355.0" cy="88.0" r="3.2" fill="#c026d3" stroke="#fff" stroke-width=".7"/>
 <rect x="10.0" y="269.5" width="128.0" height="19" rx="3" fill="#f8f5fc" stroke="#c026d3" stroke-width="1.2"/><text x="74.0" y="282.5" font-size="9" fill="#222" text-anchor="middle">ISP programmer: GND</text>
 <text transform="translate(769.0,170.0) rotate(-90)" font-size="8.5" font-weight="bold" fill="#bcbd22" stroke="#fff" stroke-width="2.6" paint-order="stroke">PD3</text>
-<text transform="translate(481.0,134.0) rotate(-90)" font-size="8.5" font-weight="bold" fill="#ff7f0e" stroke="#fff" stroke-width="2.6" paint-order="stroke">PC0</text>
+<text transform="translate(481.0,152.0) rotate(-90)" font-size="8.5" font-weight="bold" fill="#ff7f0e" stroke="#fff" stroke-width="2.6" paint-order="stroke">PC0</text>
 </svg>
