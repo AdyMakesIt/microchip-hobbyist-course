@@ -91,11 +91,11 @@ Page: `month-05-build-3-boot-counter.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                                                                                                                                                                      | Confirmed? |
-| :-: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  1  | The **PICkit 3 supports** the PIC18F47K42, PIC16F18446 and PIC24FJ64GA002 in MPLAB X v6.20                                                                                                                                                      |    [ ]     |
-|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins             |    [ ]     |
-| 10  | Month 5: the PIC24's VCAP capacitor value and type, the 3.3 V supply range (do not exceed about 3.6 V), the I2C pins RB8/RB9 being usable as plain I/O, and the 24LC512 (address 0x50, 128-byte page, 5 ms write cycle, about a million writes) |    [ ]     |
+|  #  | Assumption                                                                                                                                                                                                                                              | Confirmed? |
+| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
+|  1  | The **PICkit 3 supports** the PIC18F47K42, PIC16F18446 and PIC24FJ64GA002 in MPLAB X v6.20                                                                                                                                                              |    [ ]     |
+|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, 25LC1024, 23LC1024, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins |    [ ]     |
+| 10  | Month 5: the PIC24's VCAP capacitor value and type, the 3.3 V supply range (do not exceed about 3.6 V), the I2C pins RB8/RB9 being usable as plain I/O, and the 24LC512 (address 0x50, 128-byte page, 5 ms write cycle, about a million writes)         |    [ ]     |
 
 ## Summary
 

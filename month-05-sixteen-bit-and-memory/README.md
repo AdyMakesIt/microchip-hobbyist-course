@@ -75,9 +75,10 @@ Everything from Month 4, plus the **XC16 compiler** (free): see the [PIC setup p
 month-05-sixteen-bit-and-memory/
   README.md                          this page
   month-05-build-1-blink.md ... month-05-build-3-boot-counter.md
+  month-05-bench.md                    printable validation sheet
   images/                            schematic + breadboard picture for every build
   projects/              ready-to-open projects (see projects/README.md)
-  hardware/              KiCad schematic, parts list and connection list
+  hardware/              KiCad folder, parts list and connection list
   code/
     month-05-build-1-blink/main.c             one complete file per build
     month-05-build-2-eeprom-hello/main.c

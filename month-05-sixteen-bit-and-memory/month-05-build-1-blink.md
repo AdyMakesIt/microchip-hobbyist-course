@@ -38,7 +38,7 @@ The two "A" pins (AVDD and AVSS) feed the analog part of the chip. **You must co
 
 ![Breadboard layout for build 1](images/month-05-build-1-breadboard.svg)
 
-(Sharper [SVG](images/month-05-build-1-breadboard.svg).) Power OFF, and **breadboard supply at 3.3 V**.
+Power OFF, and **breadboard supply at 3.3 V**.
 
 <!-- placement:1 -->
 | Step | Part                                  | Pin(s) | Where it goes                                                                                                                                              | Notes                                                                                                   |
