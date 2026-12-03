@@ -91,11 +91,11 @@ Page: `month-01-pic-build-3-dice.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                                                                                                                                                          | Confirmed? |
-| :-: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  1  | The **PICkit 3 supports** the PIC18F47K42, PIC16F18446 and PIC24FJ64GA002 in MPLAB X v6.20                                                                                                                                          |    [ ]     |
-|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins |    [ ]     |
-|  5  | Whole-register names (`ANSELx`, `TRISx`, `LATx`, `PORTx`, `WPUA`, `OSCFRQ`, `CLKDIV`, `AD1PCFG`) exist for each device                                                                                                              |    [ ]     |
+|  #  | Assumption                                                                                                                                                                                                                                              | Confirmed? |
+| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
+|  1  | The **PICkit 3 supports** the PIC18F47K42, PIC16F18446 and PIC24FJ64GA002 in MPLAB X v6.20                                                                                                                                                              |    [ ]     |
+|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, 25LC1024, 23LC1024, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins |    [ ]     |
+|  5  | Whole-register names (`ANSELx`, `TRISx`, `LATx`, `PORTx`, `WPUA`, `OSCFRQ`, `CLKDIV`, `AD1PCFG`) exist for each device                                                                                                                                  |    [ ]     |
 
 ## Summary
 

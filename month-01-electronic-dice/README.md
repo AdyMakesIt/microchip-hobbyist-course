@@ -74,7 +74,7 @@ Nothing here has been built on a real bench yet. If something does not work, tha
 ## Ready-made projects and hardware files
 
 * **Working projects:** [`projects/`](projects/README.md) holds complete, ready-to-open projects for the builds (PlatformIO for the ATmega328P, MPLAB X for the PIC).
-* **Hardware files:** [`hardware/`](hardware/README.md) holds the KiCad schematic location, a **parts list** and a **connection list** you can use to design a PCB. See [Taking a project further](../start-here/07-taking-a-project-further.md).
+* **Hardware files:** [`hardware/`](hardware/README.md) holds a **drawn KiCad schematic and PCB for the AVR dice**, the location for the PIC one, plus a **parts list** and a **connection list** you can use to design a PCB. See [Taking a project further](../start-here/07-taking-a-project-further.md).
 
 ## Folder contents
 
@@ -83,14 +83,18 @@ month-01-electronic-dice/
   README.md                this page
   month-01-avr-build-1-blink.md ...       one page per AVR build
   month-01-pic-build-1-blink.md ...       one page per PIC build
-  images/                  schematic + breadboard picture for every build (avr-N-..., pic-N-...)
+  month-01-avr-bench.md                   printable validation sheet (AVR track)
+  month-01-pic-bench.md                   printable validation sheet (PIC track)
+  images/                  schematic + breadboard picture for every build
+                         (month-01-avr-build-N-..., month-01-pic-build-N-..., SVG and PNG)
   projects/              ready-to-open projects (see projects/README.md)
-  hardware/              KiCad schematic, parts list and connection list
+  hardware/              KiCad folder (the AVR dice schematic is drawn here),
+                         parts list and connection list
   code/
-    avr-1-blink/main.c     one complete file per build
-    avr-2-button/main.c
-    avr-3-dice/main.c
-    pic-1-blink/main.c
-    pic-2-button/main.c
-    pic-3-dice/main.c
+    month-01-avr-build-1-blink/main.c     one complete file per build
+    month-01-avr-build-2-button/main.c
+    month-01-avr-build-3-dice/main.c
+    month-01-pic-build-1-blink/main.c
+    month-01-pic-build-2-button/main.c
+    month-01-pic-build-3-dice/main.c
 ```

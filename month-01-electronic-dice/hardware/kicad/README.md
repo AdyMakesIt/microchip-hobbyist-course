@@ -16,4 +16,10 @@ Rules:
 * Use the **parts list** in `../exports/` for values and footprints, and the **connection list** to check your wiring.
 * Do **not** commit KiCad backups or caches (the repository's `.gitignore` already excludes them).
 
-*No schematic has been drawn here yet.*
+**Present in this folder:**
+
+* `month-01-avr-electronic-dice/month-01-avr-electronic-dice.kicad_pcb`
+* `month-01-avr-electronic-dice/month-01-avr-electronic-dice.kicad_pro`
+* `month-01-avr-electronic-dice/month-01-avr-electronic-dice.kicad_sch`
+
+Check the names above against the table: if a KiCad project sits in its own subfolder, say so here so people can find it.

@@ -37,8 +37,6 @@ What each part does:
 
 ![Breadboard layout for build 1](images/month-01-pic-build-1-breadboard.svg)
 
-(The picture is also available as a sharper [SVG](images/month-01-pic-build-1-breadboard.svg). Open it in a browser and zoom in.)
-
 **Before you start:** power OFF, PICkit 3 unplugged. Each step below is one thing to plug in.
 Hole names such as **16b** mean *column 16, row b*; see the
 [breadboard basics](../start-here/05-electronics-and-breadboard-basics.md#how-the-holes-are-connected).

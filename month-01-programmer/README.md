@@ -94,8 +94,9 @@ month-01-programmer/
   month-01-isp-build-1-minimum-board.md
   month-01-isp-build-2-programmer.md
   month-01-isp-build-3-program-a-chip.md
+  month-01-isp-bench.md                 printable validation sheet
   images/                           schematic + breadboard picture for every build
   projects/              ready-to-open projects (see projects/README.md)
-  hardware/              KiCad schematic, parts list and connection list
+  hardware/              KiCad folder, parts list and connection list
   code/month-01-isp-build-1-minimum-board/month-01-isp-build-1-minimum-board.ino        the blink sketch (ArduinoISP comes with the Arduino IDE)
 ```
