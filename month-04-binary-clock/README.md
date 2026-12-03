@@ -71,10 +71,11 @@ A **CR2032 coin cell with a holder**, for keeping the time while the board is of
 ```text
 month-04-binary-clock/
   README.md                          this page
-  build-1-blink.md ... month-04-build-3-binary-clock.md
+  month-04-build-1-blink.md ... month-04-build-3-binary-clock.md
+  month-04-bench.md                    printable validation sheet
   images/                            schematic + breadboard picture for every build
   projects/              ready-to-open projects (see projects/README.md)
-  hardware/              KiCad schematic, parts list and connection list
+  hardware/              KiCad folder, parts list and connection list
   code/
     month-04-build-1-blink/main.c             one complete file per build
     month-04-build-2-rtc-hello/main.c
