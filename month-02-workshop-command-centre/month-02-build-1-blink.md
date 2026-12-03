@@ -19,7 +19,7 @@
 
 ![Breadboard layout for build 1](images/month-02-build-1-breadboard.svg)
 
-(Sharper [SVG](images/month-02-build-1-breadboard.svg).) Power OFF while you build. New to the hole names (like **13j**)? See
+Power OFF while you build. New to the hole names (like **13j**)? See
 [breadboard basics](../start-here/05-electronics-and-breadboard-basics.md#how-the-holes-are-connected).
 
 <!-- placement:1 -->

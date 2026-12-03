@@ -77,9 +77,10 @@ Everything from Month 1 (breadboard, 5 V supply, PICkit 3, multimeter, MPLAB X +
 month-02-workshop-command-centre/
   README.md                      this page
   month-02-build-1-blink.md ...  month-02-build-4-command-centre.md
+  month-02-bench.md                      printable validation sheet
   images/                        schematic + breadboard picture for every build (SVG and PNG)
   projects/                      ready-to-open projects (see projects/README.md)
-  hardware/                      KiCad schematic, parts list and connection list
+  hardware/                      KiCad folder, parts list and connection list
   code/
     month-02-build-1-blink/main.c           one complete file per build
     month-02-build-2-hello-expander/main.c
