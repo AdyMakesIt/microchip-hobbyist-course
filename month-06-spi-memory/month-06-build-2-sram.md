@@ -1,6 +1,6 @@
 # Month 6 · Build 2 – The SRAM
 
-[← Build 1](build-1-hello-spi.md) · [Month 6](README.md) · [Next: Build 3 →](build-3-fast-and-slow.md)
+[← Build 1](month-06-build-1-hello-spi.md) · [Month 6](README.md) · [Next: Build 3 →](month-06-build-3-fast-and-slow.md)
 
 **Goal:** a second memory chip, the 23LC1024 SRAM, joins the same three SPI wires. The program stores 256 bytes in it, reads them back, and then shows them one at a time on the LEDs as a binary count.
 
@@ -45,14 +45,14 @@ This program **always sets the mode itself** (sequential) and then reads the mod
 
 ## 3. What you are adding
 
-![Schematic for build 2](images/build-2-schematic.png)
+![Schematic for build 2](images/month-06-build-2-schematic.svg)
 
 * **U3, the 23LC1024:** the same three SPI wires as the EEPROM; **CS** to RB3 (pin 7). Pin 3 (SIO2) and pin 7 (HOLD) go to 3.3 V: HOLD must be HIGH, and SIO2 is only used in the chip's special four-wire mode, which we do not use.
 * **C4 (100 nF)** across its power pins.
 
 ## 4. Build it
 
-![Breadboard layout for build 2](images/build-2-breadboard.png)
+![Breadboard layout for build 2](images/month-06-build-2-breadboard.svg)
 
 <!-- placement:2 -->
 | Step | Part                   |   Pin(s)    | Where it goes                                                                                                                                             | Notes                                                                                  |
@@ -95,7 +95,7 @@ Same circuit as a connection list:
 
 ## 6. Program it
 
-<!-- code:code/build-2-sram/main.c -->
+<!-- code:code/month-06-build-2-sram/main.c -->
 ```c
 /*
  * Month 6 - Build 2: The SRAM
@@ -361,4 +361,4 @@ What is new:
 * Set the mode to **byte mode** (`0x00`) and run. Which fault code do you get, and why does reading 256 bytes in one command not work any more?
 * Store a message (your name in ASCII) in the SRAM and scroll it across the LEDs.
 
-[← Build 1](build-1-hello-spi.md) · [Month 6](README.md) · [Next: Build 3 →](build-3-fast-and-slow.md)
+[← Build 1](month-06-build-1-hello-spi.md) · [Month 6](README.md) · [Next: Build 3 →](month-06-build-3-fast-and-slow.md)

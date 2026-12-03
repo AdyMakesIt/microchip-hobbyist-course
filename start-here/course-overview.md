@@ -1,7 +1,7 @@
 # Course overview: the 24 months
 
 A high-level plan of what you will build each month, which chips you will use and what else you need.
-**Months 1 to 5 are complete.** Months 6 to 24 are a **plan and may change** as the course develops.
+**Months 1 to 6 are complete.** Months 7 to 24 are a **plan and may change** as the course develops.
 
 Every month uses **two new free-sample chips** (three of each), plus parts from your **lab stock**. The [purchasing plan](purchasing-plan.md) shows what to order and when, and the [parts catalogue](parts-catalogue.md) has the specifications and links.
 
@@ -97,7 +97,7 @@ Every month uses **two new free-sample chips** (three of each), plus parts from 
 
 **Project ideas:** Press-and-hold to reset the counter.
 
-### Month 6: SPI memory (planned)
+### Month 6: SPI memory (complete)
 
 **Subject:** hardware SPI with pin mapping.  **Main chip:** PIC24FJ64GA002.
 
@@ -105,7 +105,7 @@ Every month uses **two new free-sample chips** (three of each), plus parts from 
 
 **Also uses:** PIC24FJ64GA002-I/SP (from earlier months).
 
-**Builds:** 1. Hardware SPI hello; 2. Write and verify the EEPROM; 3. SRAM as a fast buffer.
+**Builds:** 1. Hello, SPI (the EEPROM); 2. The SRAM; 3. Fast and slow memory.
 
 **Project ideas:** Memory tester; Tape recorder: record button presses and replay them; Stream ADC readings into memory.
 

@@ -1,6 +1,6 @@
 # Month 6 · Build 1 – Hello, SPI
 
-[← Month 6](README.md) · [Next: Build 2 →](build-2-sram.md)
+[← Month 6](README.md) · [Next: Build 2 →](month-06-build-2-sram.md)
 
 **Goal:** the PIC24's built-in SPI module talks to the 25LC1024 EEPROM. You will see the EEPROM's **status register** on eight LEDs change when you send it commands.
 
@@ -37,16 +37,16 @@ The EEPROM understands a handful of one-byte commands. You send the command, the
 
 The **status register** holds two bits you will use:
 
-| Bit | Name    | Meaning                                                             |
-| :-: | ------- | ------------------------------------------------------------------- |
-|  0  | **WIP** | write in progress: the chip is busy storing data                    |
-|  1  | **WEL** | write enable latch: 1 after WREN, 0 after WRDI or a completed write |
+|  Bit  | Name    | Meaning                                                             |
+| :---: | ------- | ------------------------------------------------------------------- |
+|   0   | **WIP** | write in progress: the chip is busy storing data                    |
+|   1   | **WEL** | write enable latch: 1 after WREN, 0 after WRDI or a completed write |
 
 This build only sends WREN and WRDI and watches **WEL** change. If WEL follows your commands, SPI is working in both directions.
 
 ## 3. What you are building
 
-![Schematic for build 1](images/build-1-schematic.png)
+![Schematic for build 1](images/month-06-build-1-schematic.svg)
 
 * **U1, the PIC24:** wired exactly as in Month 5 (3.3 V on VDD and AVDD, the 10 µF **VCAP** capacitor, MCLR pull-up, programmer leads).
 * **Eight LEDs** on RB8 to RB15 (the top byte of port B), and the heartbeat LED on RA0.
@@ -55,9 +55,9 @@ This build only sends WREN and WRDI and watches **WEL** change. If WEL follows y
 
 ## 4. Build it
 
-![Breadboard layout for build 1](images/build-1-breadboard.png)
+![Breadboard layout for build 1](images/month-06-build-1-breadboard.svg)
 
-(Sharper [SVG](images/build-1-breadboard.svg).) Power OFF, and **breadboard supply at 3.3 V**. Check [which way your row letters run](../start-here/05-electronics-and-breadboard-basics.md#check-which-way-your-row-letters-run) before you start.
+Power OFF, and **breadboard supply at 3.3 V**. Check [which way your row letters run](../start-here/05-electronics-and-breadboard-basics.md#check-which-way-your-row-letters-run) before you start.
 
 <!-- placement:1 -->
 | Step | Part                                  |    Pin(s)    | Where it goes                                                                                                                                              | Notes                                                                                                   |
@@ -173,7 +173,7 @@ Same circuit as a connection list:
 
 Follow the [PIC setup](../start-here/04-pic-setup.md#pic24-and-dspic-the-xc16-compiler) with device **PIC24FJ64GA002**, compiler **XC16**.
 
-<!-- code:code/build-1-hello-spi/main.c -->
+<!-- code:code/month-06-build-1-hello-spi/main.c -->
 ```c
 /*
  * Month 6 - Build 1: Hello, SPI (the EEPROM)
@@ -405,4 +405,4 @@ What to read first: `main()` at the bottom (fifteen lines). Then `spiSetup()` an
 * Change `SPI1CON1` from `0x013E` to `0x003E` (which turns off the "CKE" bit, the clock-edge setting). **Predict first:** will the EEPROM still answer? Then test it. Why does the SPI mode matter?
 * Read the datasheet's table of **status register** bits. Which other bits are there, and what do they do?
 
-[← Month 6](README.md) · [Next: Build 2 →](build-2-sram.md)
+[← Month 6](README.md) · [Next: Build 2 →](month-06-build-2-sram.md)

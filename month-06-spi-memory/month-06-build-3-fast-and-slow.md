@@ -1,6 +1,6 @@
 # Month 6 · Build 3 – Fast and slow memory
 
-[← Build 2](build-2-sram.md) · [Month 6](README.md)
+[← Build 2](month-06-build-2-sram.md) · [Month 6](README.md)
 
 **Goal:** measure how long it takes to store the **same 256 bytes** in each memory. A button switches the LEDs between the SRAM's time and the EEPROM's time.
 
@@ -25,13 +25,13 @@ The PIC24 has hardware timers. **Timer 1** counts the instruction clock divided 
 
 ## 3. What you are adding
 
-![Schematic for build 3](images/build-3-schematic.png)
+![Schematic for build 3](images/month-06-build-3-schematic.svg)
 
 * **SW1**, the push button, on **RA1** (pin 3), with **R11 (10 kΩ) pulling it up to 3.3 V**. Pressing the button pulls RA1 to ground, so a press reads as 0.
 
 ## 4. Build it
 
-![Breadboard layout for build 3](images/build-3-breadboard.png)
+![Breadboard layout for build 3](images/month-06-build-3-breadboard.svg)
 
 <!-- placement:3 -->
 | Step | Part               | Pin(s) | Where it goes                                                 | Notes                                                                                              |
@@ -60,7 +60,7 @@ Same circuit as a connection list:
 
 ## 6. Program it
 
-<!-- code:code/build-3-fast-and-slow/main.c -->
+<!-- code:code/month-06-build-3-fast-and-slow/main.c -->
 ```c
 /*
  * Month 6 - Build 3: Fast and slow memory
@@ -435,4 +435,4 @@ Reading the display: with LED 0 as the right-most digit, `0001 1010` is 16 + 8 +
 
 You used a hardware SPI module with pin mapping, shared one bus between two chips, and measured the real difference between two kinds of memory: the SRAM's speed, and the EEPROM's patience. Next you will meet more ways to talk to chips.
 
-[← Build 2](build-2-sram.md) · [Month 6](README.md)
+[← Build 2](month-06-build-2-sram.md) · [Month 6](README.md)

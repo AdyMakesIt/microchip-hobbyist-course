@@ -31,7 +31,7 @@ the circuit module cannot be imported (a Python error) or `verify()` returned a 
 | Path                                                      | Role                                                                                                                                  | Writes?                                                  |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `maintainer/tools/circuits/__init__.py`                   | the registry `CIRCUITS`: id, month, folder, prefix, image prefix, builds, function                                                    | no                                                       |
-| `maintainer/tools/circuits/month_01.py` ... `month_05.py` | the actual circuits (schematic chains + breadboard items)                                                                             | no                                                       |
+| `maintainer/tools/circuits/month_01.py` ... `month_06.py` | the actual circuits (schematic chains + breadboard items)                                                                             | no                                                       |
 | `maintainer/tools/circuits/_helpers.py`                   | shared snippets: rails, decoupling cap, 5-pin ISP header, MB102/battery, LED unit, 6-pin PICkit header (optional VDD)                 | no                                                       |
 | `maintainer/tools/mhc_draw.py`                            | the model (`Circuit`, `Board`, `IC`), the checker (`verify`), the SVG renderers (`SchDraw`, `BBDraw`), the table helper (`pin_table`) | no                                                       |
 | `maintainer/tools/make_all.py`                            | verify + draw every build                                                                                                             | yes: `<month>/images/*.svg`, `*.png`                     |
@@ -896,6 +896,12 @@ Three practical notes for a real board:
    Optional fields used elsewhere: `doc_key` (default marker key for the folder),
    `proj_label`, `pic_device`, `compiler`, `proj_note` (make_projects), `sheet_prefix`/
    `sheet_filename` (bench sheet name).
+
+   **`proj_label` or `compiler` must be present if the month has PIC or AVR builds**, otherwise
+   `make_projects.py` skips the folder: the month disappears from `PROJECT_STATUS.md`, its
+   `projects/README.md` files are not written, and an AVR build can be mistaken for a PIC build.
+   Month 1 sets them on the PIC entry (the entry that carries the shared month-01 folder);
+   Months 2 to 6 set `proj_label`, `pic_device` and `compiler` on their single entry.
 
 5. Create the month folder, its build pages and `code/<build>/main.c`.
 6. Put the four marker types in each page where the generated content belongs.

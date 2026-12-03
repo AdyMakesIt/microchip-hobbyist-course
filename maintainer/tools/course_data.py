@@ -27,9 +27,10 @@ CHIPS = {
     "mcp7940n":     chip("MCP7940N-I/P", "MCP7940N", "PDIP-8", "1.8–5.5 V", "I2C real-time clock with battery input; needs a 32.768 kHz crystal"),
     "pic24fj64ga002": chip("PIC24FJ64GA002-I/SP", "PIC24FJ64GA002", "SPDIP-28", "2.0–3.6 V", "16-bit PIC24F microcontroller (3.3 V only)"),
     "24lc512":      chip("24LC512-I/P", "24LC512", "PDIP-8", "2.5–5.5 V", "512 Kbit (64 KB) I2C EEPROM"),
-    # ---- months 6 to 24
+    # ---- month 6
     "25lc1024":     chip("25LC1024-I/P", "25LC1024", "PDIP-8", "2.5–5.5 V", "1 Mbit (128 KB) SPI EEPROM"),
     "23lc1024":     chip("23LC1024-I/P", "23LC1024", "PDIP-8", "2.5–5.5 V", "1 Mbit (128 KB) SPI SRAM"),
+    # ---- months 7 to 24
     "mcp23s17":     chip("MCP23S17-E/SP", "MCP23S17", "SPDIP-28", "1.8–5.5 V", "16-bit SPI I/O expander"),
     "mcp23008":     chip("MCP23008-E/P", "MCP23008", "PDIP-18", "1.8–5.5 V", "8-bit I2C I/O expander"),
     "mcp2221a":     chip("MCP2221A-I/P", "MCP2221A", "PDIP-14", "3.0–5.5 V", "USB to UART / I2C / GPIO bridge"),
@@ -129,7 +130,7 @@ TOOLS = [
 # ----------------------------------------------------------------------------------------------
 # THE PLAN.  samples = the TWO new chips ordered (three of each) that month.
 #   uses  = other chips from earlier months that the month also uses (so the reader can see the whole bill of chips)
-#   stock = lab-stock quantities for Months 6 to 24 (estimates); Months 1 to 5 are computed from the circuits.
+#   stock = lab-stock quantities for Months 7 to 24 (estimates); Months 1 to 6 are computed from the circuits.
 # ----------------------------------------------------------------------------------------------
 def month(n, title, theme, host, samples, learn, builds, projects, stock=None, buy="", status="planned", uses=()):
     return dict(n=n, title=title, theme=theme, host=host, samples=list(samples), learn=learn, builds=list(builds),
@@ -148,9 +149,9 @@ PLAN = [
     month(5, "A 16-bit chip at 3.3 V", "PIC24, XC16 and EEPROM", "PIC24FJ64GA002", ["pic24fj64ga002", "24lc512"],
           "3.3 V supplies; a 16-bit core; EEPROM pages and ACK polling", ["Blink at 3.3 V", "EEPROM hello", "Boot counter"], ["Press-and-hold to reset the counter"], status="built"),
     month(6, "SPI memory", "hardware SPI with pin mapping", "PIC24FJ64GA002", ["25lc1024", "23lc1024"],
-          "The PIC24's built-in SPI and peripheral pin select; EEPROM versus SRAM speed", ["Hardware SPI hello", "Write and verify the EEPROM", "SRAM as a fast buffer"],
+          "The PIC24's built-in SPI and peripheral pin select; EEPROM versus SRAM speed", ["Hello, SPI (the EEPROM)", "The SRAM", "Fast and slow memory"],
           ["Memory tester", "Tape recorder: record button presses and replay them", "Stream ADC readings into memory"],
-          {"led": 9, "r330": 9, "r10k": 2, "c100n": 4, "c10u": 1, "btn": 2, "wires": 40, "dupont": 5}, uses=["pic24fj64ga002"]),
+          {"led": 9, "r330": 9, "r10k": 2, "c100n": 4, "c10u": 1, "btn": 2, "wires": 40, "dupont": 5}, status="built", uses=["pic24fj64ga002"]),
     month(7, "Hardware SPI and I2C on AVR", "expanders on a classic AVR", "ATmega328P", ["mcp23s17", "mcp23008"],
           "The ATmega328P's SPI and TWI hardware; comparing SPI and I2C", ["TWI hello (MCP23008)", "SPI hello (MCP23S17)", "Both: 16 LEDs"],
           ["16-LED bar graph", "Keypad scanner", "A memory-game"],

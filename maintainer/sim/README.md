@@ -1,16 +1,19 @@
 # Logic tests
 
-These tests run each build's **unmodified `main.c`** on a PC against a model of the chip's pins, the I2C bus and (for Month 2) an MCP23017 that follows
-the datasheet protocol. They need only `g++` (any recent version).
+These tests run each build's **unmodified `main.c`** on a PC against a model of the chip's pins, the I2C bus, the SPI bus and the memory chips
+(MCP23017, MCP3008, MCP4822, MCP7940N, 24LC512, 25LC1024, 23LC1024), each following its datasheet protocol. They need only `g++` (any recent version).
 
 ```sh
-sh maintainer/sim/m01_pic/run_tests.sh   # Month 1, PIC track
-sh maintainer/sim/m01_avr/run_tests.sh   # Month 1, ATmega328P track
-sh maintainer/sim/m02/run_tests.sh       # Month 2
-sh maintainer/sim/m03/run_tests.sh       # Month 3
-sh maintainer/sim/m04/run_tests.sh       # Month 4
-sh maintainer/sim/m05/run_tests.sh       # Month 5
+sh maintainer/sim/month_01_pic/run_tests.sh   # Month 1, PIC track
+sh maintainer/sim/month_01_avr/run_tests.sh   # Month 1, ATmega328P track
+sh maintainer/sim/month_02/run_tests.sh       # Month 2
+sh maintainer/sim/month_03/run_tests.sh       # Month 3
+sh maintainer/sim/month_04/run_tests.sh       # Month 4
+sh maintainer/sim/month_05/run_tests.sh       # Month 5
+sh maintainer/sim/month_06/run_tests.sh       # Month 6
 ```
+
+One folder per month, named after the circuit entry in `tools/circuits/__init__.py`. `check_all.py` finds and runs them all.
 
 ## What they prove
 
@@ -19,6 +22,9 @@ sh maintainer/sim/m05/run_tests.sh       # Month 5
 * LED, button, mode, speed and piezo behaviour as described on each page, including contact bounce and long presses
 * fault codes (1, 2 and 3 blinks) when the expander is missing, refuses a read, or reads back wrongly
 * the dice show all six legal faces and roll **once** per press
+* the SPI frames: command words, 16-bit addressing, page boundaries, and that only the chip whose CS is low answers
+* the PIC24's peripheral pin select (the SPI signals mapped to the pins the pages say), and that the pin-map registers are not written while locked
+* EEPROM behaviour: the write-enable latch, the busy time and status polling; SRAM behaviour: the mode register, and data read back exactly as written
 
 ## What they cannot prove
 

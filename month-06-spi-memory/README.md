@@ -14,11 +14,11 @@ You will put two different memory chips on the same three SPI wires and compare 
 
 Do them in order. Each ends with a **pass check**.
 
-|  #  | Build                                            | You add                              | You prove                                                |
-| :-: | ------------------------------------------------ | ------------------------------------ | -------------------------------------------------------- |
-|  1  | [Hello, SPI](build-1-hello-spi.md)               | the PIC, eight LEDs, the 25LC1024    | the SPI module, the pin mapping and the EEPROM all work  |
-|  2  | [The SRAM](build-2-sram.md)                      | the 23LC1024 on the same three wires | two chips can share a bus, each with its own chip select |
-|  3  | [Fast and slow memory](build-3-fast-and-slow.md) | a button                             | you can measure how much slower the EEPROM is            |
+|  #  | Build                                                     | You add                              | You prove                                                |
+| :-: | --------------------------------------------------------- | ------------------------------------ | -------------------------------------------------------- |
+|  1  | [Hello, SPI](month-06-build-1-hello-spi.md)               | the PIC, eight LEDs, the 25LC1024    | the SPI module, the pin mapping and the EEPROM all work  |
+|  2  | [The SRAM](month-06-build-2-sram.md)                      | the 23LC1024 on the same three wires | two chips can share a bus, each with its own chip select |
+|  3  | [Fast and slow memory](month-06-build-3-fast-and-slow.md) | a button                             | you can measure how much slower the EEPROM is            |
 
 **Status:** the logic of all three programs, including the SPI module, the pin mapping, both memory chips (the EEPROM's write-enable, status polling and 5 ms busy time; the SRAM's modes) and the timing measurement,
 has been tested against a simulated PIC24 (see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures are machine-checked against the schematics.
@@ -60,7 +60,7 @@ Everything this month runs at **3.3 V**, exactly as in Month 5.
 
 1. Set **both** supply jumpers on your breadboard power module to **3.3 V**, and **measure the rails** with the multimeter before the chip goes in: **3.2 V to 3.4 V**.
 2. **Never connect a 5 V signal to this board.** The PIC24's supply must stay between 2.0 V and 3.6 V.
-3. The **PICkit 3's VDD lead** goes to the 3.3 V rail.
+3. The **MB102 powers the board**; the PICkit 3's VDD lead is **not connected** (as in Month 5).
 4. LEDs use **330 Ω** resistors.
 5. **Take a photo of your Month 5 board**, then clear it. Month 6 uses the same PIC24 with a new layout.
 
@@ -76,12 +76,13 @@ Both memory chips work from 2.5 V to 5.5 V, so they are happy at 3.3 V.
 ```text
 month-06-spi-memory/
   README.md                          this page
-  build-1-hello-spi.md ... build-3-fast-and-slow.md
+  month-06-build-1-hello-spi.md ... month-06-build-3-fast-and-slow.md
+  month-06-bench.md                    printable validation sheet
   images/                            schematic + breadboard picture for every build
   projects/              ready-to-open projects (see projects/README.md)
-  hardware/              KiCad schematic, parts list and connection list
+  hardware/              KiCad folder, parts list and connection list
   code/
-    build-1-hello-spi/main.c         one complete file per build
-    build-2-sram/main.c
-    build-3-fast-and-slow/main.c
+    month-06-build-1-hello-spi/main.c      one complete file per build
+    month-06-build-2-sram/main.c
+    month-06-build-3-fast-and-slow/main.c
 ```
