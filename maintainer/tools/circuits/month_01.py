@@ -28,17 +28,15 @@ def month_01_avr():
     c.chain(("J1", 5), ["GND"], 1)
 
     # Build 1 blinks D4 (centre LED); Build 3 adds the rest of the dice LEDs.
-    leds = [
-        (2,  "D1", "R2", 3, "9g",  "PD0"),
-        (3,  "D2", "R3", 3, "10g", "PD1"),
-        (4,  "D3", "R4", 3, "11g", "PD2"),
-        (5,  "D4", "R5", 1, "12g", "PD3"),
-        (6,  "D5", "R6", 3, "13g", "PD4"),
-        (11, "D6", "R7", 3, "18g", "PD5"),
-        (12, "D7", "R8", 3, "19g", "PD6"),
-    ]
-    for pin, d, r, bld, _src, _net in leds:
-        c.chain(("U1", pin), [f"R:{r}:680R", f"LED:{d}:red", "GND"], bld)
+    c.chain(("U1", 2), ["R:R2:680R", "LED:D1:red", "GND"], 3)
+    c.chain(("U1", 3), ["R:R3:680R", "LED:D2:red", "GND"], 3)    
+    c.chain(("U1", 4), ["LED:D3:red", "R:R4:680R",  "GND"], 3)
+    c.chain(("U1", 5), ["LED:D4:red", "R:R5:680R",  "GND"], 1)
+    c.chain(("U1", 6), ["LED:D5:red", "R:R6:680R",  "GND"], 3)
+    c.chain(("U1", 11), ["R:R7:680R", "LED:D6:red", "GND"], 3)
+    c.chain(("U1", 12), ["R:R8:680R", "LED:D7:red", "GND"], 3)
+    
+    # Switch: Build 2 adds the button, which connects PD0 to GND when pressed.
     c.chain(("U1", 23), ["SW:SW1:ROLL", "GND"], 2)
 
     b = Board(c)
@@ -54,38 +52,38 @@ def month_01_avr():
     b.lead("J1", 3, "19c", 1, "MOSI"); b.lead("J1", 5, "TN6", 1, "GND")
 
     # D1 (Build 3, PD0): cols 25-26 (top)
-    b.wire("9j", "25e", 3, "PD0")
-    b.two("R2", "25d", "26b", 3)
+    b.wire("9j", "27e", 3, "PD0")
+    b.two("R2", "27d", "26b", 3)
     b.two("D1", "26a", "TN26", 3)
 
     # D2 (Build 3, PD1): cols 27-28 (top)
-    b.wire("10j", "35e", 3, "PD1")
-    b.two("R3", "35d", "34b", 3)
+    b.wire("10j", "33e", 3, "PD1")
+    b.two("R3", "33d", "34b", 3)
     b.two("D2", "34a", "TN34", 3)
 
     # D3 (Build 3, PD2): cols 29-30 (top)
-    b.wire("11j", "27d", 3, "PD2")
-    b.two("R4", "27e", "28f", 3)
-    b.two("D3", "28g", "BN28", 3)
-
+    b.wire("11j", "28h", 3, "PD2")
+    b.two("R4", "28d", "TN28", 3)
+    b.two("D3", "28f", "28e", 3)
+    
     # D4 (Build 1 centre blink LED, PD3): cols 31-32 (top)
-    b.wire("12j", "29d", 1, "PD3")
-    b.two("R5", "29e", "30f", 1)
-    b.two("D4", "30g", "BN30", 1)
-
+    b.wire("12j", "30j", 1, "PD3")
+    b.two("R5", "30d", "TN30", 1)
+    b.two("D4", "30f", "30e", 1)
+    
     # D5 (Build 3, PD4): cols 33-34 (top)
-    b.wire("13j", "31d", 3, "PD4")
-    b.two("R6", "31e", "32f", 3)
-    b.two("D5", "32g", "BN32", 3)
+    b.wire("13j", "32j", 3, "PD4")
+    b.two("R6", "32d", "TN32", 3)
+    b.two("D5", "32f", "32e", 3)
 
     # D6 (Build 3, PD5): cols 35-36 (bottom)
-    b.wire("18j", "25f", 3, "PD5")
-    b.two("R7", "25g", "26i", 3)
+    b.wire("18j", "27f", 3, "PD5")
+    b.two("R7", "27g", "26i", 3)
     b.two("D6", "26j", "BN26", 3)
 
     # D7 (Build 3, PD6): cols 37-38 (bottom)
-    b.wire("19j", "35f", 3, "PD6")
-    b.two("R8", "35g", "34i", 3)
+    b.wire("19j", "33f", 3, "PD6")
+    b.two("R8", "33g", "34i", 3)
     b.two("D7", "34j", "BN34", 3)
 
     b.switch("SW1", 22, 2, flip=True); b.wire("22d", "13c", 2, "PC0"); b.wire("24g", "BN24", 2, "GND")
@@ -117,52 +115,84 @@ def month_01_pic():
     c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1)
     c.chain(("J1", 5), ["NET:PGC"], 1)
-    leds = [(11, "RC0", "D1", "R2", 1, "top left"), (12, "RC1", "D2", "R3", 3, "middle left"),
-            (13, "RC2", "D3", "R4", 3, "bottom left"), (14, "RC3", "D4", "R5", 3, "centre"),
-            (15, "RC4", "D5", "R6", 3, "top right"), (16, "RC5", "D6", "R7", 3, "middle right"),
-            (17, "RC6", "D7", "R8", 3, "bottom right")]
-    for pin, nm, d, r, b, pos in leds:
-        c.chain(("U1", pin), [f"R:{r}:680R", f"LED:{d}:red", "GND"], b)
+    c.chain(("U1", 11), ["LED:D1:red", "R:R2:680R",  "GND"], 1)
+    c.chain(("U1", 12), ["R:R3:680R", "LED:D2:red", "GND"], 3)
+    c.chain(("U1", 13), ["LED:D3:red", "R:R4:680R",  "GND"], 3)
+    c.chain(("U1", 14), ["R:R5:680R", "LED:D4:red", "GND"], 3)
+    c.chain(("U1", 15), ["LED:D5:red", "R:R6:680R",  "GND"], 3)
+    c.chain(("U1", 16), ["R:R7:680R", "LED:D6:red", "GND"], 3)
+    c.chain(("U1", 17), ["R:R8:680R", "LED:D7:red", "GND"], 3)
     # --- build 2
     c.chain(("U1", 2), ["SW:SW1:ROLL", "GND"], 2)
 
     b = Board(c)
-    # IC at column 8 (MB102 occupies cols 1-7, hangs off left end)
+    # Same breadboard layout as the AVR track: chip at column 8, MB102 at column 1, the seven LED
+    # units and the button in the same holes.  Only the far end of each signal wire differs, because
+    # the PIC's LED pins (11-17) sit in different holes from the AVR's (2-6, 11, 12).
     b.ic("U1", 8, 1)
     # MB102 power supply at left end of rails (column 1) - powers all builds, hangs off left end
     b.mb102(build=1, col=1, voltage="5 V")
     # power pins - chip power from rails (no rail bridging needed; breadboard has continuous rails)
-    b.wire("16b", "TP16", 1, "+5V")          # pin 20 VDD
-    b.wire("17b", "TN17", 1, "GND")          # pin 19 VSS
+    b.wire("16c", "TP16", 1, "+5V")          # pin 20 VDD
+    b.wire("17c", "TN17", 1, "GND")          # pin 19 VSS
     b.wire("15h", "BN15", 1, "GND")          # pin 8 VSS
-    b.two("C1", "16c", "17c", 1)             # decoupling across VDD/VSS
-    # reset + programmer
-    b.two("R1", "8g", "BP8", 1)              # MCLR pull-up
+    b.two("C1", "16d", "17d", 1)             # decoupling across VDD/VSS, just above the chip
+    # reset + programmer (same holes the AVR track uses for reset and the programmer GND lead)
+    b.two("R1", "8i", "BP8", 1)              # MCLR pull-up
     b.lead("J1", 1, "8h", 1, "MCLR")
-    b.lead("J1", 3, "TN5", 1, "VSS")
+    b.lead("J1", 3, "TN6", 1, "VSS")
     b.lead("J1", 4, "8c", 1, "PGD")
     b.lead("J1", 5, "9c", 1, "PGC")
-    # LED units: wire to (col,a); resistor (col,d)->(col,g); LED (col,h)->bottom GND rail
-    pinhole = {11: "18h", 12: "19h", 13: "20h", 14: "21h", 15: "21b", 16: "20b", 17: "19b"}
-    for i, (pin, nm, d, r, bld, pos) in enumerate(leds):
-        uc = 25 + i
-        b.wire(pinhole[pin], f"{uc}a", bld, nm)
-        b.two(r, f"{uc}d", f"{uc}g", bld)
-        b.two(d, f"{uc}h", f"BN{uc}", bld)
-    # button
-    b.switch("SW1", 3, 2)
-    b.wire("3a", "TN3", 2, "GND")
-    b.wire("5g", "9g", 2, "RA0")
+    # Build 1 blinks D1 (RC0) in the centre unit (column 29), exactly where the AVR build 1 LED sits.
+    # Like the AVR dice layout, the three units in columns 27, 29 and 31 are LED first: the chip wire
+    # lands in the bottom strip, the LED crosses to the top strip, and the resistor runs to the top rail.
+    b.wire("18j", "30j", 1, "RC0")
+    b.two("R2", "30d", "TN30", 1)
+    b.two("D1", "30f", "30e", 1)
+    # Build 3: the six remaining units occupy the same holes, with the same resistor and LED labels,
+    # as the AVR track.  Only the wire back to the chip differs, because the PIC's LED pins 11-17 sit
+    # in different holes from the AVR's (18j, 19j, 20j, 21j along the bottom; 21c, 20c, 19c along the
+    # top).  D4 takes the AVR's D1 unit (columns 25-26 top), because the PIC blinks D1 in column 29.
+    # D2 / RC1 (pin 12): columns 35-34 top edge, LED to the top rail
+    b.wire("19j", "33e", 3, "RC1")
+    b.two("R3", "33d", "34b", 3)
+    b.two("D2", "34a", "TN34", 3)
+    # D3 / RC2 (pin 13): column 27, LED first, resistor to the top rail
+    b.wire("20j", "28h", 3, "RC2")
+    b.two("R4", "28d", "TN28", 3)
+    b.two("D3", "28f", "28e", 3)
+    # D4 / RC3 (pin 14): columns 25-26 top edge, LED to the top rail
+    b.wire("21j", "27e", 3, "RC3")
+    b.two("R5", "27d", "26b", 3)
+    b.two("D4", "26a", "TN26", 3)
+    # D5 / RC4 (pin 15): column 31, LED first, resistor to the top rail
+    b.wire("21c", "32j", 3, "RC4")
+    b.two("R6", "32d", "TN32", 3)
+    b.two("D5", "32f", "32e", 3)
+    # D6 / RC5 (pin 16): columns 25-26 bottom edge, LED to the bottom rail.  The two halves of a
+    # column are separate strips, so this unit and the one above it never touch.
+    b.wire("20c", "27f", 3, "RC5")
+    b.two("R7", "27g", "26i", 3)
+    b.two("D6", "26j", "BN26", 3)
+    # D7 / RC6 (pin 17): columns 35-34 bottom edge, LED to the bottom rail
+    b.wire("19c", "33f", 3, "RC6")
+    b.two("R8", "33g", "34i", 3)
+    b.two("D7", "34j", "BN34", 3)
+    # button: same column as the AVR (legs in 22e, 24e, 22f, 24f); RA0 is a bottom-half pin, so the
+    # signal comes from 24f and the GND leg from 22e
+    b.switch("SW1", 22, 2, flip=False)
+    b.wire("22d", "TN22", 2, "GND")
+    b.wire("24g", "9g", 2, "RA0")
     return c, b
 
 # ---------------------------------------------------------------------------------
-# MONTH 1, PART B (optional) - ATmega328P as an AVR programmer
+# MONTH 1, ISP (optional) - ATmega328P as an AVR programmer
 # ---------------------------------------------------------------------------------
 MONTH_01_ISP_BUILDS = {1: "Build B1 - The minimum ATmega328P board", 2: "Build B2 - Turn it into a programmer",
               3: "Build B3 - Program a second chip"}
 
 def month_01_isp():
-    c = Circuit("Month 1 Part B")
+    c = Circuit("Month 1 ISP")
     c.ic("J2", "USB-serial adapter", 4, "skinny", {1: "GND", 2: "TXD (to chip RXD)", 3: "RXD (from chip TXD)", 4: "DTR"},
          at=(20, 40), sides={1: "R", 2: "R", 3: "R", 4: "R"}, connector=True, named_only=True)
     c.ic("J3", "USBasp ISP", 6, "skinny", {1: "MISO", 3: "SCK", 4: "MOSI", 5: "RESET", 6: "GND"},

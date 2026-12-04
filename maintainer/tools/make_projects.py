@@ -138,7 +138,7 @@ def generate():
         if avr: pr.append("| [`platformio/`](platformio/) | PlatformIO projects for the ATmega328P builds: open the folder in VS Code and press Build and Upload |")
         pr += ["", "The source on the build pages comes from `../code/`; these projects always hold an identical copy (checked automatically).", ""]
         write(os.path.join(base, "projects", "README.md"), "\n".join(pr))
-    # Part B Arduino sketch
+    # ISP Arduino sketch
     pb = os.path.join(ROOT, "month-01-programmer")
     ino = os.path.join(pb, "code", "month-01-isp-build-1-minimum-board", "month-01-isp-build-1-minimum-board.ino")
     write(os.path.join(pb, "projects", "arduino", "month-01-isp-build-1-minimum-board", "month-01-isp-build-1-minimum-board.ino"), read(ino))

@@ -1,0 +1,46 @@
+Reference,Value / part,Type,Suggested KiCad footprint (check it matches your part),Added in build
+J1,ISP programmer,connector,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,1
+U1,ATmega328P-PU,IC,Package_DIP:DIP-28_W7.62mm,1
+U2,MCP23008-E/SP,IC,Package_DIP:DIP-18_W7.62mm,1
+U3,MCP23S17-E/SP,IC,Package_DIP:DIP-28_W7.62mm,2
+C1,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C2,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C3,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C4,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
+D1,red,LED,LED_THT:LED_D5.0mm,1
+D2,red,LED,LED_THT:LED_D5.0mm,3
+D3,red,LED,LED_THT:LED_D5.0mm,3
+D4,red,LED,LED_THT:LED_D5.0mm,3
+D5,red,LED,LED_THT:LED_D5.0mm,3
+D6,red,LED,LED_THT:LED_D5.0mm,3
+D7,red,LED,LED_THT:LED_D5.0mm,3
+D8,red,LED,LED_THT:LED_D5.0mm,3
+D9,red,LED,LED_THT:LED_D5.0mm,2
+D10,red,LED,LED_THT:LED_D5.0mm,3
+D11,red,LED,LED_THT:LED_D5.0mm,3
+D12,red,LED,LED_THT:LED_D5.0mm,3
+D13,red,LED,LED_THT:LED_D5.0mm,3
+D14,red,LED,LED_THT:LED_D5.0mm,3
+D15,red,LED,LED_THT:LED_D5.0mm,3
+D16,red,LED,LED_THT:LED_D5.0mm,3
+R1,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R2,4.7 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R3,4.7 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R4,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R5,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,2
+R6,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R7,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R8,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R9,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R10,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R11,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R12,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R13,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R14,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,2
+R15,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R16,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R17,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R18,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R19,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R20,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R21,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3

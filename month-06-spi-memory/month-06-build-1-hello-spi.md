@@ -37,10 +37,10 @@ The EEPROM understands a handful of one-byte commands. You send the command, the
 
 The **status register** holds two bits you will use:
 
-|  Bit  | Name    | Meaning                                                             |
-| :---: | ------- | ------------------------------------------------------------------- |
-|   0   | **WIP** | write in progress: the chip is busy storing data                    |
-|   1   | **WEL** | write enable latch: 1 after WREN, 0 after WRDI or a completed write |
+| Bit | Name    | Meaning                                                             |
+| :-: | ------- | ------------------------------------------------------------------- |
+|  0  | **WIP** | write in progress: the chip is busy storing data                    |
+|  1  | **WEL** | write enable latch: 1 after WREN, 0 after WRDI or a completed write |
 
 This build only sends WREN and WRDI and watches **WEL** change. If WEL follows your commands, SPI is working in both directions.
 

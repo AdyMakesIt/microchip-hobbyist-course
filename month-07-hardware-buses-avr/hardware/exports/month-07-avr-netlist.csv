@@ -1,0 +1,44 @@
+Net,Pins on this net
++5V,C1.1; C2.1; C3.1; C4.1; R1.2; R2.2; R3.2; R4.2; R5.2; U1.20 (AVCC); U1.7 (VCC); U2.18 (VDD); U3.9 (VDD)
+GND,C1.2; C2.2; C3.2; C4.2; D1.K; D10.K; D11.K; D12.K; D13.K; D14.K; D15.K; D16.K; D2.K; D3.K; D4.K; D5.K; D6.K; D7.K; D8.K; D9.K; J1.5 (GND); U1.22 (GND); U1.8 (GND); U2.3 (A2); U2.4 (A1); U2.5 (A0); U2.9 (VSS); U3.10 (VSS); U3.15 (A0); U3.16 (A1); U3.17 (A2)
+CS,U1.16 (PB2 (CS)); U3.11 (CS)
+(unnamed) D1.A/R6.2,D1.A; R6.2
+(unnamed) D10.A/R15.2,D10.A; R15.2
+(unnamed) D11.A/R16.2,D11.A; R16.2
+(unnamed) D12.A/R17.2,D12.A; R17.2
+(unnamed) D13.A/R18.2,D13.A; R18.2
+(unnamed) D14.A/R19.2,D14.A; R19.2
+(unnamed) D15.A/R20.2,D15.A; R20.2
+(unnamed) D16.A/R21.2,D16.A; R21.2
+(unnamed) D2.A/R7.2,D2.A; R7.2
+(unnamed) D3.A/R8.2,D3.A; R8.2
+(unnamed) D4.A/R9.2,D4.A; R9.2
+(unnamed) D5.A/R10.2,D5.A; R10.2
+(unnamed) D6.A/R11.2,D6.A; R11.2
+(unnamed) D7.A/R12.2,D7.A; R12.2
+(unnamed) D8.A/R13.2,D8.A; R13.2
+(unnamed) D9.A/R14.2,D9.A; R14.2
+I2C_RESET,R4.1; U2.6 (RESET)
+MISO,J1.1 (MISO); U1.18 (PB4 (MISO)); U3.14 (SO)
+MOSI,J1.3 (MOSI); U1.17 (PB3 (MOSI)); U3.13 (SI)
+(unnamed) R10.1/U2.14,R10.1; U2.14 (GP4)
+(unnamed) R11.1/U2.15,R11.1; U2.15 (GP5)
+(unnamed) R12.1/U2.16,R12.1; U2.16 (GP6)
+(unnamed) R13.1/U2.17,R13.1; U2.17 (GP7)
+(unnamed) R14.1/U3.21,R14.1; U3.21 (GPA0)
+(unnamed) R15.1/U3.22,R15.1; U3.22 (GPA1)
+(unnamed) R16.1/U3.23,R16.1; U3.23 (GPA2)
+(unnamed) R17.1/U3.24,R17.1; U3.24 (GPA3)
+(unnamed) R18.1/U3.25,R18.1; U3.25 (GPA4)
+(unnamed) R19.1/U3.26,R19.1; U3.26 (GPA5)
+(unnamed) R20.1/U3.27,R20.1; U3.27 (GPA6)
+(unnamed) R21.1/U3.28,R21.1; U3.28 (GPA7)
+(unnamed) R6.1/U2.10,R6.1; U2.10 (GP0)
+(unnamed) R7.1/U2.11,R7.1; U2.11 (GP1)
+(unnamed) R8.1/U2.12,R8.1; U2.12 (GP2)
+(unnamed) R9.1/U2.13,R9.1; U2.13 (GP3)
+RESET,J1.4 (RESET); R1.1; U1.1 (RESET)
+SCK,J1.2 (SCK); U1.19 (PB5 (SCK)); U3.12 (SCK)
+SCL,R3.1; U1.28 (PC5 (SCL)); U2.1 (SCL)
+SDA,R2.1; U1.27 (PC4 (SDA)); U2.2 (SDA)
+SPI_RESET,R5.1; U3.18 (RESET)

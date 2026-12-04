@@ -61,12 +61,11 @@ The quantities below are the **largest amount you use in any one month**, plus a
 
 ### Round B: before Month 7
 
-| Item                            | Buy | First needed | What for                                      | Where to find it                                                                                                                                                                                                                                        |
-| ------------------------------- | :-: | :----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LDR (light-dependent resistor)  |  2  |   Month 10   | a few kΩ in light, hundreds of kΩ in the dark | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=LDR+photoresistor+5mm) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=LDR+photoresistor+5mm) · [Amazon](https://www.amazon.co.uk/s?k=LDR+photoresistor+5mm)                               |
-| Speaker, 8 Ω, small             |  2  |   Month 11   | 0.25 to 0.5 W                                 | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=8+ohm+0.5W+small+speaker) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=8+ohm+0.5W+small+speaker) · [Amazon](https://www.amazon.co.uk/s?k=8+ohm+0.5W+small+speaker)                      |
-| USB socket breakout board       |  2  |   Month 8    | micro-USB or USB-B with 0.1 inch pins         | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=micro+USB+breakout+board+2.54mm) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=micro+USB+breakout+board+2.54mm) · [Amazon](https://www.amazon.co.uk/s?k=micro+USB+breakout+board+2.54mm) |
-| Keypad, 4×4 membrane (optional) |  2  |   Month 7    | 8 pins                                        | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=4x4+matrix+membrane+keypad) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=4x4+matrix+membrane+keypad) · [Amazon](https://www.amazon.co.uk/s?k=4x4+matrix+membrane+keypad)                |
+| Item                           | Buy | First needed | What for                                      | Where to find it                                                                                                                                                                                                                                        |
+| ------------------------------ | :-: | :----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LDR (light-dependent resistor) |  2  |   Month 10   | a few kΩ in light, hundreds of kΩ in the dark | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=LDR+photoresistor+5mm) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=LDR+photoresistor+5mm) · [Amazon](https://www.amazon.co.uk/s?k=LDR+photoresistor+5mm)                               |
+| Speaker, 8 Ω, small            |  2  |   Month 11   | 0.25 to 0.5 W                                 | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=8+ohm+0.5W+small+speaker) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=8+ohm+0.5W+small+speaker) · [Amazon](https://www.amazon.co.uk/s?k=8+ohm+0.5W+small+speaker)                      |
+| USB socket breakout board      |  2  |   Month 8    | micro-USB or USB-B with 0.1 inch pins         | [AliExpress](https://www.aliexpress.com/wholesale?SearchText=micro+USB+breakout+board+2.54mm) · [eBay](https://www.ebay.co.uk/sch/i.html?_nkw=micro+USB+breakout+board+2.54mm) · [Amazon](https://www.amazon.co.uk/s?k=micro+USB+breakout+board+2.54mm) |
 
 ### Round C: before Month 13
 
@@ -151,7 +150,7 @@ Order the next month's chips **about four weeks ahead**. Order three of each. Al
 |      [4](../month-04-binary-clock/README.md)       | PIC16F18446-I/P, MCP7940N-I/P       | LED ×8, Resistor 680 Ω ×8, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×1, Capacitor 10 pF ×2, Capacitor 100 nF ×2, Push button ×1, Crystal ×1, Jumper wires ×17, Dupont leads ×4                                                                                  | Crystal (round A)                                                                                      |
 | [5](../month-05-sixteen-bit-and-memory/README.md)  | PIC24FJ64GA002-I/SP, 24LC512-I/P    | LED ×9, Resistor 330 Ω ×9, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×2, Capacitor 100 nF ×2, Capacitor 10 µF ×1, Push button ×1, Jumper wires ×24, Dupont leads ×4                                                                                              | nothing new                                                                                            |
 |       [6](../month-06-spi-memory/README.md)        | 25LC1024-I/P, 23LC1024-I/P          | LED ×9, Resistor 330 Ω ×9, Resistor 10 kΩ ×2, Capacitor 100 nF ×3, Capacitor 10 µF ×1, Push button ×1, Jumper wires ×32, Dupont leads ×4                                                                                                                  | nothing new                                                                                            |
-|                         7                          | MCP23S17-E/SP, MCP23008-E/P         | LED ×16, Resistor 680 Ω ×16, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×2, Capacitor 100 nF ×4, Push button ×2, Keypad ×1, Jumper wires ×45, Dupont leads ×5                                                                                                     | Keypad (round B)                                                                                       |
+|   [7](../month-07-hardware-buses-avr/README.md)    | MCP23S17-E/SP, MCP23008-E/P         | LED ×16, Resistor 680 Ω ×16, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×3, Capacitor 100 nF ×4, Jumper wires ×38, Dupont leads ×5                                                                                                                                | nothing new                                                                                            |
 |                         8                          | MCP2221A-I/P, PIC16F1454-I/P        | LED ×4, Resistor 680 Ω ×4, Resistor 10 kΩ ×1, Capacitor 100 nF ×3, Capacitor 1 µF ×2, Push button ×1, USB socket breakout board ×1, Jumper wires ×30, Dupont leads ×5                                                                                     | USB socket breakout board (round B)                                                                    |
 |                         9                          | MCP9700A-E/TO, TC74A0-5.0VAT        | LED ×8, Resistor 680 Ω ×8, Resistor 4.7 kΩ ×2, Resistor 10 kΩ ×2, Capacitor 100 nF ×3, Capacitor 1 µF ×2, Push button ×1, Jumper wires ×40, Dupont leads ×5                                                                                               | nothing new                                                                                            |
 |                         10                         | MCP6004-I/P, MCP6542-I/P            | LED ×4, Resistor 680 Ω ×4, Resistor 1 kΩ ×4, Resistor 10 kΩ ×4, Resistor 100 kΩ ×2, Capacitor 100 nF ×4, Capacitor 10 µF ×1, Potentiometer 10 kΩ ×1, LDR (light-dependent resistor) ×1, Jumper wires ×40, Dupont leads ×5                                 | LDR (light-dependent resistor) (round B)                                                               |
@@ -172,42 +171,41 @@ Order the next month's chips **about four weeks ahead**. Order three of each. Al
 
 ## 5. Lab stock summary
 
-| Item                            | First needed | Largest use in one month | Buy (with margin) | Total if you keep every build |
-| ------------------------------- | :----------: | :----------------------: | :---------------: | :---------------------------: |
-| LED, 5 mm, red                  |   Month 1    |            16            |        20         |              152              |
-| Resistor 100 Ω                  |   Month 2    |            2             |         4         |               6               |
-| Resistor 330 Ω                  |   Month 5    |            9             |        12         |              27               |
-| Resistor 680 Ω                  |   Month 1    |            16            |        20         |              124              |
-| Resistor 1 kΩ                   |   Month 3    |            4             |         6         |              12               |
-| Resistor 4.7 kΩ                 |   Month 2    |            2             |         4         |              16               |
-| Resistor 10 kΩ                  |   Month 1    |            4             |         6         |              42               |
-| Resistor 100 kΩ                 |   Month 10   |            2             |         4         |               2               |
-| Resistor 120 Ω                  |   Month 20   |            2             |         4         |               2               |
-| Resistor 0.1 Ω, 1 W             |   Month 21   |            1             |         2         |               1               |
-| Capacitor 10 pF, ceramic        |   Month 4    |            2             |         4         |               6               |
-| Capacitor 22 pF, ceramic        |   Month 1    |            4             |         6         |               8               |
-| Capacitor 100 nF, ceramic       |   Month 1    |            6             |         8         |              77               |
-| Capacitor 1 µF, ceramic         |   Month 8    |            2             |         4         |               6               |
-| Capacitor 10 µF, ceramic        |   Month 5    |            2             |         4         |               9               |
-| Capacitor 100 µF, electrolytic  |   Month 14   |            1             |         3         |               3               |
-| Push button, 6 mm               |   Month 1    |            3             |         5         |              33               |
-| Potentiometer 10 kΩ, linear     |   Month 3    |            2             |         4         |              11               |
-| Piezo disc, passive             |   Month 2    |            1             |         3         |               1               |
-| LDR (light-dependent resistor)  |   Month 10   |            1             |         2         |               2               |
-| Speaker, 8 Ω, small             |   Month 11   |            1             |         2         |               3               |
-| Crystal, 32.768 kHz watch type  |   Month 4    |            1             |         2         |               3               |
-| Crystal, 16 MHz, HC-49          |   Month 1    |            2             |         3         |               2               |
-| Crystal, 8 MHz, HC-49           |   Month 20   |            2             |         3         |               2               |
-| MOSFET, N-channel, logic-level  |   Month 21   |            2             |         3         |               2               |
-| Diode, 1N5819 or 1N4007         |   Month 21   |            2             |         3         |               2               |
-| DC motor, small (3 to 6 V)      |   Month 21   |            1             |         2         |               1               |
-| Hobby servo, SG90 type          |   Month 21   |            1             |         2         |               1               |
-| USB socket breakout board       |   Month 8    |            1             |         2         |               1               |
-| Keypad, 4×4 membrane (optional) |   Month 7    |            1             |         2         |               1               |
-| CR2032 cell and holder          |   Month 19   |            1             |         2         |               2               |
-| Second breadboard               |   Month 20   |            1             |         3         |               1               |
-| Jumper wires, male-to-male      |   Month 1    |            60            |        75         |              863              |
-| Dupont leads, female-to-male    |   Month 1    |            9             |        12         |              119              |
+| Item                           | First needed | Largest use in one month | Buy (with margin) | Total if you keep every build |
+| ------------------------------ | :----------: | :----------------------: | :---------------: | :---------------------------: |
+| LED, 5 mm, red                 |   Month 1    |            16            |        20         |              152              |
+| Resistor 100 Ω                 |   Month 2    |            2             |         4         |               6               |
+| Resistor 330 Ω                 |   Month 5    |            9             |        12         |              27               |
+| Resistor 680 Ω                 |   Month 1    |            16            |        20         |              124              |
+| Resistor 1 kΩ                  |   Month 3    |            4             |         6         |              12               |
+| Resistor 4.7 kΩ                |   Month 2    |            2             |         4         |              16               |
+| Resistor 10 kΩ                 |   Month 1    |            4             |         6         |              43               |
+| Resistor 100 kΩ                |   Month 10   |            2             |         4         |               2               |
+| Resistor 120 Ω                 |   Month 20   |            2             |         4         |               2               |
+| Resistor 0.1 Ω, 1 W            |   Month 21   |            1             |         2         |               1               |
+| Capacitor 10 pF, ceramic       |   Month 4    |            2             |         4         |               6               |
+| Capacitor 22 pF, ceramic       |   Month 1    |            4             |         6         |               8               |
+| Capacitor 100 nF, ceramic      |   Month 1    |            6             |         8         |              77               |
+| Capacitor 1 µF, ceramic        |   Month 8    |            2             |         4         |               6               |
+| Capacitor 10 µF, ceramic       |   Month 5    |            2             |         4         |               9               |
+| Capacitor 100 µF, electrolytic |   Month 14   |            1             |         3         |               3               |
+| Push button, 6 mm              |   Month 1    |            3             |         5         |              31               |
+| Potentiometer 10 kΩ, linear    |   Month 3    |            2             |         4         |              11               |
+| Piezo disc, passive            |   Month 2    |            1             |         3         |               1               |
+| LDR (light-dependent resistor) |   Month 10   |            1             |         2         |               2               |
+| Speaker, 8 Ω, small            |   Month 11   |            1             |         2         |               3               |
+| Crystal, 32.768 kHz watch type |   Month 4    |            1             |         2         |               3               |
+| Crystal, 16 MHz, HC-49         |   Month 1    |            2             |         3         |               2               |
+| Crystal, 8 MHz, HC-49          |   Month 20   |            2             |         3         |               2               |
+| MOSFET, N-channel, logic-level |   Month 21   |            2             |         3         |               2               |
+| Diode, 1N5819 or 1N4007        |   Month 21   |            2             |         3         |               2               |
+| DC motor, small (3 to 6 V)     |   Month 21   |            1             |         2         |               1               |
+| Hobby servo, SG90 type         |   Month 21   |            1             |         2         |               1               |
+| USB socket breakout board      |   Month 8    |            1             |         2         |               1               |
+| CR2032 cell and holder         |   Month 19   |            1             |         2         |               2               |
+| Second breadboard              |   Month 20   |            1             |         3         |               1               |
+| Jumper wires, male-to-male     |   Month 1    |            60            |        75         |              856              |
+| Dupont leads, female-to-male   |   Month 1    |            9             |        12         |              119              |
 
 ## 6. Keeping every project built
 

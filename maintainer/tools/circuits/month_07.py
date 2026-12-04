@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""
+Month 7 - Hardware SPI and I2C on AVR (ATmega328P, MCP23008 over TWI, MCP23S17 over SPI).
+
+Three builds:
+  1. TWI hello  - the MCP23008 (8-bit I2C expander) blinks one LED.
+  2. SPI hello  - the MCP23S17 (16-bit SPI expander) blinks one LED.
+  3. Both buses - all 16 LEDs make a bar graph that fills and empties.
+
+Standalone: needs only mhc_draw (Circuit, Board).
+"""
+from mhc_draw import Circuit, Board
+
+MONTH_07_BUILDS = {
+    1: "Build 1 - TWI hello (the MCP23008)",
+    2: "Build 2 - SPI hello (the MCP23S17)",
+    3: "Build 3 - Both buses: 16 LEDs",
+}
+
+
+def _unit(b, src_hole, uc, r, d, build, label):
+    """One LED unit: chip wire into the top strip, resistor across the channel, LED to the bottom GND rail."""
+    b.wire(src_hole, f"{uc}a", build, label)
+    b.two(r, f"{uc}d", f"{uc}g", build)
+    b.two(d, f"{uc}h", f"BN{uc}", build)
+
+
+def month_07():
+    c = Circuit("Month 7")
+    # ---- the programmer and the three chips ------------------------------------------------
+    c.ic("J1", "ISP programmer", 5, "skinny",
+         {1: "MISO", 2: "SCK", 3: "MOSI", 4: "RESET", 5: "GND"}, at=(20, 60),
+         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True, named_only=True)
+    n1 = {1: "RESET", 7: "VCC", 8: "GND", 16: "PB2 (CS)", 17: "PB3 (MOSI)", 18: "PB4 (MISO)",
+          19: "PB5 (SCK)", 20: "AVCC", 22: "GND", 27: "PC4 (SDA)", 28: "PC5 (SCL)"}
+    c.ic("U1", "ATmega328P-PU", 28, "skinny", n1, at=(330, 40),
+         sides={p: "L" for p in (1, 7, 8, 20, 22)} | {p: "R" for p in (16, 17, 18, 19, 27, 28)})
+    n2 = {1: "SCL", 2: "SDA", 3: "A2", 4: "A1", 5: "A0", 6: "RESET", 9: "VSS", 18: "VDD",
+          10: "GP0", 11: "GP1", 12: "GP2", 13: "GP3", 14: "GP4", 15: "GP5", 16: "GP6", 17: "GP7"}
+    c.ic("U2", "MCP23008-E/SP", 18, "skinny", n2, at=(330, 760),
+         sides={p: "L" for p in (1, 2, 3, 4, 5, 6, 9, 18)} | {p: "R" for p in range(10, 18)})
+    n3 = {9: "VDD", 10: "VSS", 11: "CS", 12: "SCK", 13: "SI", 14: "SO",
+          15: "A0", 16: "A1", 17: "A2", 18: "RESET", 21: "GPA0", 22: "GPA1", 23: "GPA2",
+          24: "GPA3", 25: "GPA4", 26: "GPA5", 27: "GPA6", 28: "GPA7"}
+    c.ic("U3", "MCP23S17-E/SP", 28, "skinny", n3, at=(330, 1320),
+         sides={p: "L" for p in (9, 10, 11, 12, 13, 14, 15, 16, 17, 18)} | {p: "R" for p in range(21, 29)})
+
+    # ---- build 1: the ATmega328P board, the I2C bus and the MCP23008 ------------------------
+    for p in (7, 20):
+        c.chain(("U1", p), ["+5V"], 1)
+    for p in (8, 22):
+        c.chain(("U1", p), ["GND"], 1)
+    c.decoupleIC(("U1", 7), ("U1", 8), "C:C1:100nF", 1)
+    c.decoupleIC(("U1", 20), ("U1", 22), "C:C2:100nF", 1)
+    c.chain(("U1", 1), ["NET:RESET"], 1)
+    c.chain(("NET", "RESET"), ["R:R1:10k", "+5V"], 1)
+    for jp, nm in ((1, "MISO"), (2, "SCK"), (3, "MOSI")):
+        c.chain(("J1", jp), [f"NET:{nm}"], 1)
+        c.chain(("U1", {1: 18, 2: 19, 3: 17}[jp]), [f"NET:{nm}"], 1)
+    c.chain(("J1", 4), ["NET:RESET"], 1)
+    c.chain(("J1", 5), ["GND"], 1)
+    # TWI: two wires and two pull-up resistors
+    c.chain(("U1", 27), ["NET:SDA"], 1)
+    c.chain(("U1", 28), ["NET:SCL"], 1)
+    c.chain(("NET", "SDA"), ["R:R2:4k7", "+5V"], 1)
+    c.chain(("NET", "SCL"), ["R:R3:4k7", "+5V"], 1)
+    # the MCP23008 at address 0x20 (A2, A1, A0 all to GND)
+    c.chain(("U2", 18), ["+5V"], 1)
+    c.chain(("U2", 9), ["GND"], 1)
+    c.decoupleIC(("U2", 18), ("U2", 9), "C:C3:100nF", 1)
+    for p in (3, 4, 5):
+        c.chain(("U2", p), ["GND"], 1)
+    c.chain(("U2", 6), ["NET:I2C_RESET"], 1)
+    c.chain(("NET", "I2C_RESET"), ["R:R4:10k", "+5V"], 1)
+    c.chain(("U2", 1), ["NET:SCL"], 1)
+    c.chain(("U2", 2), ["NET:SDA"], 1)
+    # GP0 drives D1 in build 1; GP1..GP7 join in build 3
+    c.chain(("U2", 10), ["R:R6:680R", "LED:D1:red", "GND"], 1)
+    for i, p in enumerate(range(11, 18)):
+        c.chain(("U2", p), [f"R:R{7+i}:680R", f"LED:D{2+i}:red", "GND"], 3)
+
+    # ---- build 2: the SPI bus and the MCP23S17 ----------------------------------------------
+    c.chain(("U1", 16), ["NET:CS"], 2)
+    c.chain(("U1", 19), ["NET:SCK"], 2)
+    c.chain(("U1", 17), ["NET:MOSI"], 2)
+    c.chain(("U1", 18), ["NET:MISO"], 2)
+    c.chain(("U3", 9), ["+5V"], 2)
+    c.chain(("U3", 10), ["GND"], 2)
+    c.decoupleIC(("U3", 9), ("U3", 10), "C:C4:100nF", 2)
+    for p in (15, 16, 17):
+        c.chain(("U3", p), ["GND"], 2)
+    c.chain(("U3", 18), ["NET:SPI_RESET"], 2)
+    c.chain(("NET", "SPI_RESET"), ["R:R5:10k", "+5V"], 2)
+    c.chain(("U3", 11), ["NET:CS"], 2)
+    c.chain(("U3", 12), ["NET:SCK"], 2)
+    c.chain(("U3", 13), ["NET:MOSI"], 2)
+    c.chain(("U3", 14), ["NET:MISO"], 2)
+    # GPA0 drives D9 in build 2; GPA1..GPA7 join in build 3
+    c.chain(("U3", 21), ["R:R14:680R", "LED:D9:red", "GND"], 2)
+    for i, p in enumerate(range(22, 29)):
+        c.chain(("U3", p), [f"R:R{15+i}:680R", f"LED:D{10+i}:red", "GND"], 3)
+
+    # ---- the board --------------------------------------------------------------------------
+    b = Board(c)
+    b.ic("U1", 8, 1)          # 28-pin ATmega328P, columns 8-21
+    b.ic("U2", 22, 1)         # 18-pin MCP23008, columns 22-30
+    b.ic("U3", 39, 2)         # 28-pin MCP23S17, columns 39-52
+    b.mb102(build=1, col=1, voltage="5 V")
+
+    # U1 power and decoupling (same holes as Month 1's AVR track)
+    b.wire("14h", "BP14", 1, "+5V")          # pin 7 VCC
+    b.wire("15h", "BN15", 1, "GND")          # pin 8 GND
+    b.two("C1", "14g", "15g", 1)
+    b.wire("16c", "TP16", 1, "+5V")          # pin 20 AVCC
+    b.wire("14c", "TN14", 1, "GND")          # pin 22 GND
+    b.two("C2", "16d", "14d", 1)
+    # reset and the ISP leads
+    b.two("R1", "8i", "BP8", 1)
+    b.lead("J1", 4, "8h", 1, "RESET")
+    b.lead("J1", 1, "18c", 1, "MISO")
+    b.lead("J1", 2, "17c", 1, "SCK")
+    b.lead("J1", 3, "19c", 1, "MOSI")
+    b.lead("J1", 5, "TN6", 1, "GND")
+    # TWI pull-ups in the free columns 5 and 6; wires go to the chip's PC4/PC5 pins
+    b.wire("9e", "5a", 1, "SDA")
+    b.wire("8e", "6a", 1, "SCL")
+    b.two("R2", "5d", "TP5", 1)
+    b.two("R3", "6d", "TP6", 1)
+    # the I2C bus runs to the MCP23008 (pin 2 SDA = 23f, pin 1 SCL = 22f)
+    b.wire("9e", "23f", 1, "SDA")
+    b.wire("8e", "22f", 1, "SCL")
+    # MCP23008 power, address and reset
+    b.wire("22d", "TP22", 1, "+5V")          # pin 18 VDD
+    b.wire("30i", "BN30", 1, "GND")          # pin 9 VSS
+    b.two("C3", "22c", "TN22", 1)
+    b.wire("24i", "BN24", 1, "GND")          # pin 3 A2
+    b.wire("25i", "BN25", 1, "GND")          # pin 4 A1
+    b.wire("26i", "BN26", 1, "GND")          # pin 5 A0
+    b.two("R4", "27i", "BP27", 1)            # pin 6 RESET pull-up
+    # eight LED units on GP0..GP7, columns 31-38
+    for i, ph in enumerate(("30e", "29e", "28e", "27e", "26e", "25e", "24e", "23e")):
+        _unit(b, ph, 31 + i, f"R{6+i}", f"D{1+i}", 1 if i == 0 else 3, f"GP{i}")
+
+    # ---- build 2: the SPI bus to the MCP23S17 ------------------------------------------------
+    b.wire("20e", "49f", 2, "CS")            # U1 pin 16 (PB2) to U3 pin 11
+    b.wire("17e", "50f", 2, "SCK")           # U1 pin 19 (PB5) to U3 pin 12
+    b.wire("19e", "51f", 2, "MOSI")          # U1 pin 17 (PB3) to U3 pin 13
+    b.wire("18e", "52f", 2, "MISO")          # U1 pin 18 (PB4) to U3 pin 14
+    b.wire("47i", "BP47", 2, "+5V")          # pin 9 VDD
+    b.wire("48i", "BN48", 2, "GND")          # pin 10 VSS
+    b.two("C4", "47g", "48g", 2)
+    b.wire("52e", "TN52", 2, "GND")          # pin 15 A0
+    b.wire("51e", "TN51", 2, "GND")          # pin 16 A1
+    b.wire("50e", "TN50", 2, "GND")          # pin 17 A2
+    b.two("R5", "49d", "TP49", 2)            # pin 18 RESET pull-up
+    # eight LED units on GPA0..GPA7, columns 53-60
+    for i, ph in enumerate(("46e", "45e", "44e", "43e", "42e", "41e", "40e", "39e")):
+        _unit(b, ph, 53 + i, f"R{14+i}", f"D{9+i}", 2 if i == 0 else 3, f"GPA{i}")
+    return c, b
+
+
+if __name__ == "__main__":
+    c, b = month_07()
+    for n in (1, 2, 3):
+        problems = b.verify(n)
+        print(f"Month 7 build {n}: {'OK - breadboard matches schematic' if not problems else 'PROBLEMS'}")
+        for p in problems:
+            print("   -", p)

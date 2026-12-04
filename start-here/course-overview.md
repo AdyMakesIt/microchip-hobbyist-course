@@ -1,7 +1,7 @@
 # Course overview: the 24 months
 
 A high-level plan of what you will build each month, which chips you will use and what else you need.
-**Months 1 to 6 are complete.** Months 7 to 24 are a **plan and may change** as the course develops.
+**Months 1 to 7 are complete.** Months 8 to 24 are a **plan and may change** as the course develops.
 
 Every month uses **two new free-sample chips** (three of each), plus parts from your **lab stock**. The [purchasing plan](purchasing-plan.md) shows what to order and when, and the [parts catalogue](parts-catalogue.md) has the specifications and links.
 
@@ -24,7 +24,7 @@ Every month uses **two new free-sample chips** (three of each), plus parts from 
 |   4   | [The binary clock](../month-04-binary-clock/README.md)                   | PIC16F18446-I/P, MCP7940N-I/P       | PIC16F18446                  | Moving a program between chips of one family; BCD; a 32.768 kHz crystal                                                | Crystal                                              |
 |   5   | [A 16-bit chip at 3.3 V](../month-05-sixteen-bit-and-memory/README.md)   | PIC24FJ64GA002-I/SP, 24LC512-I/P    | PIC24FJ64GA002               | 3.3 V supplies; a 16-bit core; EEPROM pages and ACK polling                                                            | –                                                    |
 |   6   | [SPI memory](../month-06-spi-memory/README.md)                           | 25LC1024-I/P, 23LC1024-I/P          | PIC24FJ64GA002               | The PIC24's built-in SPI and peripheral pin select; EEPROM versus SRAM speed                                           | –                                                    |
-|   7   | Hardware SPI and I2C on AVR                                              | MCP23S17-E/SP, MCP23008-E/P         | ATmega328P                   | The ATmega328P's SPI and TWI hardware; comparing SPI and I2C                                                           | Keypad                                               |
+|   7   | [Hardware SPI and I2C on AVR](../month-07-hardware-buses-avr/README.md)  | MCP23S17-E/SP, MCP23008-E/P         | ATmega328P                   | The ATmega328P's SPI and TWI hardware; comparing SPI and I2C                                                           | –                                                    |
 |   8   | USB two ways                                                             | MCP2221A-I/P, PIC16F1454-I/P        | PC + PIC16F1454, PIC18F47K42 | A USB-to-serial bridge; a PIC with USB built in; the first use of Microchip's code generator (MCC) for a large library | USB socket breakout board                            |
 |   9   | Sensing the world                                                        | MCP9700A-E/TO, TC74A0-5.0VAT        | ATmega328P                   | ADC accuracy; analogue versus digital sensors; logging to the EEPROM                                                   | –                                                    |
 |  10   | Op-amps and comparators                                                  | MCP6004-I/P, MCP6542-I/P            | PIC16F18857                  | Buffers, gain, hysteresis and filters                                                                                  | LDR (light-dependent resistor)                       |
@@ -109,7 +109,7 @@ Every month uses **two new free-sample chips** (three of each), plus parts from 
 
 **Project ideas:** Memory tester; Tape recorder: record button presses and replay them; Stream ADC readings into memory.
 
-### Month 7: Hardware SPI and I2C on AVR (planned)
+### Month 7: Hardware SPI and I2C on AVR (complete)
 
 **Subject:** expanders on a classic AVR.  **Main chip:** ATmega328P.
 

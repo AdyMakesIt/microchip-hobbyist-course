@@ -4,14 +4,15 @@ from .month_03 import month_03, MONTH_03_BUILDS
 from .month_04 import month_04, MONTH_04_BUILDS
 from .month_05 import month_05, MONTH_05_BUILDS
 from .month_06 import month_06, MONTH_06_BUILDS
+from .month_07 import month_07, MONTH_07_BUILDS
 
 __all__ = [
     "month_01", "month_01_avr", "month_01_isp",
     "month_02", "month_03", "month_04", "month_05",
-    "month_06",
+    "month_06", "month_07",
     "MONTH_01_PIC_BUILDS", "MONTH_01_AVR_BUILDS", "MONTH_01_ISP_BUILDS",
     "MONTH_02_BUILDS", "MONTH_03_BUILDS", "MONTH_04_BUILDS", "MONTH_05_BUILDS",
-    "MONTH_06_BUILDS",
+    "MONTH_06_BUILDS", "MONTH_07_BUILDS",
     "CIRCUITS",
 ]
 
@@ -57,12 +58,12 @@ CIRCUITS = [
         "folder": "month-01-programmer",  # <-- match your new folder name here
         "prefix": "month-01-isp",
         "img_prefix": "month-01-isp-build",
-        "title": "Month 1 Part B",
-        "hw_title": "Month 1 Part B, AVR programmer",
+        "title": "Month 1 ISP",
+        "hw_title": "Month 1 ISP, AVR programmer",
         "builds": MONTH_01_ISP_BUILDS,
         "fn": month_01_isp,
         "sheet_file": "month-01-isp-bench",
-        "sheet_title": "Month 1, Part B (optional AVR programmer)",
+        "sheet_title": "Month 1, ISP (optional AVR programmer)",
         "pages": ["month-01-isp-build-1-minimum-board.md", "month-01-isp-build-2-programmer.md", "month-01-isp-build-3-program-a-chip.md"],
         "tools": "Arduino IDE, USBasp or Uno, USB-serial adapter",
         "assumptions": [7],
@@ -163,5 +164,23 @@ CIRCUITS = [
         "pic_device": "PIC24FJ64GA002",
         "compiler": "XC16",
         "proj_note": "3.3 V board",
+    },
+    {
+        "id": "month_07",
+        "month": 7,
+        "folder": "month-07-hardware-buses-avr",
+        "prefix": "month-07-avr",
+        "img_prefix": "month-07-avr-build",
+        "title": "Month 7 (ATmega328P)",
+        "hw_title": "Month 7, ATmega328P track",
+        "builds": MONTH_07_BUILDS,
+        "fn": month_07,
+        "sheet_file": "month-07-avr-bench",
+        "sheet_title": "Month 7 (ATmega328P + MCP23008 + MCP23S17)",
+        "pages": ["month-07-avr-build-1-twi-hello.md", "month-07-avr-build-2-spi-hello.md", "month-07-avr-build-3-sixteen-leds.md"],
+        "tools": "VS Code + PlatformIO, USBasp or Uno R3, multimeter",
+        "assumptions": [2, 6, 20],
+        "proj_label": "Month 7",
+        "compiler": "avr-gcc",
     },
 ]

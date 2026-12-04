@@ -117,7 +117,7 @@ def build():
     # ===================================================== course overview
     L = ["# Course overview: the 24 months", "",
          "A high-level plan of what you will build each month, which chips you will use and what else you need.",
-         "**Months 1 to 6 are complete.** Months 7 to 24 are a **plan and may change** as the course develops.", "",
+         "**Months 1 to 7 are complete.** Months 8 to 24 are a **plan and may change** as the course develops.", "",
          "Every month uses **two new free-sample chips** (three of each), plus parts from your **lab stock**. "
          "The [purchasing plan](purchasing-plan.md) shows what to order and when, and the [parts catalogue](parts-catalogue.md) has the specifications and links.", "",
          "## The path", "", "| Phase | Months | What it covers |", "|---|:-:|---|"]

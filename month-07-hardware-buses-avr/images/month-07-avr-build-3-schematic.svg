@@ -1,0 +1,403 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 2170" width="796" height="2170" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 7 (ATmega328P) - Build 3 - Both buses: 16 LEDs: schematic</text>
+
+<g transform="translate(0,34)">
+<rect x="20" y="60" width="175" height="264" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
+<text x="107.5" y="77" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J1  ISP programmer</text>
+<text x="187" y="106" font-size="11" fill="#111" text-anchor="end">MISO  <tspan font-weight="bold"></tspan></text>
+<line x1="195" y1="102" x2="209" y2="102" stroke="#222" stroke-width="1.8"/>
+<polygon points="209,102 217,94 249.8,94 249.8,110 217,110" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="233.4" y="106" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MISO</text>
+<text x="187" y="152" font-size="11" fill="#111" text-anchor="end">SCK  <tspan font-weight="bold"></tspan></text>
+<line x1="195" y1="148" x2="209" y2="148" stroke="#222" stroke-width="1.8"/>
+<polygon points="209,148 217,140 242.6,140 242.6,156 217,156" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="229.8" y="152" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCK</text>
+<text x="187" y="198" font-size="11" fill="#111" text-anchor="end">MOSI  <tspan font-weight="bold"></tspan></text>
+<line x1="195" y1="194" x2="209" y2="194" stroke="#222" stroke-width="1.8"/>
+<polygon points="209,194 217,186 249.8,186 249.8,202 217,202" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="233.4" y="198" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MOSI</text>
+<text x="187" y="244" font-size="11" fill="#111" text-anchor="end">RESET  <tspan font-weight="bold"></tspan></text>
+<line x1="195" y1="240" x2="209" y2="240" stroke="#222" stroke-width="1.8"/>
+<polygon points="209,240 217,232 257.0,232 257.0,248 217,248" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="237.0" y="244" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">RESET</text>
+<text x="187" y="290" font-size="11" fill="#111" text-anchor="end">GND  <tspan font-weight="bold"></tspan></text>
+<line x1="195" y1="286" x2="209" y2="286" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="209" y1="286" x2="209" y2="292"/><line x1="199" y1="292" x2="219" y2="292"/><line x1="203" y1="296" x2="215" y2="296"/><line x1="206.5" y1="300" x2="211.5" y2="300"/></g><text x="223" y="299" font-size="9" fill="#222" text-anchor="start">GND</text>
+<rect x="330" y="40" width="166" height="310" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
+<text x="413.0" y="57" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">U1  ATmega328P-PU</text>
+<text x="338" y="86" font-size="11" fill="#111"><tspan font-weight="bold">1</tspan>  RESET</text>
+<line x1="330" y1="82" x2="316" y2="82" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,82 308,74 268.0,74 268.0,90 308,90" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="288.0" y="86" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">RESET</text>
+<text x="338" y="132" font-size="11" fill="#111"><tspan font-weight="bold">7</tspan>  VCC</text>
+<text x="338" y="178" font-size="11" fill="#111"><tspan font-weight="bold">8</tspan>  GND</text>
+<text x="338" y="224" font-size="11" fill="#111"><tspan font-weight="bold">20</tspan>  AVCC</text>
+<text x="338" y="270" font-size="11" fill="#111"><tspan font-weight="bold">22</tspan>  GND</text>
+<text x="488" y="86" font-size="11" fill="#111" text-anchor="end">PB2 (CS)  <tspan font-weight="bold">16</tspan></text>
+<line x1="496" y1="82" x2="510" y2="82" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,82 518,74 536.4,74 536.4,90 518,90" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="527.2" y="86" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">CS</text>
+<text x="488" y="132" font-size="11" fill="#111" text-anchor="end">PB3 (MOSI)  <tspan font-weight="bold">17</tspan></text>
+<line x1="496" y1="128" x2="510" y2="128" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,128 518,120 550.8,120 550.8,136 518,136" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="534.4" y="132" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MOSI</text>
+<line x1="496" y1="128" x2="510" y2="128" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,128 518,120 550.8,120 550.8,136 518,136" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="534.4" y="132" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MOSI</text>
+<text x="488" y="178" font-size="11" fill="#111" text-anchor="end">PB4 (MISO)  <tspan font-weight="bold">18</tspan></text>
+<line x1="496" y1="174" x2="510" y2="174" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,174 518,166 550.8,166 550.8,182 518,182" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="534.4" y="178" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MISO</text>
+<line x1="496" y1="174" x2="510" y2="174" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,174 518,166 550.8,166 550.8,182 518,182" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="534.4" y="178" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MISO</text>
+<text x="488" y="224" font-size="11" fill="#111" text-anchor="end">PB5 (SCK)  <tspan font-weight="bold">19</tspan></text>
+<line x1="496" y1="220" x2="510" y2="220" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,220 518,212 543.6,212 543.6,228 518,228" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="530.8" y="224" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCK</text>
+<line x1="496" y1="220" x2="510" y2="220" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,220 518,212 543.6,212 543.6,228 518,228" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="530.8" y="224" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCK</text>
+<text x="488" y="270" font-size="11" fill="#111" text-anchor="end">PC4 (SDA)  <tspan font-weight="bold">27</tspan></text>
+<line x1="496" y1="266" x2="510" y2="266" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,266 518,258 543.6,258 543.6,274 518,274" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="530.8" y="270" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SDA</text>
+<text x="488" y="316" font-size="11" fill="#111" text-anchor="end">PC5 (SCL)  <tspan font-weight="bold">28</tspan></text>
+<line x1="496" y1="312" x2="510" y2="312" stroke="#222" stroke-width="1.8"/>
+<polygon points="510,312 518,304 543.6,304 543.6,320 518,320" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="530.8" y="316" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCL</text>
+<line x1="330" y1="128" x2="262" y2="128" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="174" x2="262" y2="174" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="128" x2="262" y2="147.0" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="155.0" x2="262" y2="174" stroke="#222" stroke-width="1.8"/>
+<line x1="251" y1="147.0" x2="273" y2="147.0" stroke="#222" stroke-width="2"/>
+<line x1="251" y1="155.0" x2="273" y2="155.0" stroke="#222" stroke-width="2"/>
+<circle cx="262" cy="128" r="2.6" fill="#222"/>
+<circle cx="262" cy="174" r="2.6" fill="#222"/>
+<g stroke="#222" stroke-width="1.8"><line x1="262" y1="128" x2="262" y2="120"/><line x1="253" y1="120" x2="271" y2="120"/></g><text x="262" y="116" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<g stroke="#222" stroke-width="1.8"><line x1="262" y1="174" x2="262" y2="180"/><line x1="252" y1="180" x2="272" y2="180"/><line x1="256" y1="184" x2="268" y2="184"/><line x1="259.5" y1="188" x2="264.5" y2="188"/></g>
+<text x="274" y="149.0" font-size="9.5" font-weight="bold" fill="#222" text-anchor="start">C1</text>
+<text x="274" y="162.0" font-size="9.5" font-weight="600" fill="#222" text-anchor="start">100nF</text>
+<line x1="330" y1="220" x2="262" y2="220" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="266" x2="262" y2="266" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="220" x2="262" y2="239.0" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="247.0" x2="262" y2="266" stroke="#222" stroke-width="1.8"/>
+<line x1="251" y1="239.0" x2="273" y2="239.0" stroke="#222" stroke-width="2"/>
+<line x1="251" y1="247.0" x2="273" y2="247.0" stroke="#222" stroke-width="2"/>
+<circle cx="262" cy="220" r="2.6" fill="#222"/>
+<circle cx="262" cy="266" r="2.6" fill="#222"/>
+<g stroke="#222" stroke-width="1.8"><line x1="262" y1="220" x2="262" y2="212"/><line x1="253" y1="212" x2="271" y2="212"/></g><text x="262" y="208" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<g stroke="#222" stroke-width="1.8"><line x1="262" y1="266" x2="262" y2="272"/><line x1="252" y1="272" x2="272" y2="272"/><line x1="256" y1="276" x2="268" y2="276"/><line x1="259.5" y1="280" x2="264.5" y2="280"/></g>
+<text x="274" y="241.0" font-size="9.5" font-weight="bold" fill="#222" text-anchor="start">C2</text>
+<text x="274" y="254.0" font-size="9.5" font-weight="600" fill="#222" text-anchor="start">100nF</text>
+<rect x="330" y="760" width="166" height="402" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
+<text x="413.0" y="777" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">U2  MCP23008-E/SP</text>
+<text x="338" y="806" font-size="11" fill="#111"><tspan font-weight="bold">1</tspan>  SCL</text>
+<line x1="330" y1="802" x2="316" y2="802" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,802 308,794 282.4,794 282.4,810 308,810" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="295.2" y="806" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCL</text>
+<text x="338" y="852" font-size="11" fill="#111"><tspan font-weight="bold">2</tspan>  SDA</text>
+<line x1="330" y1="848" x2="316" y2="848" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,848 308,840 282.4,840 282.4,856 308,856" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="295.2" y="852" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SDA</text>
+<text x="338" y="898" font-size="11" fill="#111"><tspan font-weight="bold">3</tspan>  A2</text>
+<line x1="330" y1="894" x2="316" y2="894" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="316" y1="894" x2="316" y2="900"/><line x1="306" y1="900" x2="326" y2="900"/><line x1="310" y1="904" x2="322" y2="904"/><line x1="313.5" y1="908" x2="318.5" y2="908"/></g><text x="302" y="907" font-size="9" fill="#222" text-anchor="end">GND</text>
+<text x="338" y="944" font-size="11" fill="#111"><tspan font-weight="bold">4</tspan>  A1</text>
+<line x1="330" y1="940" x2="316" y2="940" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="316" y1="940" x2="316" y2="946"/><line x1="306" y1="946" x2="326" y2="946"/><line x1="310" y1="950" x2="322" y2="950"/><line x1="313.5" y1="954" x2="318.5" y2="954"/></g><text x="302" y="953" font-size="9" fill="#222" text-anchor="end">GND</text>
+<text x="338" y="990" font-size="11" fill="#111"><tspan font-weight="bold">5</tspan>  A0</text>
+<line x1="330" y1="986" x2="316" y2="986" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="316" y1="986" x2="316" y2="992"/><line x1="306" y1="992" x2="326" y2="992"/><line x1="310" y1="996" x2="322" y2="996"/><line x1="313.5" y1="1000" x2="318.5" y2="1000"/></g><text x="302" y="999" font-size="9" fill="#222" text-anchor="end">GND</text>
+<text x="338" y="1036" font-size="11" fill="#111"><tspan font-weight="bold">6</tspan>  RESET</text>
+<line x1="330" y1="1032" x2="316" y2="1032" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,1032 308,1024 239.2,1024 239.2,1040 308,1040" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="273.6" y="1036" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">I2C_RESET</text>
+<text x="338" y="1082" font-size="11" fill="#111"><tspan font-weight="bold">9</tspan>  VSS</text>
+<text x="338" y="1128" font-size="11" fill="#111"><tspan font-weight="bold">18</tspan>  VDD</text>
+<text x="488" y="806" font-size="11" fill="#111" text-anchor="end">GP0  <tspan font-weight="bold">10</tspan></text>
+<line x1="496" y1="802" x2="510" y2="802" stroke="#222" stroke-width="1.8"/>
+<rect x="519" y="796" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="537" y="790" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R6</text><text x="537" y="823" font-size="10" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="802" x2="576" y2="802" stroke="#222" stroke-width="1.8"/>
+<line x1="576" y1="802" x2="590" y2="802" stroke="#222" stroke-width="1.8"/>
+<polygon points="609,793 609,811 625,802" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<line x1="625" y1="793" x2="625" y2="811" stroke="#222" stroke-width="1.8"/>
+<path d="M 615 790 l 7 -7 m -3 0 h 3 v 3 M 623 793 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#222" stroke-width="1.1"/>
+<text x="617" y="779" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">D1</text><text x="617" y="823" font-size="10" font-weight="600" fill="#222" text-anchor="middle">red</text>
+<line x1="644" y1="802" x2="656" y2="802" stroke="#222" stroke-width="1.8"/>
+<line x1="656" y1="802" x2="670" y2="802" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="670" y1="802" x2="670" y2="808"/><line x1="660" y1="808" x2="680" y2="808"/><line x1="664" y1="812" x2="676" y2="812"/><line x1="667.5" y1="816" x2="672.5" y2="816"/></g><text x="684" y="815" font-size="9" fill="#222" text-anchor="start">GND</text>
+<text x="488" y="852" font-size="11" fill="#111" text-anchor="end">GP1  <tspan font-weight="bold">11</tspan></text>
+<line x1="496" y1="848" x2="510" y2="848" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="842" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="836" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R7</text><text x="537" y="869" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="848" x2="576" y2="848" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="848" x2="590" y2="848" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,839 609,857 625,848" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="839" x2="625" y2="857" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 836 l 7 -7 m -3 0 h 3 v 3 M 623 839 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="825" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D2</text><text x="617" y="869" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="848" x2="656" y2="848" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="848" x2="670" y2="848" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="848" x2="670" y2="854"/><line x1="660" y1="854" x2="680" y2="854"/><line x1="664" y1="858" x2="676" y2="858"/><line x1="667.5" y1="862" x2="672.5" y2="862"/></g><text x="684" y="861" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="898" font-size="11" fill="#111" text-anchor="end">GP2  <tspan font-weight="bold">12</tspan></text>
+<line x1="496" y1="894" x2="510" y2="894" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="888" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="882" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R8</text><text x="537" y="915" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="894" x2="576" y2="894" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="894" x2="590" y2="894" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,885 609,903 625,894" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="885" x2="625" y2="903" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 882 l 7 -7 m -3 0 h 3 v 3 M 623 885 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="871" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D3</text><text x="617" y="915" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="894" x2="656" y2="894" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="894" x2="670" y2="894" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="894" x2="670" y2="900"/><line x1="660" y1="900" x2="680" y2="900"/><line x1="664" y1="904" x2="676" y2="904"/><line x1="667.5" y1="908" x2="672.5" y2="908"/></g><text x="684" y="907" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="944" font-size="11" fill="#111" text-anchor="end">GP3  <tspan font-weight="bold">13</tspan></text>
+<line x1="496" y1="940" x2="510" y2="940" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="934" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="928" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R9</text><text x="537" y="961" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="940" x2="576" y2="940" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="940" x2="590" y2="940" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,931 609,949 625,940" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="931" x2="625" y2="949" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 928 l 7 -7 m -3 0 h 3 v 3 M 623 931 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="917" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D4</text><text x="617" y="961" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="940" x2="656" y2="940" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="940" x2="670" y2="940" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="940" x2="670" y2="946"/><line x1="660" y1="946" x2="680" y2="946"/><line x1="664" y1="950" x2="676" y2="950"/><line x1="667.5" y1="954" x2="672.5" y2="954"/></g><text x="684" y="953" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="990" font-size="11" fill="#111" text-anchor="end">GP4  <tspan font-weight="bold">14</tspan></text>
+<line x1="496" y1="986" x2="510" y2="986" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="980" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="974" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R10</text><text x="537" y="1007" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="986" x2="576" y2="986" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="986" x2="590" y2="986" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,977 609,995 625,986" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="977" x2="625" y2="995" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 974 l 7 -7 m -3 0 h 3 v 3 M 623 977 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="963" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D5</text><text x="617" y="1007" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="986" x2="656" y2="986" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="986" x2="670" y2="986" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="986" x2="670" y2="992"/><line x1="660" y1="992" x2="680" y2="992"/><line x1="664" y1="996" x2="676" y2="996"/><line x1="667.5" y1="1000" x2="672.5" y2="1000"/></g><text x="684" y="999" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1036" font-size="11" fill="#111" text-anchor="end">GP5  <tspan font-weight="bold">15</tspan></text>
+<line x1="496" y1="1032" x2="510" y2="1032" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1026" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1020" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R11</text><text x="537" y="1053" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1032" x2="576" y2="1032" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1032" x2="590" y2="1032" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1023 609,1041 625,1032" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1023" x2="625" y2="1041" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1020 l 7 -7 m -3 0 h 3 v 3 M 623 1023 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1009" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D6</text><text x="617" y="1053" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1032" x2="656" y2="1032" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1032" x2="670" y2="1032" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1032" x2="670" y2="1038"/><line x1="660" y1="1038" x2="680" y2="1038"/><line x1="664" y1="1042" x2="676" y2="1042"/><line x1="667.5" y1="1046" x2="672.5" y2="1046"/></g><text x="684" y="1045" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1082" font-size="11" fill="#111" text-anchor="end">GP6  <tspan font-weight="bold">16</tspan></text>
+<line x1="496" y1="1078" x2="510" y2="1078" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1072" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1066" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R12</text><text x="537" y="1099" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1078" x2="576" y2="1078" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1078" x2="590" y2="1078" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1069 609,1087 625,1078" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1069" x2="625" y2="1087" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1066 l 7 -7 m -3 0 h 3 v 3 M 623 1069 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1055" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D7</text><text x="617" y="1099" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1078" x2="656" y2="1078" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1078" x2="670" y2="1078" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1078" x2="670" y2="1084"/><line x1="660" y1="1084" x2="680" y2="1084"/><line x1="664" y1="1088" x2="676" y2="1088"/><line x1="667.5" y1="1092" x2="672.5" y2="1092"/></g><text x="684" y="1091" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1128" font-size="11" fill="#111" text-anchor="end">GP7  <tspan font-weight="bold">17</tspan></text>
+<line x1="496" y1="1124" x2="510" y2="1124" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1118" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1112" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R13</text><text x="537" y="1145" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1124" x2="576" y2="1124" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1124" x2="590" y2="1124" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1115 609,1133 625,1124" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1115" x2="625" y2="1133" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1112 l 7 -7 m -3 0 h 3 v 3 M 623 1115 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1101" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D8</text><text x="617" y="1145" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1124" x2="656" y2="1124" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1124" x2="670" y2="1124" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1124" x2="670" y2="1130"/><line x1="660" y1="1130" x2="680" y2="1130"/><line x1="664" y1="1134" x2="676" y2="1134"/><line x1="667.5" y1="1138" x2="672.5" y2="1138"/></g><text x="684" y="1137" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<line x1="330" y1="1124" x2="262" y2="1124" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="1078" x2="262" y2="1078" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="1078" x2="262" y2="1097.0" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="1105.0" x2="262" y2="1124" stroke="#222" stroke-width="1.8"/>
+<line x1="251" y1="1097.0" x2="273" y2="1097.0" stroke="#222" stroke-width="2"/>
+<line x1="251" y1="1105.0" x2="273" y2="1105.0" stroke="#222" stroke-width="2"/>
+<circle cx="262" cy="1124" r="2.6" fill="#222"/>
+<circle cx="262" cy="1078" r="2.6" fill="#222"/>
+<g transform="translate(262,1124) scale(1,-1) translate(-262,-1124)"><g stroke="#222" stroke-width="1.8"><line x1="262" y1="1124" x2="262" y2="1116"/><line x1="253" y1="1116" x2="271" y2="1116"/></g></g><text x="262" y="1143" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<g transform="translate(262,1078) scale(1,-1) translate(-262,-1078)"><g stroke="#222" stroke-width="1.8"><line x1="262" y1="1078" x2="262" y2="1084"/><line x1="252" y1="1084" x2="272" y2="1084"/><line x1="256" y1="1088" x2="268" y2="1088"/><line x1="259.5" y1="1092" x2="264.5" y2="1092"/></g></g>
+<text x="274" y="1099.0" font-size="9.5" font-weight="bold" fill="#222" text-anchor="start">C3</text>
+<text x="274" y="1112.0" font-size="9.5" font-weight="600" fill="#222" text-anchor="start">100nF</text>
+<rect x="330" y="1320" width="166" height="494" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
+<text x="413.0" y="1337" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">U3  MCP23S17-E/SP</text>
+<text x="338" y="1366" font-size="11" fill="#111"><tspan font-weight="bold">9</tspan>  VDD</text>
+<text x="338" y="1412" font-size="11" fill="#111"><tspan font-weight="bold">10</tspan>  VSS</text>
+<text x="338" y="1458" font-size="11" fill="#111"><tspan font-weight="bold">11</tspan>  CS</text>
+<line x1="330" y1="1454" x2="316" y2="1454" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,1454 308,1446 289.6,1446 289.6,1462 308,1462" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="298.8" y="1458" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">CS</text>
+<text x="338" y="1504" font-size="11" fill="#111"><tspan font-weight="bold">12</tspan>  SCK</text>
+<line x1="330" y1="1500" x2="316" y2="1500" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,1500 308,1492 282.4,1492 282.4,1508 308,1508" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="295.2" y="1504" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCK</text>
+<text x="338" y="1550" font-size="11" fill="#111"><tspan font-weight="bold">13</tspan>  SI</text>
+<line x1="330" y1="1546" x2="316" y2="1546" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,1546 308,1538 275.2,1538 275.2,1554 308,1554" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="291.6" y="1550" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MOSI</text>
+<text x="338" y="1596" font-size="11" fill="#111"><tspan font-weight="bold">14</tspan>  SO</text>
+<line x1="330" y1="1592" x2="316" y2="1592" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,1592 308,1584 275.2,1584 275.2,1600 308,1600" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="291.6" y="1596" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MISO</text>
+<text x="338" y="1642" font-size="11" fill="#111"><tspan font-weight="bold">15</tspan>  A0</text>
+<line x1="330" y1="1638" x2="316" y2="1638" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="316" y1="1638" x2="316" y2="1644"/><line x1="306" y1="1644" x2="326" y2="1644"/><line x1="310" y1="1648" x2="322" y2="1648"/><line x1="313.5" y1="1652" x2="318.5" y2="1652"/></g><text x="302" y="1651" font-size="9" fill="#222" text-anchor="end">GND</text>
+<text x="338" y="1688" font-size="11" fill="#111"><tspan font-weight="bold">16</tspan>  A1</text>
+<line x1="330" y1="1684" x2="316" y2="1684" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="316" y1="1684" x2="316" y2="1690"/><line x1="306" y1="1690" x2="326" y2="1690"/><line x1="310" y1="1694" x2="322" y2="1694"/><line x1="313.5" y1="1698" x2="318.5" y2="1698"/></g><text x="302" y="1697" font-size="9" fill="#222" text-anchor="end">GND</text>
+<text x="338" y="1734" font-size="11" fill="#111"><tspan font-weight="bold">17</tspan>  A2</text>
+<line x1="330" y1="1730" x2="316" y2="1730" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="316" y1="1730" x2="316" y2="1736"/><line x1="306" y1="1736" x2="326" y2="1736"/><line x1="310" y1="1740" x2="322" y2="1740"/><line x1="313.5" y1="1744" x2="318.5" y2="1744"/></g><text x="302" y="1743" font-size="9" fill="#222" text-anchor="end">GND</text>
+<text x="338" y="1780" font-size="11" fill="#111"><tspan font-weight="bold">18</tspan>  RESET</text>
+<line x1="330" y1="1776" x2="316" y2="1776" stroke="#222" stroke-width="1.8"/>
+<polygon points="316,1776 308,1768 239.2,1768 239.2,1784 308,1784" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="273.6" y="1780" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SPI_RESET</text>
+<text x="488" y="1366" font-size="11" fill="#111" text-anchor="end">GPA0  <tspan font-weight="bold">21</tspan></text>
+<line x1="496" y1="1362" x2="510" y2="1362" stroke="#222" stroke-width="1.8"/>
+<rect x="519" y="1356" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="537" y="1350" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R14</text><text x="537" y="1383" font-size="10" font-weight="600" fill="#222" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1362" x2="576" y2="1362" stroke="#222" stroke-width="1.8"/>
+<line x1="576" y1="1362" x2="590" y2="1362" stroke="#222" stroke-width="1.8"/>
+<polygon points="609,1353 609,1371 625,1362" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<line x1="625" y1="1353" x2="625" y2="1371" stroke="#222" stroke-width="1.8"/>
+<path d="M 615 1350 l 7 -7 m -3 0 h 3 v 3 M 623 1353 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#222" stroke-width="1.1"/>
+<text x="617" y="1339" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">D9</text><text x="617" y="1383" font-size="10" font-weight="600" fill="#222" text-anchor="middle">red</text>
+<line x1="644" y1="1362" x2="656" y2="1362" stroke="#222" stroke-width="1.8"/>
+<line x1="656" y1="1362" x2="670" y2="1362" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="670" y1="1362" x2="670" y2="1368"/><line x1="660" y1="1368" x2="680" y2="1368"/><line x1="664" y1="1372" x2="676" y2="1372"/><line x1="667.5" y1="1376" x2="672.5" y2="1376"/></g><text x="684" y="1375" font-size="9" fill="#222" text-anchor="start">GND</text>
+<text x="488" y="1412" font-size="11" fill="#111" text-anchor="end">GPA1  <tspan font-weight="bold">22</tspan></text>
+<line x1="496" y1="1408" x2="510" y2="1408" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1402" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1396" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R15</text><text x="537" y="1429" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1408" x2="576" y2="1408" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1408" x2="590" y2="1408" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1399 609,1417 625,1408" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1399" x2="625" y2="1417" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1396 l 7 -7 m -3 0 h 3 v 3 M 623 1399 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1385" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D10</text><text x="617" y="1429" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1408" x2="656" y2="1408" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1408" x2="670" y2="1408" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1408" x2="670" y2="1414"/><line x1="660" y1="1414" x2="680" y2="1414"/><line x1="664" y1="1418" x2="676" y2="1418"/><line x1="667.5" y1="1422" x2="672.5" y2="1422"/></g><text x="684" y="1421" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1458" font-size="11" fill="#111" text-anchor="end">GPA2  <tspan font-weight="bold">23</tspan></text>
+<line x1="496" y1="1454" x2="510" y2="1454" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1448" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1442" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R16</text><text x="537" y="1475" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1454" x2="576" y2="1454" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1454" x2="590" y2="1454" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1445 609,1463 625,1454" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1445" x2="625" y2="1463" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1442 l 7 -7 m -3 0 h 3 v 3 M 623 1445 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1431" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D11</text><text x="617" y="1475" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1454" x2="656" y2="1454" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1454" x2="670" y2="1454" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1454" x2="670" y2="1460"/><line x1="660" y1="1460" x2="680" y2="1460"/><line x1="664" y1="1464" x2="676" y2="1464"/><line x1="667.5" y1="1468" x2="672.5" y2="1468"/></g><text x="684" y="1467" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1504" font-size="11" fill="#111" text-anchor="end">GPA3  <tspan font-weight="bold">24</tspan></text>
+<line x1="496" y1="1500" x2="510" y2="1500" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1494" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1488" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R17</text><text x="537" y="1521" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1500" x2="576" y2="1500" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1500" x2="590" y2="1500" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1491 609,1509 625,1500" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1491" x2="625" y2="1509" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1488 l 7 -7 m -3 0 h 3 v 3 M 623 1491 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1477" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D12</text><text x="617" y="1521" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1500" x2="656" y2="1500" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1500" x2="670" y2="1500" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1500" x2="670" y2="1506"/><line x1="660" y1="1506" x2="680" y2="1506"/><line x1="664" y1="1510" x2="676" y2="1510"/><line x1="667.5" y1="1514" x2="672.5" y2="1514"/></g><text x="684" y="1513" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1550" font-size="11" fill="#111" text-anchor="end">GPA4  <tspan font-weight="bold">25</tspan></text>
+<line x1="496" y1="1546" x2="510" y2="1546" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1540" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1534" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R18</text><text x="537" y="1567" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1546" x2="576" y2="1546" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1546" x2="590" y2="1546" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1537 609,1555 625,1546" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1537" x2="625" y2="1555" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1534 l 7 -7 m -3 0 h 3 v 3 M 623 1537 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1523" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D13</text><text x="617" y="1567" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1546" x2="656" y2="1546" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1546" x2="670" y2="1546" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1546" x2="670" y2="1552"/><line x1="660" y1="1552" x2="680" y2="1552"/><line x1="664" y1="1556" x2="676" y2="1556"/><line x1="667.5" y1="1560" x2="672.5" y2="1560"/></g><text x="684" y="1559" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1596" font-size="11" fill="#111" text-anchor="end">GPA5  <tspan font-weight="bold">26</tspan></text>
+<line x1="496" y1="1592" x2="510" y2="1592" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1586" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1580" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R19</text><text x="537" y="1613" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1592" x2="576" y2="1592" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1592" x2="590" y2="1592" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1583 609,1601 625,1592" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1583" x2="625" y2="1601" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1580 l 7 -7 m -3 0 h 3 v 3 M 623 1583 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1569" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D14</text><text x="617" y="1613" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1592" x2="656" y2="1592" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1592" x2="670" y2="1592" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1592" x2="670" y2="1598"/><line x1="660" y1="1598" x2="680" y2="1598"/><line x1="664" y1="1602" x2="676" y2="1602"/><line x1="667.5" y1="1606" x2="672.5" y2="1606"/></g><text x="684" y="1605" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1642" font-size="11" fill="#111" text-anchor="end">GPA6  <tspan font-weight="bold">27</tspan></text>
+<line x1="496" y1="1638" x2="510" y2="1638" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1632" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1626" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R20</text><text x="537" y="1659" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1638" x2="576" y2="1638" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1638" x2="590" y2="1638" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1629 609,1647 625,1638" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1629" x2="625" y2="1647" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1626 l 7 -7 m -3 0 h 3 v 3 M 623 1629 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1615" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D15</text><text x="617" y="1659" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1638" x2="656" y2="1638" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1638" x2="670" y2="1638" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1638" x2="670" y2="1644"/><line x1="660" y1="1644" x2="680" y2="1644"/><line x1="664" y1="1648" x2="676" y2="1648"/><line x1="667.5" y1="1652" x2="672.5" y2="1652"/></g><text x="684" y="1651" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<text x="488" y="1688" font-size="11" fill="#111" text-anchor="end">GPA7  <tspan font-weight="bold">28</tspan></text>
+<line x1="496" y1="1684" x2="510" y2="1684" stroke="#0a7a2f" stroke-width="1.8"/>
+<rect x="519" y="1678" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<text x="537" y="1672" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">R21</text><text x="537" y="1705" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">680 Ω</text>
+<line x1="564" y1="1684" x2="576" y2="1684" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="576" y1="1684" x2="590" y2="1684" stroke="#0a7a2f" stroke-width="1.8"/>
+<polygon points="609,1675 609,1693 625,1684" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="625" y1="1675" x2="625" y2="1693" stroke="#0a7a2f" stroke-width="1.8"/>
+<path d="M 615 1672 l 7 -7 m -3 0 h 3 v 3 M 623 1675 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
+<text x="617" y="1661" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D16</text><text x="617" y="1705" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<line x1="644" y1="1684" x2="656" y2="1684" stroke="#0a7a2f" stroke-width="1.8"/>
+<line x1="656" y1="1684" x2="670" y2="1684" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="670" y1="1684" x2="670" y2="1690"/><line x1="660" y1="1690" x2="680" y2="1690"/><line x1="664" y1="1694" x2="676" y2="1694"/><line x1="667.5" y1="1698" x2="672.5" y2="1698"/></g><text x="684" y="1697" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<line x1="330" y1="1362" x2="262" y2="1362" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="1408" x2="262" y2="1408" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="1362" x2="262" y2="1381.0" stroke="#222" stroke-width="1.8"/>
+<line x1="262" y1="1389.0" x2="262" y2="1408" stroke="#222" stroke-width="1.8"/>
+<line x1="251" y1="1381.0" x2="273" y2="1381.0" stroke="#222" stroke-width="2"/>
+<line x1="251" y1="1389.0" x2="273" y2="1389.0" stroke="#222" stroke-width="2"/>
+<circle cx="262" cy="1362" r="2.6" fill="#222"/>
+<circle cx="262" cy="1408" r="2.6" fill="#222"/>
+<g stroke="#222" stroke-width="1.8"><line x1="262" y1="1362" x2="262" y2="1354"/><line x1="253" y1="1354" x2="271" y2="1354"/></g><text x="262" y="1350" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<g stroke="#222" stroke-width="1.8"><line x1="262" y1="1408" x2="262" y2="1414"/><line x1="252" y1="1414" x2="272" y2="1414"/><line x1="256" y1="1418" x2="268" y2="1418"/><line x1="259.5" y1="1422" x2="264.5" y2="1422"/></g>
+<text x="274" y="1383.0" font-size="9.5" font-weight="bold" fill="#222" text-anchor="start">C4</text>
+<text x="274" y="1396.0" font-size="9.5" font-weight="600" fill="#222" text-anchor="start">100nF</text>
+<text x="40" y="1864" font-size="12" font-weight="bold" fill="#444">Parts hanging on a net (same net name = same wire)</text>
+<polygon points="154,1908 146,1900 106.0,1900 106.0,1916 146,1916" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="126.0" y="1912" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">RESET</text>
+<line x1="154" y1="1908" x2="160" y2="1908" stroke="#222" stroke-width="1.8"/>
+<line x1="160" y1="1908" x2="174" y2="1908" stroke="#222" stroke-width="1.8"/>
+<rect x="183" y="1902" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="201" y="1896" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R1</text><text x="201" y="1929" font-size="10" font-weight="600" fill="#222" text-anchor="middle">10 kΩ</text>
+<line x1="228" y1="1908" x2="240" y2="1908" stroke="#222" stroke-width="1.8"/>
+<line x1="240" y1="1908" x2="254" y2="1908" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="254" y1="1908" x2="254" y2="1900"/><line x1="245" y1="1900" x2="263" y2="1900"/></g><text x="254" y="1896" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<polygon points="584,1908 576,1900 550.4,1900 550.4,1916 576,1916" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="563.2" y="1912" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SDA</text>
+<line x1="584" y1="1908" x2="590" y2="1908" stroke="#222" stroke-width="1.8"/>
+<line x1="590" y1="1908" x2="604" y2="1908" stroke="#222" stroke-width="1.8"/>
+<rect x="613" y="1902" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="631" y="1896" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R2</text><text x="631" y="1929" font-size="10" font-weight="600" fill="#222" text-anchor="middle">4.7 kΩ</text>
+<line x1="658" y1="1908" x2="670" y2="1908" stroke="#222" stroke-width="1.8"/>
+<line x1="670" y1="1908" x2="684" y2="1908" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="684" y1="1908" x2="684" y2="1900"/><line x1="675" y1="1900" x2="693" y2="1900"/></g><text x="684" y="1896" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<polygon points="154,1974 146,1966 120.4,1966 120.4,1982 146,1982" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="133.2" y="1978" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCL</text>
+<line x1="154" y1="1974" x2="160" y2="1974" stroke="#222" stroke-width="1.8"/>
+<line x1="160" y1="1974" x2="174" y2="1974" stroke="#222" stroke-width="1.8"/>
+<rect x="183" y="1968" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="201" y="1962" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R3</text><text x="201" y="1995" font-size="10" font-weight="600" fill="#222" text-anchor="middle">4.7 kΩ</text>
+<line x1="228" y1="1974" x2="240" y2="1974" stroke="#222" stroke-width="1.8"/>
+<line x1="240" y1="1974" x2="254" y2="1974" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="254" y1="1974" x2="254" y2="1966"/><line x1="245" y1="1966" x2="263" y2="1966"/></g><text x="254" y="1962" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<polygon points="584,1974 576,1966 507.2,1966 507.2,1982 576,1982" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="541.6" y="1978" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">I2C_RESET</text>
+<line x1="584" y1="1974" x2="590" y2="1974" stroke="#222" stroke-width="1.8"/>
+<line x1="590" y1="1974" x2="604" y2="1974" stroke="#222" stroke-width="1.8"/>
+<rect x="613" y="1968" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="631" y="1962" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R4</text><text x="631" y="1995" font-size="10" font-weight="600" fill="#222" text-anchor="middle">10 kΩ</text>
+<line x1="658" y1="1974" x2="670" y2="1974" stroke="#222" stroke-width="1.8"/>
+<line x1="670" y1="1974" x2="684" y2="1974" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="684" y1="1974" x2="684" y2="1966"/><line x1="675" y1="1966" x2="693" y2="1966"/></g><text x="684" y="1962" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+<polygon points="154,2040 146,2032 77.2,2032 77.2,2048 146,2048" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="111.6" y="2044" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SPI_RESET</text>
+<line x1="154" y1="2040" x2="160" y2="2040" stroke="#222" stroke-width="1.8"/>
+<line x1="160" y1="2040" x2="174" y2="2040" stroke="#222" stroke-width="1.8"/>
+<rect x="183" y="2034" width="36" height="12" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="201" y="2028" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">R5</text><text x="201" y="2061" font-size="10" font-weight="600" fill="#222" text-anchor="middle">10 kΩ</text>
+<line x1="228" y1="2040" x2="240" y2="2040" stroke="#222" stroke-width="1.8"/>
+<line x1="240" y1="2040" x2="254" y2="2040" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="254" y1="2040" x2="254" y2="2032"/><line x1="245" y1="2032" x2="263" y2="2032"/></g><text x="254" y="2028" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+5 V</text>
+</g></svg>

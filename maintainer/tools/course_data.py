@@ -155,7 +155,7 @@ PLAN = [
     month(7, "Hardware SPI and I2C on AVR", "expanders on a classic AVR", "ATmega328P", ["mcp23s17", "mcp23008"],
           "The ATmega328P's SPI and TWI hardware; comparing SPI and I2C", ["TWI hello (MCP23008)", "SPI hello (MCP23S17)", "Both: 16 LEDs"],
           ["16-LED bar graph", "Keypad scanner", "A memory-game"],
-          {"led": 16, "r680": 16, "r10k": 2, "r4k7": 2, "c100n": 4, "btn": 2, "keypad": 1, "wires": 45, "dupont": 5}, uses=["atmega328p"]),
+          {"led": 16, "r680": 16, "r10k": 2, "r4k7": 2, "c100n": 4, "btn": 2, "keypad": 1, "wires": 45, "dupont": 5}, status="built", uses=["atmega328p"]),
     month(8, "USB two ways", "a USB bridge and native USB", "PC + PIC16F1454, PIC18F47K42", ["mcp2221a", "pic16f1454"],
           "A USB-to-serial bridge; a PIC with USB built in; the first use of Microchip's code generator (MCC) for a large library",
           ["USB serial echo (MCP2221A)", "A PC command console", "A native USB device (PIC16F1454)"],
