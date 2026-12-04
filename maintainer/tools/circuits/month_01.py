@@ -28,13 +28,13 @@ def month_01_avr():
     c.chain(("J1", 5), ["GND"], 1)
 
     # Build 1 blinks D4 (centre LED); Build 3 adds the rest of the dice LEDs.
-    c.chain(("U1", 2), ["R:R2:680R", "LED:D1:red", "GND"], 3)
-    c.chain(("U1", 3), ["R:R3:680R", "LED:D2:red", "GND"], 3)    
+    c.chain(("U1", 2), ["LED:D1:red", "R:R2:680R", "GND"], 3)
+    c.chain(("U1", 3), ["LED:D2:red", "R:R3:680R", "GND"], 3)    
     c.chain(("U1", 4), ["LED:D3:red", "R:R4:680R",  "GND"], 3)
     c.chain(("U1", 5), ["LED:D4:red", "R:R5:680R",  "GND"], 1)
     c.chain(("U1", 6), ["LED:D5:red", "R:R6:680R",  "GND"], 3)
-    c.chain(("U1", 11), ["R:R7:680R", "LED:D6:red", "GND"], 3)
-    c.chain(("U1", 12), ["R:R8:680R", "LED:D7:red", "GND"], 3)
+    c.chain(("U1", 11), ["LED:D6:red", "R:R7:680R", "GND"], 3)
+    c.chain(("U1", 12), ["LED:D7:red", "R:R8:680R", "GND"], 3)
     
     # Switch: Build 2 adds the button, which connects PD0 to GND when pressed.
     c.chain(("U1", 23), ["SW:SW1:ROLL", "GND"], 2)
@@ -51,41 +51,41 @@ def month_01_avr():
     b.lead("J1", 4, "8h", 1, "RESET"); b.lead("J1", 1, "18c", 1, "MISO"); b.lead("J1", 2, "17c", 1, "SCK")
     b.lead("J1", 3, "19c", 1, "MOSI"); b.lead("J1", 5, "TN6", 1, "GND")
 
-    # D1 (Build 3, PD0): cols 25-26 (top)
-    b.wire("9j", "27e", 3, "PD0")
-    b.two("R2", "27d", "26b", 3)
-    b.two("D1", "26a", "TN26", 3)
-
+    # D1 (Build 3, PD0): col 25 (top) - LED bridges center divide like D3/D4/D5
+    b.wire("9j", "26d", 3, "PD0")
+    b.two("D1", "26e", "27e", 3)
+    b.two("R2", "27d", "TN27", 3)
+    
     # D2 (Build 3, PD1): cols 27-28 (top)
-    b.wire("10j", "33e", 3, "PD1")
-    b.two("R3", "33d", "34b", 3)
-    b.two("D2", "34a", "TN34", 3)
-
+    b.wire("10j", "31d", 3, "PD1")
+    b.two("D2", "31e", "32e", 3)
+    b.two("R3", "32d", "TN32", 3)
+    
     # D3 (Build 3, PD2): cols 29-30 (top)
     b.wire("11j", "28h", 3, "PD2")
     b.two("R4", "28d", "TN28", 3)
     b.two("D3", "28f", "28e", 3)
     
     # D4 (Build 1 centre blink LED, PD3): cols 31-32 (top)
-    b.wire("12j", "30j", 1, "PD3")
-    b.two("R5", "30d", "TN30", 1)
-    b.two("D4", "30f", "30e", 1)
+    b.wire("12j", "29j", 1, "PD3")
+    b.two("R5", "29d", "TN29", 1)
+    b.two("D4", "29f", "29e", 1)
     
     # D5 (Build 3, PD4): cols 33-34 (top)
-    b.wire("13j", "32j", 3, "PD4")
-    b.two("R6", "32d", "TN32", 3)
-    b.two("D5", "32f", "32e", 3)
+    b.wire("13j", "30j", 3, "PD4")
+    b.two("R6", "30d", "TN30", 3)
+    b.two("D5", "30f", "30e", 3)
 
     # D6 (Build 3, PD5): cols 35-36 (bottom)
-    b.wire("18j", "27f", 3, "PD5")
-    b.two("R7", "27g", "26i", 3)
-    b.two("D6", "26j", "BN26", 3)
-
+    b.wire("18j", "26g", 3, "PD5")
+    b.two("D6", "26f", "27f", 3)
+    b.two("R7", "27g", "BN27", 3)
+    
     # D7 (Build 3, PD6): cols 37-38 (bottom)
-    b.wire("19j", "33f", 3, "PD6")
-    b.two("R8", "33g", "34i", 3)
-    b.two("D7", "34j", "BN34", 3)
-
+    b.wire("19j", "31g", 3, "PD6")
+    b.two("D7", "31f", "32f", 3)
+    b.two("R8", "32g", "BN32", 3)
+    
     b.switch("SW1", 22, 2, flip=True); b.wire("22d", "13c", 2, "PC0"); b.wire("24g", "BN24", 2, "GND")
     return c, b
 
