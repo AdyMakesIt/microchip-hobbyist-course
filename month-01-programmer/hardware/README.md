@@ -1,4 +1,4 @@
-# Hardware files: Month 1 Part B, AVR programmer
+# Hardware files: Month 1 ISP, AVR programmer
 
 This folder holds everything you need to turn this month's circuit into a printed circuit board (PCB).
 

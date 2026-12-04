@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1046 1418" width="1046" height="1418" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 1 Part B - Build B3 - Program a second chip: schematic</text>
+<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 1 ISP - Build B3 - Program a second chip: schematic</text>
 
 <g transform="translate(0,34)">
 <rect x="20" y="40" width="208" height="218" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>

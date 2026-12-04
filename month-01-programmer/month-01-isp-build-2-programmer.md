@@ -1,6 +1,6 @@
-# Month 1 · Part B · Build B2 – Turn it into a programmer
+# Month 1 · ISP · Build B2 – Turn it into a programmer
 
-[← Build B1](month-01-isp-build-1-minimum-board.md) · [Part B](README.md) · [Next: Build B3 →](month-01-isp-build-3-program-a-chip.md)
+[← Build B1](month-01-isp-build-1-minimum-board.md) · [ISP](README.md) · [Next: Build B3 →](month-01-isp-build-3-program-a-chip.md)
 
 **Goal:** load the **ArduinoISP** program into your chip so that it behaves as a programmer for other AVR chips, with three status lights.
 
@@ -77,4 +77,4 @@ To turn the chip back into a plain blinker, upload `month-01-isp-build-1-minimum
 | D2 (error) on                     | ArduinoISP detected a fault          | usually the sketch needs reloading; re-upload ArduinoISP                     |
 | Nothing at all                    | no power, or the crystal has stopped | repeat the Build B1 checks                                                   |
 
-[← Build B1](month-01-isp-build-1-minimum-board.md) · [Part B](README.md) · [Next: Build B3 →](month-01-isp-build-3-program-a-chip.md)
+[← Build B1](month-01-isp-build-1-minimum-board.md) · [ISP](README.md) · [Next: Build B3 →](month-01-isp-build-3-program-a-chip.md)

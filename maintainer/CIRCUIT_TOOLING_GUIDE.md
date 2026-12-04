@@ -97,7 +97,7 @@ Two independent ideas drive everything:
 ```python
 from mhc_draw import Circuit, Board
 
-c = Circuit("Month 1 Part B")     # title only used for humans
+c = Circuit("Month 1 ISP")     # title only used for humans
 c.supply_label = "+3.3 V"         # optional: changes the printed supply text (see 4.4)
 ```
 
@@ -513,7 +513,7 @@ the BOM.
   `<folder>/hardware/exports/<prefix>-bom.csv` and `<prefix>-netlist.csv`, plus the hardware
   READMEs. If you add or rename a part, these CSVs change; they are committed.
 * **`make_projects.py`** copies `code/<build>/main.c` into `projects/platformio/...`, copies the
-  Part B `.ino` into `projects/arduino/...`, writes `projects/README.md` and
+  ISP `.ino` into `projects/arduino/...`, writes `projects/README.md` and
   `maintainer/PROJECT_STATUS.md`, then checks that every exported copy is byte-identical.
   With `--check` it only checks.
 * **`make_purchasing.py`** reads `course_data.py` and the circuits. It maps month numbers to
@@ -712,7 +712,7 @@ legibility: overlapping labels or a chip drawn over the power module will still 
 
 ---
 
-## 8. Worked example: moving U1 in Month 1 Part B from column 5 to column 8
+## 8. Worked example: moving U1 in Month 1 ISP from column 5 to column 8
 
 ### 8.1 The change
 

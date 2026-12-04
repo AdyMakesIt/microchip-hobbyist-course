@@ -24,7 +24,7 @@ Buy this once. Prices are **rough hobby-market guides, not quotes**; they vary b
 | **AVR programmer: USBasp** *or* an **Arduino Uno R3** | either works as the ATmega328P programmer (see [AVR setup](03-avr-setup.md)); a USBasp costs a few pounds, an Uno you may already own |         £2–5 |
 | USB cables / chargers                                 | for the PICkit and the breadboard supply                                                                                              | have already |
 
-*Optional extras for the Month 1 AVR programmer (Part B) are listed in that part's own page.*
+*Optional extras for the Month 1 AVR programmer (ISP) are listed in that part's own page.*
 
 A realistic one-off total is **about £45–£95**, and almost all of it is reusable for all 24 months.
 

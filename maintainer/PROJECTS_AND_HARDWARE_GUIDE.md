@@ -44,7 +44,7 @@ Generated. Edit `code/…/main.c` (or the `.ino`), then run `python3 maintainer/
 * **Libraries:** use KiCad's standard libraries where possible. If you create a symbol or footprint, keep the library in the month's `hardware/kicad/` folder so the project opens anywhere.
 * **Also commit** a PDF of the schematic (`<name>-schematic.pdf`) so people can read it without KiCad.
 * **Do not commit:** `*-backups/`, `fp-info-cache`, `*.kicad_prl`, `_autosave-*` (already in `.gitignore`).
-* **Per build:** mark which build each part belongs to with a custom field (`Build = 2`), or draw one sheet per build.
+* **Per build:** mark which build each ISPelongs to with a custom field (`Build = 2`), or draw one sheet per build.
 * **PCBs:** if you lay out a board, commit the `.kicad_pcb` and the fabrication outputs in `hardware/kicad/fabrication/`, and record in the `README.md` there whether the board has been **built and tested**.
 
 ## What the generators write

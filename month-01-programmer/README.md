@@ -1,9 +1,9 @@
-# Month 1 · Part B – Build your own AVR programmer (optional)
+# Month 1 · ISP – Build your own AVR programmer (optional)
 
 [← Month 1](../README.md)
 
 **Time:** two or three evenings  **Do it after:** both Month 1 tracks pass (or at any later time)  **Supply:** 5 V
-**Everything for Part B is in this folder:** pages, pictures and code.
+**Everything for ISP is in this folder:** pages, pictures and code.
 
 You will turn one ATmega328P chip into a small **programmer** that can load programs into other AVR chips, and then use it to program a second ATmega328P.
 Along the way you learn how an AVR chip is built into a minimal working board: crystal, reset, bootloader, fuses and the
@@ -16,8 +16,8 @@ Along the way you learn how an AVR chip is built into a minimal working board: c
 | ATmega328P and other AVR chips that use the **ISP** interface (MOSI, MISO, SCK, RESET), such as the ATtiny85 and ATtiny84 | **PIC chips**: use the PICkit 3 for those                              |
 |                                                                                                                           | newer AVR chips that use **UPDI** (the "AVR Dx" and "AVR Ex" families) |
 
-**Why build one?** In the AVR track you already programmed an ATmega328P with a USBasp or an Uno R3. Part B is about **understanding** how a programmer works, and ending up with one you built yourself, using the same chip.
-The USBasp stays the quicker everyday tool. Skip Part B if you would rather move on.
+**Why build one?** In the AVR track you already programmed an ATmega328P with a USBasp or an Uno R3. ISP is about **understanding** how a programmer works, and ending up with one you built yourself, using the same chip.
+The USBasp stays the quicker everyday tool. Skip ISP if you would rather move on.
 
 ## The three builds
 

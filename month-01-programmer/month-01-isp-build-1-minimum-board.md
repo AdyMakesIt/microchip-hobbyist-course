@@ -1,6 +1,6 @@
-# Month 1 · Part B · Build B1 – The minimum ATmega328P board
+# Month 1 · ISP · Build B1 – The minimum ATmega328P board
 
-[← Part B](README.md) · [Next: Build B2 →](month-01-isp-build-2-programmer.md)
+[← ISP](README.md) · [Next: Build B2 →](month-01-isp-build-2-programmer.md)
 
 **Goal:** a bare ATmega328P chip running on its own, with a 16 MHz crystal, programmed over USB-serial to blink an LED.
 
@@ -104,7 +104,7 @@ which then lets you load later programs over the serial lead. This is the "chick
 2. **Tools → Board → Arduino AVR Boards → Arduino Uno.**
 3. **Tools → Programmer → USBasp** (or **Arduino as ISP** if your programmer is an Uno; then also choose the Uno's port, and wire the five leads as in the [AVR setup page](../start-here/03-avr-setup.md)).
 4. **Tools → Burn Bootloader.** Wait for **Done burning bootloader.**
-5. **Power off, then unplug the five USBasp leads.** You will not need the USBasp again in Part B.
+5. **Power off, then unplug the five USBasp leads.** You will not need the USBasp again in ISP.
 
 What "Burn Bootloader" really did: it wrote the bootloader **and set the chip's "fuses"**, which are settings stored in the chip. One of them tells it to use the **external crystal**.
 From now on, **the chip will not run without its crystal**. That is normal.
@@ -121,7 +121,7 @@ The sketch, for reference:
 <!-- code:code/month-01-isp-build-1-minimum-board/month-01-isp-build-1-minimum-board.ino -->
 ```cpp
 /*
- * Month 1 Part B: blink an LED on D9
+ * Month 1 ISP: blink an LED on D9
  *
  * Chip : ATmega328P-PU, 16 MHz crystal, 5 V
  * LED  : D9 (chip pin 15) -> 680 ohm -> LED -> GND
@@ -163,4 +163,4 @@ void loop()
 | Upload works but nothing blinks                                           | LED backwards, or crystal not running                 | long leg to the resistor; check Y1, C2, C3 (the chip needs its crystal after Burn Bootloader)                               |
 | Everything worked, then stopped                                           | loose crystal or jumper                               | press the crystal legs firmly into their holes                                                                              |
 
-[← Part B](README.md) · [Next: Build B2 →](month-01-isp-build-2-programmer.md)
+[← ISP](README.md) · [Next: Build B2 →](month-01-isp-build-2-programmer.md)

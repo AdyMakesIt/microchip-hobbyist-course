@@ -1,5 +1,5 @@
 /*
- * Month 1 Part B: blink an LED on D9
+ * Month 1 ISP: blink an LED on D9
  *
  * Chip : ATmega328P-PU, 16 MHz crystal, 5 V
  * LED  : D9 (chip pin 15) -> 680 ohm -> LED -> GND
