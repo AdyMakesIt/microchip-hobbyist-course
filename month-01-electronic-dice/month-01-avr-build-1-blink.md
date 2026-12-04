@@ -19,7 +19,7 @@ The ground symbol is the **GND** rail and the **+5 V** bar is the supply rail.
 * **Power:** the chip has two supply pins, **VCC (pin 7)** and **AVCC (pin 20)**, and two ground pins, **8** and **22**. **All four** must be connected, even though we are not using the analog part.
 * **C1 and C2, 100 nF:** small reservoirs that smooth out power spikes. **C1** goes across the main supply pins (VCC and GND, pins 7 and 8) and **C2** across the analogue supply pins (AVCC and GND, pins 20 and 22). Always fit both.
 * **R1, 10 kΩ:** holds the RESET pin high so the chip runs. The programmer can still pull it low.
-* **R2 + D1:** limits the LED current to about 4 mA. The LED is on **PD0** (chip pin 2).
+* **R5 + D4:** limits the LED current to about 4 mA. The LED is on **PD3** (chip pin 5).
 * **J1:** not a part. It is the five wires from your programmer: MISO, SCK, MOSI, RESET and ground.
 * There is **no crystal**: a new ATmega328P uses its own internal oscillator, at 1 MHz.
 
@@ -27,7 +27,7 @@ The ground symbol is the **GND** rail and the **+5 V** bar is the supply rail.
 
 ![Breadboard layout for AVR build 1](images/month-01-avr-build-1-breadboard.svg)
 
-Power OFF. Hole names such as **14j** mean *column 14, row j*; see the
+Power OFF. Hole names such as **14h** mean *column 14, row h*; see the
 [breadboard basics](../start-here/05-electronics-and-breadboard-basics.md#how-the-holes-are-connected).
 
 <!-- placement:avr:1 -->
@@ -47,9 +47,9 @@ Power OFF. Hole names such as **14j** mean *column 14, row j*; see the
 |   12 | ISP programmer lead: SCK            |   19    | from ISP programmer **SCK** to **17c**                                                                                                                     | female-to-male Dupont lead                                                                            |
 |   13 | ISP programmer lead: MOSI           |   17    | from ISP programmer **MOSI** to **19c**                                                                                                                    | female-to-male Dupont lead                                                                            |
 |   14 | ISP programmer lead: GND            |    –    | from ISP programmer **GND** to top **blue** rail (−), near column 6                                                                                        | female-to-male Dupont lead                                                                            |
-|   15 | jumper wire                         |    5    | **12j** → **29d**                                                                                                                                          | signal PD3 (any colour)                                                                               |
-|   16 | R5 680 Ω resistor                   |    –    | **29e** and **30f**                                                                                                                                        | either way round                                                                                      |
-|   17 | D4 red LED                          |    –    | **long leg** in **30g**, **short leg** in bottom **blue** rail (−), near column 30                                                                         | the long leg (+) goes towards the resistor                                                            |
+|   15 | jumper wire                         |    5    | **12j** → **29j**                                                                                                                                          | signal PD3 (any colour)                                                                               |
+|   16 | R5 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
+|   17 | D4 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
 <!-- /placement -->
 
 **Which programmer pin goes to each lead:**
@@ -68,25 +68,25 @@ Power OFF. Hole names such as **14j** mean *column 14, row j*; see the
 The same circuit as a connection list:
 
 <!-- connections:avr:1 -->
-| Starts at                  | Then goes through                                           |
-| -------------------------- | ----------------------------------------------------------- |
-| U1 pin **7** (VCC)         | **+5 V**                                                    |
-| U1 pin **20** (AVCC)       | **+5 V**                                                    |
-| U1 pin **8** (GND)         | **GND**                                                     |
-| U1 pin **22** (GND)        | **GND**                                                     |
-| U1 pin **7** (VCC)         | C1 100nF → U1 pin **8** (GND)                               |
-| U1 pin **20** (AVCC)       | C2 100nF → U1 pin **22** (GND)                              |
-| U1 pin **1** (RESET)       | net **RESET**                                               |
-| net **RESET**              | R1 10 kΩ → **+5 V**                                         |
-| J1 pin **4** (RESET)       | net **RESET**                                               |
-| J1 pin **1** (MISO)        | net **MISO**                                                |
-| U1 pin **18** (MISO (PB4)) | net **MISO**                                                |
-| J1 pin **2** (SCK)         | net **SCK**                                                 |
-| U1 pin **19** (SCK (PB5))  | net **SCK**                                                 |
-| J1 pin **3** (MOSI)        | net **MOSI**                                                |
-| U1 pin **17** (MOSI (PB3)) | net **MOSI**                                                |
-| J1 pin **5** (GND)         | **GND**                                                     |
-| U1 pin **5** (PD3)         | R5 680 Ω → D4 LED (long leg towards the resistor) → **GND** |
+| Starts at                  | Then goes through                                       |
+| -------------------------- | ------------------------------------------------------- |
+| U1 pin **7** (VCC)         | **+5 V**                                                |
+| U1 pin **20** (AVCC)       | **+5 V**                                                |
+| U1 pin **8** (GND)         | **GND**                                                 |
+| U1 pin **22** (GND)        | **GND**                                                 |
+| U1 pin **7** (VCC)         | C1 100nF → U1 pin **8** (GND)                           |
+| U1 pin **20** (AVCC)       | C2 100nF → U1 pin **22** (GND)                          |
+| U1 pin **1** (RESET)       | net **RESET**                                           |
+| net **RESET**              | R1 10 kΩ → **+5 V**                                     |
+| J1 pin **4** (RESET)       | net **RESET**                                           |
+| J1 pin **1** (MISO)        | net **MISO**                                            |
+| U1 pin **18** (MISO (PB4)) | net **MISO**                                            |
+| J1 pin **2** (SCK)         | net **SCK**                                             |
+| U1 pin **19** (SCK (PB5))  | net **SCK**                                             |
+| J1 pin **3** (MOSI)        | net **MOSI**                                            |
+| U1 pin **17** (MOSI (PB3)) | net **MOSI**                                            |
+| J1 pin **5** (GND)         | **GND**                                                 |
+| U1 pin **5** (PD3)         | D4 LED (long leg towards the chip) → R5 680 Ω → **GND** |
 <!-- /connections -->
 
 ## 3. Check before you power it (2 minutes, saves chips)
@@ -161,7 +161,7 @@ int main(void)
 
 How it works, line by line:
 
-* `#define LED (1 << PD0)` builds a **mask**: the number with only bit 0 set. `|=` sets bits and `&= ~` clears them, so other pins on the port are left alone.
+* `#define LED (1 << PD3)` builds a **mask**: the number with only bit 3 set. `|=` sets bits and `&= ~` clears them, so other pins on the port are left alone.
 * `F_CPU` is the clock speed. `_delay_ms()` counts clock cycles, so it must know it. If it is wrong, every delay is wrong by the same factor.
 * `DDRD` is the **data direction** register; `PORTD` sets output levels.
 
@@ -178,7 +178,7 @@ How it works, line by line:
 | ------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
 | signature `0x000000` or `0xffffff`    | power or a lead is wrong                           | recheck checks 1 to 4; MISO, MOSI, SCK and RESET each go to the right chip pin |
 | upload says "initialization failed"   | programmer not seen, or programming clock too fast | another USB port; the USBasp driver; keep `-B10`                               |
-| uploads fine but the LED never lights | LED backwards, or wrong hole                       | long leg to the resistor; the wire from **9h** to **25a**                      |
+| uploads fine but the LED never lights | LED backwards, or wrong hole                       | long leg towards the chip; the wire from **12j** to **29j**                    |
 | LED blinks at the wrong speed         | `F_CPU` does not match the clock                   | keep the chip's factory fuses; `board_build.f_cpu = 1000000L`                  |
 | `not in sync` (Uno programmer)        | the Uno's auto-reset                               | 10 µF capacitor, Uno RESET (+) to GND (−)                                      |
 

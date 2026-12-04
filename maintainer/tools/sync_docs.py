@@ -55,6 +55,16 @@ def hole(h):
     return f"**{col}{row}**"
 
 
+def led_towards(c, ref):
+    """Which neighbour the LED's long leg (anode) faces, from its chain order."""
+    for ch in c.chains:
+        for i, e in enumerate(ch.elems):
+            p = e.split(":")
+            if p[0] == "LED" and p[1] == ref:
+                return "the resistor" if i and ch.elems[i - 1].split(":")[0] == "R" else "the chip"
+    return "the resistor"
+
+
 def describe(c, b, it):
     k = it["kind"]
     if k == "ic":
@@ -89,7 +99,7 @@ def describe(c, b, it):
         return (
             f"{it['ref']} red LED",
             f"**long leg** in {hole(it['a'])}, **short leg** in {hole(it['b'])}",
-            "the long leg (+) goes towards the resistor",
+            f"the long leg (+) goes towards {led_towards(c, it['ref'])}",
         )
     if k == "PIEZO":
         return (

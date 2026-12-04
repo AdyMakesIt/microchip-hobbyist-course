@@ -16,15 +16,19 @@ Six more LEDs, each with its own 680 Ω resistor, on PD1 to PD6. Together with D
 
 ![Dice pip map](images/month-01-dice-pip-map.svg)
 
-The pip map shows the PIC pin names; for the ATmega328P the same seven LEDs are on **PD0 to PD6** in the same order
-(top left = PD0 ... bottom right = PD6). You can wire the LEDs in a straight row, as the breadboard picture does.
-If you would like it to *look* like a die, bend the LED legs out and arrange them using the map.
+The pip map names each LED on both chips: the ATmega328P uses **PD0 to PD6**, the PIC uses **RC0 to RC6**.
+The breadboard picture spreads the seven units across columns 25 to 35, in the same holes the PIC track now
+uses. If you would like it to *look* like a die, bend the LED legs out and arrange them using the map.
 
 ## 2. Build it
 
 ![Breadboard layout for AVR build 3](images/month-01-avr-build-3-breadboard.svg)
 
-Six identical little "LED units": a wire from the chip pin to the top of a column, a resistor across the centre channel, and an LED to the bottom ground rail.
+Six little "LED units" in two shapes.  D3 and D5 are single-column: the wire from the chip pin lands in the
+bottom strip of one column, the LED crosses the centre channel to the top strip, and a resistor runs from
+the top strip to the **top** ground rail.  The other four are longer: a resistor spans into the neighbouring
+column and the LED runs from there to a ground rail — D1 and D2 sit above the chip and reach the **top**
+ground rail; D6 and D7 sit below the chip and reach the **bottom** ground rail.
 
 <!-- placement:avr:3 -->
 | Step | Part              | Pin(s) | Where it goes                                                                      | Notes                                      |
@@ -35,12 +39,12 @@ Six identical little "LED units": a wire from the chip pin to the top of a colum
 |    4 | jumper wire       |   3    | **10j** → **35e**                                                                  | signal PD1 (any colour)                    |
 |    5 | R3 680 Ω resistor |   –    | **35d** and **34b**                                                                | either way round                           |
 |    6 | D2 red LED        |   –    | **long leg** in **34a**, **short leg** in top **blue** rail (−), near column 34    | the long leg (+) goes towards the resistor |
-|    7 | jumper wire       |   4    | **11j** → **27d**                                                                  | signal PD2 (any colour)                    |
-|    8 | R4 680 Ω resistor |   –    | **27e** and **28f**                                                                | either way round                           |
-|    9 | D3 red LED        |   –    | **long leg** in **28g**, **short leg** in bottom **blue** rail (−), near column 28 | the long leg (+) goes towards the resistor |
-|   10 | jumper wire       |   6    | **13j** → **31d**                                                                  | signal PD4 (any colour)                    |
-|   11 | R6 680 Ω resistor |   –    | **31e** and **32f**                                                                | either way round                           |
-|   12 | D5 red LED        |   –    | **long leg** in **32g**, **short leg** in bottom **blue** rail (−), near column 32 | the long leg (+) goes towards the resistor |
+|    7 | jumper wire       |   4    | **11j** → **27h**                                                                  | signal PD2 (any colour)                    |
+|    8 | R4 680 Ω resistor |   –    | **27d** and top **blue** rail (−), near column 27                                  | either way round                           |
+|    9 | D3 red LED        |   –    | **long leg** in **27f**, **short leg** in **27e**                                  | the long leg (+) goes towards the chip     |
+|   10 | jumper wire       |   6    | **13j** → **31j**                                                                  | signal PD4 (any colour)                    |
+|   11 | R6 680 Ω resistor |   –    | **31d** and top **blue** rail (−), near column 31                                  | either way round                           |
+|   12 | D5 red LED        |   –    | **long leg** in **31f**, **short leg** in **31e**                                  | the long leg (+) goes towards the chip     |
 |   13 | jumper wire       |   11   | **18j** → **25f**                                                                  | signal PD5 (any colour)                    |
 |   14 | R7 680 Ω resistor |   –    | **25g** and **26i**                                                                | either way round                           |
 |   15 | D6 red LED        |   –    | **long leg** in **26j**, **short leg** in bottom **blue** rail (−), near column 26 | the long leg (+) goes towards the resistor |
@@ -56,8 +60,8 @@ Connections, as a list:
 | ------------------- | ----------------------------------------------------------- |
 | U1 pin **2** (PD0)  | R2 680 Ω → D1 LED (long leg towards the resistor) → **GND** |
 | U1 pin **3** (PD1)  | R3 680 Ω → D2 LED (long leg towards the resistor) → **GND** |
-| U1 pin **4** (PD2)  | R4 680 Ω → D3 LED (long leg towards the resistor) → **GND** |
-| U1 pin **6** (PD4)  | R6 680 Ω → D5 LED (long leg towards the resistor) → **GND** |
+| U1 pin **4** (PD2)  | D3 LED (long leg towards the chip) → R4 680 Ω → **GND**     |
+| U1 pin **6** (PD4)  | D5 LED (long leg towards the chip) → R6 680 Ω → **GND**     |
 | U1 pin **11** (PD5) | R7 680 Ω → D6 LED (long leg towards the resistor) → **GND** |
 | U1 pin **12** (PD6) | R8 680 Ω → D7 LED (long leg towards the resistor) → **GND** |
 <!-- /connections -->
@@ -65,7 +69,7 @@ Connections, as a list:
 ## 3. Check before you power it
 
 1. No short between the +5 V and GND rails.
-2. Look along the LED row: every long leg is on the **resistor** side (the picture marks it with a red **+**).
+2. Check each LED unit in the picture: every LED's long leg matches the picture — on the **chip** side for the three single-column units (D3, D4 and D5), on the **resistor** side for the other four (the picture marks it with a red **+**).
 3. Power on: nothing should light yet.
 
 ## 4. Program it

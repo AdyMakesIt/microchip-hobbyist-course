@@ -38,7 +38,7 @@ What each part does:
 ![Breadboard layout for build 1](images/month-01-pic-build-1-breadboard.svg)
 
 **Before you start:** power OFF, PICkit 3 unplugged. Each step below is one thing to plug in.
-Hole names such as **16b** mean *column 16, row b*; see the
+Hole names such as **16c** mean *column 16, row c*; see the
 [breadboard basics](../start-here/05-electronics-and-breadboard-basics.md#how-the-holes-are-connected).
 
 <!-- placement:pic:1 -->
@@ -46,18 +46,18 @@ Hole names such as **16b** mean *column 16, row b*; see the
 | ---: | ----------------------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 |    1 | U1 PIC16F18857-I/SP                 |    1    | Pin 1 in hole **8f**, notch to the **left** (towards the lower column numbers). Pins 1–14 run along row f (columns 8–21); pins 15–28 run back along row e. | Skinny (300 mil) chip: one row of pins each side of the centre channel (rows e and f).                |
 |    2 | MB102 breadboard power supply (5 V) |    -    | plugged into the left end of the power rails at column 1 (`TP1`, `TN1`, `BN1`, `BP1`)                                                                      | set the yellow jumpers to **5 V**; check the rail voltage with your multimeter before inserting chips |
-|    3 | jumper wire                         |   20    | **16b** → top **red** rail (+), near column 16                                                                                                             | +5 V power (red)                                                                                      |
-|    4 | jumper wire                         |   19    | **17b** → top **blue** rail (−), near column 17                                                                                                            | ground (black)                                                                                        |
+|    3 | jumper wire                         |   20    | **16c** → top **red** rail (+), near column 16                                                                                                             | +5 V power (red)                                                                                      |
+|    4 | jumper wire                         |   19    | **17c** → top **blue** rail (−), near column 17                                                                                                            | ground (black)                                                                                        |
 |    5 | jumper wire                         |    8    | **15h** → bottom **blue** rail (−), near column 15                                                                                                         | ground (black)                                                                                        |
-|    6 | C1 100nF capacitor                  | 20 / 19 | **16c** and **17c**                                                                                                                                        | ceramic: either way round; keep the legs short                                                        |
-|    7 | R1 10 kΩ resistor                   |    1    | **8g** and bottom **red** rail (+), near column 8                                                                                                          | either way round                                                                                      |
+|    6 | C1 100nF capacitor                  | 20 / 19 | **16d** and **17d**                                                                                                                                        | ceramic: either way round; keep the legs short                                                        |
+|    7 | R1 10 kΩ resistor                   |    1    | **8i** and bottom **red** rail (+), near column 8                                                                                                          | either way round                                                                                      |
 |    8 | PICkit 3 ICSP lead: MCLR            |    1    | from PICkit 3 ICSP pin **1** (MCLR) to **8h**                                                                                                              | female-to-male Dupont lead                                                                            |
-|    9 | PICkit 3 ICSP lead: VSS             |    –    | from PICkit 3 ICSP pin **3** (VSS) to top **blue** rail (−), near column 5                                                                                 | female-to-male Dupont lead                                                                            |
+|    9 | PICkit 3 ICSP lead: VSS             |    –    | from PICkit 3 ICSP pin **3** (VSS) to top **blue** rail (−), near column 6                                                                                 | female-to-male Dupont lead                                                                            |
 |   10 | PICkit 3 ICSP lead: PGD             |   28    | from PICkit 3 ICSP pin **4** (PGD) to **8c**                                                                                                               | female-to-male Dupont lead                                                                            |
 |   11 | PICkit 3 ICSP lead: PGC             |   27    | from PICkit 3 ICSP pin **5** (PGC) to **9c**                                                                                                               | female-to-male Dupont lead                                                                            |
-|   12 | jumper wire                         |   11    | **18h** → **25a**                                                                                                                                          | signal RC0 (any colour)                                                                               |
-|   13 | R2 680 Ω resistor                   |    –    | **25d** and **25g**                                                                                                                                        | either way round                                                                                      |
-|   14 | D1 red LED                          |    –    | **long leg** in **25h**, **short leg** in bottom **blue** rail (−), near column 25                                                                         | the long leg (+) goes towards the resistor                                                            |
+|   12 | jumper wire                         |   11    | **18j** → **29j**                                                                                                                                          | signal RC0 (any colour)                                                                               |
+|   13 | R2 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
+|   14 | D1 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
 <!-- /placement -->
 
 **The PICkit 3 leads:** pin 1 of the PICkit 3 is the one marked with an arrow or triangle on the case.
@@ -66,23 +66,23 @@ Use female-to-male Dupont leads. Pin 6 is not used. Leave the leads attached whi
 **The same circuit, as a connection list** (useful if you prefer reading to looking):
 
 <!-- connections:pic:1 -->
-| Starts at               | Then goes through                                           |
-| ----------------------- | ----------------------------------------------------------- |
-| J1 pin **6** (NC)       | **not connected**                                           |
-| J1 pin **2** (VDD)      | **not connected**                                           |
-| U1 pin **20** (VDD)     | **+5 V**                                                    |
-| U1 pin **8** (VSS)      | **GND**                                                     |
-| U1 pin **19** (VSS)     | **GND**                                                     |
-| U1 pin **1** (MCLR)     | net **MCLR**                                                |
-| net **MCLR**            | R1 10 kΩ → **+5 V**                                         |
-| U1 pin **20** (VDD)     | C1 100nF → U1 pin **19** (VSS)                              |
-| U1 pin **28** (RB7/PGD) | net **PGD**                                                 |
-| U1 pin **27** (RB6/PGC) | net **PGC**                                                 |
-| J1 pin **1** (MCLR)     | net **MCLR**                                                |
-| J1 pin **3** (VSS)      | **GND**                                                     |
-| J1 pin **4** (PGD)      | net **PGD**                                                 |
-| J1 pin **5** (PGC)      | net **PGC**                                                 |
-| U1 pin **11** (RC0)     | R2 680 Ω → D1 LED (long leg towards the resistor) → **GND** |
+| Starts at               | Then goes through                                       |
+| ----------------------- | ------------------------------------------------------- |
+| J1 pin **6** (NC)       | **not connected**                                       |
+| J1 pin **2** (VDD)      | **not connected**                                       |
+| U1 pin **20** (VDD)     | **+5 V**                                                |
+| U1 pin **8** (VSS)      | **GND**                                                 |
+| U1 pin **19** (VSS)     | **GND**                                                 |
+| U1 pin **1** (MCLR)     | net **MCLR**                                            |
+| net **MCLR**            | R1 10 kΩ → **+5 V**                                     |
+| U1 pin **20** (VDD)     | C1 100nF → U1 pin **19** (VSS)                          |
+| U1 pin **28** (RB7/PGD) | net **PGD**                                             |
+| U1 pin **27** (RB6/PGC) | net **PGC**                                             |
+| J1 pin **1** (MCLR)     | net **MCLR**                                            |
+| J1 pin **3** (VSS)      | **GND**                                                 |
+| J1 pin **4** (PGD)      | net **PGD**                                             |
+| J1 pin **5** (PGC)      | net **PGC**                                             |
+| U1 pin **11** (RC0)     | D1 LED (long leg towards the chip) → R2 680 Ω → **GND** |
 <!-- /connections -->
 
 ## 3. Check before you power it (2 minutes, saves chips)
@@ -178,7 +178,7 @@ How it works, line by line:
 | ----------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | MPLAB cannot find the PICkit 3            | cable, driver or firmware                              | try another USB port/cable; see [setup → PICkit 3 problems](../start-here/04-pic-setup.md#pickit-3-problems)        |
 | "Target device not found"                 | power, MCLR or lead problem                            | recheck the 4 checks above; PICkit pin 1 on the correct wire; **PGD and PGC not swapped**; chip the right way round |
-| It programs fine but the LED never lights | LED backwards or wrong hole                            | long leg towards the resistor; wire from pin 11 lands in **18h** and **25a**                                        |
+| It programs fine but the LED never lights | LED backwards or wrong hole                            | long leg towards the chip; wire from pin 11 lands in **18j** and **29j**                                            |
 | LED lights steadily and does not blink    | a different program still in the chip, or the watchdog | re-program; confirm `WDTE = OFF` is in the code                                                                     |
 | Blinks too fast or too slow               | clock setting                                          | the `#pragma config` block must be exactly as shown                                                                 |
 | Compiler error on a `#pragma config` line | header name differs on your tool version               | [setup → If a #pragma config line is rejected](../start-here/04-pic-setup.md#if-a-pragma-config-line-is-rejected)   |

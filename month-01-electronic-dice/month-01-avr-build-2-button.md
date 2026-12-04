@@ -113,12 +113,12 @@ How it works:
 
 ## 6. If it does not work
 
-| What you see           | Most likely cause                                | What to do                                                                |
-| ---------------------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
-| LED is always on       | button wired to the wrong legs, or always closed | the picture shows **3e** and **5f** as the used legs; turn the button 90° |
-| LED never responds     | button not reaching pin 23                       | continuity: pin 23 ↔ **13b** ↔ **5g** ↔ button                            |
-| LED flickers by itself | pull-up not enabled (floating input)             | check `PORTC \|= BUTTON;` is present                                      |
-| LED does the opposite  | logic inverted in your own edit                  | remember pressed = 0                                                      |
+| What you see           | Most likely cause                                | What to do                                                                  |
+| ---------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
+| LED is always on       | button wired to the wrong legs, or always closed | the picture shows **22e** and **24f** as the used legs; turn the button 90° |
+| LED never responds     | button not reaching pin 23                       | continuity: pin 23 ↔ **13e** ↔ **22d** ↔ button                             |
+| LED flickers by itself | pull-up not enabled (floating input)             | check `PORTC \|= BUTTON;` is present                                        |
+| LED does the opposite  | logic inverted in your own edit                  | remember pressed = 0                                                        |
 
 ## 7. Try this
 

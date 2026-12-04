@@ -23,11 +23,11 @@ That is why "pressed" means `0` in the code. Most buttons in later months work t
 ![Breadboard layout for build 2](images/month-01-pic-build-2-breadboard.svg)
 
 <!-- placement:pic:2 -->
-| Step | Part            | Pin(s) | Where it goes                                                 | Notes                                                                                              |
-| ---: | --------------- | :----: | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-|    1 | SW1 push button |   –    | straddling the centre channel with legs in **3e, 5e, 3f, 5f** | only the diagonal legs (3e and 5f) are wired; keep strips 5e and 3f empty. Works either way round. |
-|    2 | jumper wire     |   –    | **3a** → top **blue** rail (−), near column 3                 | ground (black)                                                                                     |
-|    3 | jumper wire     |   2    | **5g** → **9g**                                               | signal RA0 (any colour)                                                                            |
+| Step | Part            | Pin(s) | Where it goes                                                     | Notes                                                                                                  |
+| ---: | --------------- | :----: | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+|    1 | SW1 push button |   –    | straddling the centre channel with legs in **22e, 24e, 22f, 24f** | only the diagonal legs (22e and 24f) are wired; keep strips 24e and 22f empty. Works either way round. |
+|    2 | jumper wire     |   –    | **22d** → top **blue** rail (−), near column 22                   | ground (black)                                                                                         |
+|    3 | jumper wire     |   2    | **24g** → **9g**                                                  | signal RA0 (any colour)                                                                                |
 <!-- /placement -->
 
 A 4-legged push button has two pairs of legs joined inside. Wiring only the two **diagonal** legs (as above) means it works
@@ -126,12 +126,12 @@ How it works:
 
 ## 6. If it does not work
 
-| What you see           | Most likely cause                                | What to do                                                                |
-| ---------------------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
-| LED is always on       | button wired to the wrong legs, or always closed | the picture shows **3e** and **5f** as the used legs; turn the button 90° |
-| LED never responds     | button not reaching pin 2                        | continuity: pin 2 ↔ **9g** ↔ **5g** ↔ button                              |
-| LED flickers by itself | pull-up not enabled (floating input)             | check `WPUA = BUTTON;` is present                                         |
-| LED does the opposite  | logic inverted in your own edit                  | remember pressed = 0                                                      |
+| What you see           | Most likely cause                                | What to do                                                                  |
+| ---------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
+| LED is always on       | button wired to the wrong legs, or always closed | the picture shows **22e** and **24f** as the used legs; turn the button 90° |
+| LED never responds     | button not reaching pin 2                        | continuity: pin 2 ↔ **9f** ↔ **24g** ↔ button                               |
+| LED flickers by itself | pull-up not enabled (floating input)             | check `WPUA = BUTTON;` is present                                           |
+| LED does the opposite  | logic inverted in your own edit                  | remember pressed = 0                                                        |
 
 ## 7. Try this
 

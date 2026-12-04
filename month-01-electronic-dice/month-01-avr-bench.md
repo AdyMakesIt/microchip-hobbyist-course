@@ -67,7 +67,7 @@ Page: `month-01-avr-build-3-dice.md`
 **Before power (meter checks):**
 
 - [ ] No short between the +5 V and GND rails.
-- [ ] Look along the LED row: every long leg is on the **resistor** side (the picture marks it with a red **+**).
+- [ ] Check each LED unit in the picture: every LED's long leg matches the picture — on the **chip** side for the three single-column units (D3, D4 and D5), on the **resistor** side for the other four (the picture marks it with a red **+**).
 - [ ] Power on: nothing should light yet.
 
 **Programming:**

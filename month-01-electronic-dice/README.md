@@ -20,7 +20,7 @@ Do the **AVR track first**: it is the gentler start, especially if you have used
 
 Each build ends with a **pass check**. Do not move on until it passes.
 
-**The two tracks share one board layout.** The LED bank (columns 25 to 31) and the push button (column 3) are in the same place for both.
+**The two tracks share one board layout.** The seven LED units (columns 25 to 35) and the push button (column 22) are in the same holes for both.
 When you move from the AVR track to the PIC track you keep the LEDs, resistors and button, and replace only the chip, its power and programming leads, and the wires from the chip.
 
 ## What you need
@@ -62,10 +62,10 @@ Order three of each: spares are useful when a chip gets damaged.
 2. Do [AVR software and programmer setup](../start-here/03-avr-setup.md). The PIC setup can wait until you reach the PIC track.
 3. Skim [Electronics and breadboard basics](../start-here/05-electronics-and-breadboard-basics.md) if you have not used a breadboard before.
 
-## Optional: Part B, build your own AVR programmer
+## Optional: ISP, build your own AVR programmer
 
 After both tracks, you can turn a second ATmega328P into a programmer yourself and use it to program a third. This teaches crystals, fuses, bootloaders and the ISP connection.
-See [Part B](../month-01-programmer/README.md). Skip it if you would rather move on.
+See [ISP](../month-01-programmer/README.md). Skip it if you would rather move on.
 
 **Status:** the logic of all six programs has been tested in simulation (see
 [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring in the pictures has been machine-checked against the schematics.

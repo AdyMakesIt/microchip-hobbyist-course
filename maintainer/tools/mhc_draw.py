@@ -1104,10 +1104,12 @@ def pin_table(circuit, board, build):
             ic = circuit.ics[ch.start[0]]
             start = f"{ic.ref} pin **{ch.start[1]}** ({ic.pins.get(ch.start[1], '')})"
         steps = []
-        for e in ch.elems:
+        for i, e in enumerate(ch.elems):
             k = e.split(":")
             if k[0] == "R": steps.append(f"{k[1]} {pretty_ohms(k[2])}")
-            elif k[0] == "LED": steps.append(f"{k[1]} LED (long leg towards the resistor)")
+            elif k[0] == "LED":
+                prev = ch.elems[i - 1].split(":")[0] if i else ""
+                steps.append(f"{k[1]} LED (long leg towards {'the resistor' if prev == 'R' else 'the chip'})")
             elif k[0] == "C": steps.append(f"{k[1]} {k[2]}")
             elif k[0] == "SW": steps.append(f"{k[1]} button")
             elif k[0] == "PIEZO": steps.append(f"{k[1]} piezo")
