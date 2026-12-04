@@ -20,7 +20,7 @@ Do the **AVR track first**: it is the gentler start, especially if you have used
 
 Each build ends with a **pass check**. Do not move on until it passes.
 
-**The two tracks share one board layout.** The seven LED units (columns 25 to 35) and the push button (column 22) are in the same holes for both.
+**The two tracks share one board layout.** The seven LED units (columns 26 to 32) and the push button (column 22) are in the same holes for both.
 When you move from the AVR track to the PIC track you keep the LEDs, resistors and button, and replace only the chip, its power and programming leads, and the wires from the chip.
 
 ## What you need

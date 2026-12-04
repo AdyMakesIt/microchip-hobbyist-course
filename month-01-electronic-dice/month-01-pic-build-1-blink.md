@@ -14,7 +14,7 @@ This is the **PIC track** of Month 1. If you have not done the ATmega328P track 
 You can reuse most of your breadboard. **Power off**, then:
 
 * **Remove:** the ATmega328P, its power wires and capacitor (C1), its RESET resistor (R1), the programmer leads, and the wires that run from the chip to the LED columns.
-* **Keep:** the two rail-bridging wires on the left, the LED units (columns 25 to 31: resistor and LED), and the push button with its ground wire.
+* **Keep:** the two rail-bridging wires on the left, the LED units (columns 26 to 32: resistor and LED), and the push button with its ground wire.
 
 Then follow the table in step 2 below. Skip any step whose part is already in place.
 
@@ -56,8 +56,8 @@ Hole names such as **16c** mean *column 16, row c*; see the
 |   10 | PICkit 3 ICSP lead: PGD             |   28    | from PICkit 3 ICSP pin **4** (PGD) to **8c**                                                                                                               | female-to-male Dupont lead                                                                            |
 |   11 | PICkit 3 ICSP lead: PGC             |   27    | from PICkit 3 ICSP pin **5** (PGC) to **9c**                                                                                                               | female-to-male Dupont lead                                                                            |
 |   12 | jumper wire                         |   11    | **18j** → **29j**                                                                                                                                          | signal RC0 (any colour)                                                                               |
-|   13 | R2 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
-|   14 | D1 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
+|   13 | D1 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
+|   14 | R2 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
 <!-- /placement -->
 
 **The PICkit 3 leads:** pin 1 of the PICkit 3 is the one marked with an arrow or triangle on the case.

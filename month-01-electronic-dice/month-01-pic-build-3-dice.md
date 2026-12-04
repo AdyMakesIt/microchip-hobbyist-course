@@ -16,7 +16,7 @@ Six more LEDs, each with its own 680 Ω resistor, on RC1 to RC6. Together with D
 
 ![Dice pip map](images/month-01-dice-pip-map.svg)
 
-The breadboard picture spreads the seven LED units across columns 25 to 35, in the same holes the AVR
+The breadboard picture spreads the seven LED units across columns 26 to 32, in the same holes the AVR
 track uses. The program already knows which pin is which pip.
 If you would like it to *look* like a die, bend the LED legs out and arrange the seven LEDs using the map above.
 
@@ -31,39 +31,39 @@ column and the LED runs from there to a ground rail — D2 and D4 sit above the 
 ground rail; D6 and D7 sit below the chip and reach the **bottom** ground rail.
 
 <!-- placement:pic:3 -->
-| Step | Part              | Pin(s) | Where it goes                                                                      | Notes                                      |
-| ---: | ----------------- | :----: | ---------------------------------------------------------------------------------- | ------------------------------------------ |
-|    1 | jumper wire       |   12   | **19j** → **35e**                                                                  | signal RC1 (any colour)                    |
-|    2 | R3 680 Ω resistor |   –    | **35d** and **34b**                                                                | either way round                           |
-|    3 | D2 red LED        |   –    | **long leg** in **34a**, **short leg** in top **blue** rail (−), near column 34    | the long leg (+) goes towards the resistor |
-|    4 | jumper wire       |   13   | **20j** → **27h**                                                                  | signal RC2 (any colour)                    |
-|    5 | R4 680 Ω resistor |   –    | **27d** and top **blue** rail (−), near column 27                                  | either way round                           |
-|    6 | D3 red LED        |   –    | **long leg** in **27f**, **short leg** in **27e**                                  | the long leg (+) goes towards the chip     |
-|    7 | jumper wire       |   14   | **21j** → **25e**                                                                  | signal RC3 (any colour)                    |
-|    8 | R5 680 Ω resistor |   –    | **25d** and **26b**                                                                | either way round                           |
-|    9 | D4 red LED        |   –    | **long leg** in **26a**, **short leg** in top **blue** rail (−), near column 26    | the long leg (+) goes towards the resistor |
-|   10 | jumper wire       |   15   | **21c** → **31j**                                                                  | signal RC4 (any colour)                    |
-|   11 | R6 680 Ω resistor |   –    | **31d** and top **blue** rail (−), near column 31                                  | either way round                           |
-|   12 | D5 red LED        |   –    | **long leg** in **31f**, **short leg** in **31e**                                  | the long leg (+) goes towards the chip     |
-|   13 | jumper wire       |   16   | **20c** → **25f**                                                                  | signal RC5 (any colour)                    |
-|   14 | R7 680 Ω resistor |   –    | **25g** and **26i**                                                                | either way round                           |
-|   15 | D6 red LED        |   –    | **long leg** in **26j**, **short leg** in bottom **blue** rail (−), near column 26 | the long leg (+) goes towards the resistor |
-|   16 | jumper wire       |   17   | **19c** → **35f**                                                                  | signal RC6 (any colour)                    |
-|   17 | R8 680 Ω resistor |   –    | **35g** and **34i**                                                                | either way round                           |
-|   18 | D7 red LED        |   –    | **long leg** in **34j**, **short leg** in bottom **blue** rail (−), near column 34 | the long leg (+) goes towards the resistor |
+| Step | Part              | Pin(s) | Where it goes                                        | Notes                                  |
+| ---: | ----------------- | :----: | ---------------------------------------------------- | -------------------------------------- |
+|    1 | jumper wire       |   12   | **19j** → **31d**                                    | signal RC1 (any colour)                |
+|    2 | D2 red LED        |   –    | **long leg** in **31e**, **short leg** in **32e**    | the long leg (+) goes towards the chip |
+|    3 | R3 680 Ω resistor |   –    | **32d** and top **blue** rail (−), near column 32    | either way round                       |
+|    4 | jumper wire       |   13   | **20j** → **28h**                                    | signal RC2 (any colour)                |
+|    5 | R4 680 Ω resistor |   –    | **28d** and top **blue** rail (−), near column 28    | either way round                       |
+|    6 | D3 red LED        |   –    | **long leg** in **28f**, **short leg** in **28e**    | the long leg (+) goes towards the chip |
+|    7 | jumper wire       |   14   | **21j** → **26d**                                    | signal RC3 (any colour)                |
+|    8 | D4 red LED        |   –    | **long leg** in **26e**, **short leg** in **27e**    | the long leg (+) goes towards the chip |
+|    9 | R5 680 Ω resistor |   –    | **27d** and top **blue** rail (−), near column 27    | either way round                       |
+|   10 | jumper wire       |   15   | **21c** → **30j**                                    | signal RC4 (any colour)                |
+|   11 | R6 680 Ω resistor |   –    | **30d** and top **blue** rail (−), near column 30    | either way round                       |
+|   12 | D5 red LED        |   –    | **long leg** in **30f**, **short leg** in **30e**    | the long leg (+) goes towards the chip |
+|   13 | jumper wire       |   16   | **20c** → **26g**                                    | signal RC5 (any colour)                |
+|   14 | D6 red LED        |   –    | **long leg** in **26f**, **short leg** in **27f**    | the long leg (+) goes towards the chip |
+|   15 | R7 680 Ω resistor |   –    | **27g** and bottom **blue** rail (−), near column 27 | either way round                       |
+|   16 | jumper wire       |   17   | **19c** → **31g**                                    | signal RC6 (any colour)                |
+|   17 | D7 red LED        |   –    | **long leg** in **31f**, **short leg** in **32f**    | the long leg (+) goes towards the chip |
+|   18 | R8 680 Ω resistor |   –    | **32g** and bottom **blue** rail (−), near column 32 | either way round                       |
 <!-- /placement -->
 
 Connections, as a list:
 
 <!-- connections:pic:3 -->
-| Starts at           | Then goes through                                           |
-| ------------------- | ----------------------------------------------------------- |
-| U1 pin **12** (RC1) | R3 680 Ω → D2 LED (long leg towards the resistor) → **GND** |
-| U1 pin **13** (RC2) | D3 LED (long leg towards the chip) → R4 680 Ω → **GND**     |
-| U1 pin **14** (RC3) | R5 680 Ω → D4 LED (long leg towards the resistor) → **GND** |
-| U1 pin **15** (RC4) | D5 LED (long leg towards the chip) → R6 680 Ω → **GND**     |
-| U1 pin **16** (RC5) | R7 680 Ω → D6 LED (long leg towards the resistor) → **GND** |
-| U1 pin **17** (RC6) | R8 680 Ω → D7 LED (long leg towards the resistor) → **GND** |
+| Starts at           | Then goes through                                       |
+| ------------------- | ------------------------------------------------------- |
+| U1 pin **12** (RC1) | D2 LED (long leg towards the chip) → R3 680 Ω → **GND** |
+| U1 pin **13** (RC2) | D3 LED (long leg towards the chip) → R4 680 Ω → **GND** |
+| U1 pin **14** (RC3) | D4 LED (long leg towards the chip) → R5 680 Ω → **GND** |
+| U1 pin **15** (RC4) | D5 LED (long leg towards the chip) → R6 680 Ω → **GND** |
+| U1 pin **16** (RC5) | D6 LED (long leg towards the chip) → R7 680 Ω → **GND** |
+| U1 pin **17** (RC6) | D7 LED (long leg towards the chip) → R8 680 Ω → **GND** |
 <!-- /connections -->
 
 ## 3. Check before you power it

@@ -116,12 +116,12 @@ def month_01_pic():
     c.chain(("J1", 4), ["NET:PGD"], 1)
     c.chain(("J1", 5), ["NET:PGC"], 1)
     c.chain(("U1", 11), ["LED:D1:red", "R:R2:680R",  "GND"], 1)
-    c.chain(("U1", 12), ["R:R3:680R", "LED:D2:red", "GND"], 3)
+    c.chain(("U1", 12), ["LED:D2:red", "R:R3:680R", "GND"], 3)
     c.chain(("U1", 13), ["LED:D3:red", "R:R4:680R",  "GND"], 3)
-    c.chain(("U1", 14), ["R:R5:680R", "LED:D4:red", "GND"], 3)
+    c.chain(("U1", 14), ["LED:D4:red", "R:R5:680R", "GND"], 3)
     c.chain(("U1", 15), ["LED:D5:red", "R:R6:680R",  "GND"], 3)
-    c.chain(("U1", 16), ["R:R7:680R", "LED:D6:red", "GND"], 3)
-    c.chain(("U1", 17), ["R:R8:680R", "LED:D7:red", "GND"], 3)
+    c.chain(("U1", 16), ["LED:D6:red", "R:R7:680R", "GND"], 3)
+    c.chain(("U1", 17), ["LED:D7:red", "R:R8:680R", "GND"], 3)
     # --- build 2
     c.chain(("U1", 2), ["SW:SW1:ROLL", "GND"], 2)
 
@@ -144,40 +144,39 @@ def month_01_pic():
     b.lead("J1", 4, "8c", 1, "PGD")
     b.lead("J1", 5, "9c", 1, "PGC")
     # Build 1 blinks D1 (RC0) in the centre unit (column 29), exactly where the AVR build 1 LED sits.
-    # Like the AVR dice layout, the three units in columns 27, 29 and 31 are LED first: the chip wire
-    # lands in the bottom strip, the LED crosses to the top strip, and the resistor runs to the top rail.
-    b.wire("18j", "30j", 1, "RC0")
-    b.two("R2", "30d", "TN30", 1)
-    b.two("D1", "30f", "30e", 1)
-    # Build 3: the six remaining units occupy the same holes, with the same resistor and LED labels,
-    # as the AVR track.  Only the wire back to the chip differs, because the PIC's LED pins 11-17 sit
-    # in different holes from the AVR's (18j, 19j, 20j, 21j along the bottom; 21c, 20c, 19c along the
-    # top).  D4 takes the AVR's D1 unit (columns 25-26 top), because the PIC blinks D1 in column 29.
-    # D2 / RC1 (pin 12): columns 35-34 top edge, LED to the top rail
-    b.wire("19j", "33e", 3, "RC1")
-    b.two("R3", "33d", "34b", 3)
-    b.two("D2", "34a", "TN34", 3)
-    # D3 / RC2 (pin 13): column 27, LED first, resistor to the top rail
+    # The PIC board mirrors the AVR dice layout hole-for-hole: every unit is LED first, so the chip
+    # wire feeds the LED anode and the resistor runs from the LED cathode to the rail.  The PIC's LED
+    # names follow its own circuit (D1 is the build-1 blink, D4 is RC3), so D1 and D4 swap the AVR's
+    # D4 and D1 units; only the wire back to the chip differs, because the PIC pins 11-17 sit in
+    # different holes from the AVR pins 2-6/11/12.
+    # D1 / RC0 (pin 11): centre unit, the AVR's D4 unit
+    b.wire("18j", "29j", 1, "RC0")
+    b.two("D1", "29f", "29e", 1)
+    b.two("R2", "29d", "TN29", 1)
+    # D2 / RC1 (pin 12): the AVR's D2 unit
+    b.wire("19j", "31d", 3, "RC1")
+    b.two("D2", "31e", "32e", 3)
+    b.two("R3", "32d", "TN32", 3)
+    # D3 / RC2 (pin 13): the AVR's D3 unit
     b.wire("20j", "28h", 3, "RC2")
     b.two("R4", "28d", "TN28", 3)
     b.two("D3", "28f", "28e", 3)
-    # D4 / RC3 (pin 14): columns 25-26 top edge, LED to the top rail
-    b.wire("21j", "27e", 3, "RC3")
-    b.two("R5", "27d", "26b", 3)
-    b.two("D4", "26a", "TN26", 3)
-    # D5 / RC4 (pin 15): column 31, LED first, resistor to the top rail
-    b.wire("21c", "32j", 3, "RC4")
-    b.two("R6", "32d", "TN32", 3)
-    b.two("D5", "32f", "32e", 3)
-    # D6 / RC5 (pin 16): columns 25-26 bottom edge, LED to the bottom rail.  The two halves of a
-    # column are separate strips, so this unit and the one above it never touch.
-    b.wire("20c", "27f", 3, "RC5")
-    b.two("R7", "27g", "26i", 3)
-    b.two("D6", "26j", "BN26", 3)
-    # D7 / RC6 (pin 17): columns 35-34 bottom edge, LED to the bottom rail
-    b.wire("19c", "33f", 3, "RC6")
-    b.two("R8", "33g", "34i", 3)
-    b.two("D7", "34j", "BN34", 3)
+    # D4 / RC3 (pin 14): the AVR's D1 unit
+    b.wire("21j", "26d", 3, "RC3")
+    b.two("D4", "26e", "27e", 3)
+    b.two("R5", "27d", "TN27", 3)
+    # D5 / RC4 (pin 15): the AVR's D5 unit
+    b.wire("21c", "30j", 3, "RC4")
+    b.two("R6", "30d", "TN30", 3)
+    b.two("D5", "30f", "30e", 3)
+    # D6 / RC5 (pin 16): the AVR's D6 unit (bottom strip of columns 26-27)
+    b.wire("20c", "26g", 3, "RC5")
+    b.two("D6", "26f", "27f", 3)
+    b.two("R7", "27g", "BN27", 3)
+    # D7 / RC6 (pin 17): the AVR's D7 unit (bottom strip of columns 31-32)
+    b.wire("19c", "31g", 3, "RC6")
+    b.two("D7", "31f", "32f", 3)
+    b.two("R8", "32g", "BN32", 3)
     # button: same column as the AVR (legs in 22e, 24e, 22f, 24f); RA0 is a bottom-half pin, so the
     # signal comes from 24f and the GND leg from 22e
     b.switch("SW1", 22, 2, flip=False)

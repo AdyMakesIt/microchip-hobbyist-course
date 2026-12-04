@@ -1,22 +1,22 @@
 Net,Pins on this net
 +5V,C1.1; C2.1; R1.2; U1.20 (AVCC); U1.7 (VCC)
-GND,C1.2; C2.2; D1.K; D2.K; D6.K; D7.K; J1.5 (GND); R4.2; R5.2; R6.2; SW1.2; U1.22 (GND); U1.8 (GND)
-(unnamed) D1.A/R2.2,D1.A; R2.2
-(unnamed) D2.A/R3.2,D2.A; R3.2
+GND,C1.2; C2.2; J1.5 (GND); R2.2; R3.2; R4.2; R5.2; R6.2; R7.2; R8.2; SW1.2; U1.22 (GND); U1.8 (GND)
+(unnamed) D1.A/U1.2,D1.A; U1.2 (PD0)
+(unnamed) D1.K/R2.1,D1.K; R2.1
+(unnamed) D2.A/U1.3,D2.A; U1.3 (PD1)
+(unnamed) D2.K/R3.1,D2.K; R3.1
 (unnamed) D3.A/U1.4,D3.A; U1.4 (PD2)
 (unnamed) D3.K/R4.1,D3.K; R4.1
 (unnamed) D4.A/U1.5,D4.A; U1.5 (PD3)
 (unnamed) D4.K/R5.1,D4.K; R5.1
 (unnamed) D5.A/U1.6,D5.A; U1.6 (PD4)
 (unnamed) D5.K/R6.1,D5.K; R6.1
-(unnamed) D6.A/R7.2,D6.A; R7.2
-(unnamed) D7.A/R8.2,D7.A; R8.2
+(unnamed) D6.A/U1.11,D6.A; U1.11 (PD5)
+(unnamed) D6.K/R7.1,D6.K; R7.1
+(unnamed) D7.A/U1.12,D7.A; U1.12 (PD6)
+(unnamed) D7.K/R8.1,D7.K; R8.1
 MISO,J1.1 (MISO); U1.18 (MISO (PB4))
 MOSI,J1.3 (MOSI); U1.17 (MOSI (PB3))
-(unnamed) R2.1/U1.2,R2.1; U1.2 (PD0)
-(unnamed) R3.1/U1.3,R3.1; U1.3 (PD1)
-(unnamed) R7.1/U1.11,R7.1; U1.11 (PD5)
-(unnamed) R8.1/U1.12,R8.1; U1.12 (PD6)
 RESET,J1.4 (RESET); R1.1; U1.1 (RESET)
 SCK,J1.2 (SCK); U1.19 (SCK (PB5))
 (unnamed) SW1.1/U1.23,SW1.1; U1.23 (PC0)
