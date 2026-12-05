@@ -129,7 +129,7 @@ for m in sim_targets:
     
 # 2 diagrams & project sync
 good, out = run([sys.executable, "make_all.py"], HERE)
-step("breadboard layouts match schematics; diagrams regenerated", good, out)
+step("breadboard layouts match schematics; diagrams regenerated; no new wire/component overlaps", good, out)
 
 good, out = run([sys.executable, "make_extra.py"], HERE)
 step("teaching diagrams generated", good, out)

@@ -584,8 +584,8 @@ class BBDraw:
                 x = self.xy((col, "a"))[0]
                 o.append(f'<text x="{x}" y="{self.Y0+2.05*P}" font-size="9" fill="#7a725f" text-anchor="middle">{col}</text>')
                 o.append(f'<text x="{x}" y="{self.Y0+15.15*P}" font-size="9" fill="#7a725f" text-anchor="middle">{col}</text>')
-        # items (draw order: ICs, flat parts, switches, wires, leads)
-        order = {"ic": 0, "R": 1, "C": 1, "LED": 1, "PIEZO": 1, "XTAL": 1, "POT": 1, "SW": 2, "wire": 3, "lead": 4, "mb102": 4, "battery": 4}
+        # items (draw order: IC body, wires, small parts, off-board leads)
+        order = {"ic": 0, "wire": 1, "R": 2, "C": 2, "LED": 2, "PIEZO": 2, "XTAL": 2, "POT": 2, "SW": 2, "lead": 3, "mb102": 3, "battery": 3}
         wi = 0
         self.labels = []
         self.lead_idx = 0
@@ -701,19 +701,118 @@ class BBDraw:
             if not used: s.append(f'<text x="{x}" y="{y+3}" font-size="7" fill="#c00" text-anchor="middle">×</text>')
         return "\n".join(s)
 
-    def draw_wire(self, it, new, idx):
-        (xa, ya), (xb, yb) = self.xy(it["a"]), self.xy(it["b"])
-        col = wire_color(it.get("label", ""))
+    def wire_ctrl(self, it, idx):
+        """Control points of one wire: (start, c1, c2, end) in SVG units.
+
+        Shared by the drawing and by clearance(), so the picture and the check
+        can never drift apart. A vertical wire is drawn straight down its own
+        column: the old sideways bow pushed it into the neighbouring part.
+        """
+        xa, ya = self.xy(it["a"])
+        xb, yb = self.xy(it["b"])
         mid_y = self.Y0 + 8.5 * P
         L = math.hypot(xb - xa, yb - ya)
         arch = min(46, 10 + 0.18 * L) + (idx % 4) * 3
         up = ((ya + yb) / 2) < mid_y
         sgn = -1 if up else 1
-        if abs(xa - xb) < 1:   # vertical: bow sideways
-            cx1, cy1, cx2, cy2 = xa + 14 * (1 if idx % 2 else -1), ya + (yb - ya) * .3, xb + 14 * (1 if idx % 2 else -1), ya + (yb - ya) * .7
+        if abs(xa - xb) < 1:   # vertical: straight down the column
+            c1 = (xa, ya + (yb - ya) * .3)
+            c2 = (xb, ya + (yb - ya) * .7)
         else:
-            cx1, cy1 = xa + (xb - xa) * .2, ya + sgn * arch
-            cx2, cy2 = xa + (xb - xa) * .8, yb + sgn * arch
+            c1 = (xa + (xb - xa) * .2, ya + sgn * arch)
+            c2 = (xa + (xb - xa) * .8, yb + sgn * arch)
+        return (xa, ya), c1, c2, (xb, yb)
+
+    def wire_points(self, it, idx, n=60):
+        """The curve as sampled points, for the clearance check."""
+        p0, c1, c2, p3 = self.wire_ctrl(it, idx)
+        pts = []
+        for i in range(n + 1):
+            t = i / n
+            u = 1 - t
+            pts.append((u*u*u*p0[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p3[0],
+                        u*u*u*p0[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p3[1]))
+        return pts
+
+    # ---- clearance: a wire must not be drawn over a part ---------------------
+    def _shape(self, it):
+        """The drawn body of one part, as a simple shape (same constants as draw_*)."""
+        k = it["kind"]
+        if k == "ic":
+            ic = self.b.c.ics[it["ref"]]; half = ic.npins // 2
+            x0, yt = self.xy((it["col"], it["rows"][0]))
+            x1, yb = self.xy((it["col"] + half - 1, it["rows"][1]))
+            return it["ref"], "IC", ("rect", x0 - 6, yt + 4, x1 + 6, yb - 4)
+        if k in ("R", "C", "LED", "PIEZO", "XTAL"):
+            xa, ya = self.xy(it["a"]); xb, yb = self.xy(it["b"])
+            mx, my = (xa + xb) / 2, (ya + yb) / 2
+            L = math.hypot(xb - xa, yb - ya) or 1
+            if k == "R":
+                bl = min(L - 6, 34)
+                return it["ref"], "resistor", ("capsule", mx, my, bl / 2, 5.5,
+                                               math.atan2(yb - ya, xb - xa))
+            if k == "LED":
+                return it["ref"], "LED", ("circle", mx, my, 8.6)
+            if k == "C":
+                return it["ref"], "capacitor", ("circle", mx, my, 9.5)
+            if k == "PIEZO":
+                return it["ref"], "piezo", ("circle", mx, my, 9)
+            return it["ref"], "crystal", ("circle", mx, my, 14)
+        if k == "SW":
+            x0, y0 = self.xy((it["col"], "e")); x1, y1 = self.xy((it["col"] + 2, "f"))
+            return it["ref"], "switch", ("rect", x0 - 6, y0 - 5, x1 + 6, y1 + 5)
+        if k == "mb102":
+            x, ytp = self.xy((it["col"], "TP")); _, ybp = self.xy((it["col"], "BP"))
+            return "MB102", "power module", ("rect", x - 122, ytp - 10, x + 2 * P + 8, ybp + 10)
+        return None
+
+    @staticmethod
+    def _hit(pt, g):
+        x, y = pt
+        if g[0] == "rect":
+            _, x0, y0, x1, y1 = g
+            return x0 <= x <= x1 and y0 <= y <= y1
+        if g[0] == "circle":
+            _, cx, cy, r = g
+            return math.hypot(x - cx, y - cy) <= r
+        if g[0] == "capsule":
+            _, cx, cy, half, r, ang = g
+            ca, sa = math.cos(-ang), math.sin(-ang)
+            dx, dy = x - cx, y - cy
+            lx, ly = dx * ca - dy * sa, dx * sa + dy * ca
+            lx = max(-half, min(half, lx))
+            return math.hypot(lx, ly) <= r
+        return False
+
+    def clearance(self, upto):
+        """Wires drawn over a part body: [(label, a, b, ref, kind), ...].
+
+        A wire is allowed to start or end at a part leg, so the first and last
+        few samples are ignored. Every other sample that lands in a body means
+        the reader loses sight of that part (or, for an IC, that the wire is
+        drawn through the package).
+        """
+        bodies = [s for s in (self._shape(it) for it in self.b.items
+                              if it["build"] <= upto <= it.get("until", 99)) if s]
+        wires = [it for it in self.b.items
+                 if it["kind"] == "wire" and it["build"] <= upto <= it.get("until", 99)]
+        bad = []
+        for idx, w in enumerate(wires):
+            pts = self.wire_points(w, idx)
+            inner = pts[3:-3]
+            for ref, kind, g in bodies:
+                if self._hit(pts[0], g) or self._hit(pts[-1], g):
+                    continue
+                n = sum(1 for p in inner if self._hit(p, g))
+                if n:
+                    bad.append((w.get("label", ""), w["a"], w["b"], ref, kind))
+        return bad
+
+    def draw_wire(self, it, new, idx):
+        (xa, ya), (xb, yb) = self.xy(it["a"]), self.xy(it["b"])
+        col = wire_color(it.get("label", ""))
+        p0, (cx1, cy1), (cx2, cy2), p3 = self.wire_ctrl(it, idx)
+        xa, ya = p0; xb, yb = p3
         d = f"M {xa:.1f} {ya:.1f} C {cx1:.1f} {cy1:.1f}, {cx2:.1f} {cy2:.1f}, {xb:.1f} {yb:.1f}"
         s = []
         if new: s.append(f'<path d="{d}" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>')

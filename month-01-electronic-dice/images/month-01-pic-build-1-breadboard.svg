@@ -579,6 +579,18 @@
 <text x="409.0" y="209.0" font-size="8.5" fill="#ffe34d" text-anchor="middle">27</text>
 <rect x="387.6" y="192.6" width="6.8" height="6.8" fill="#cfcfcf" stroke="#555" stroke-width=".6"/>
 <text x="391.0" y="209.0" font-size="8.5" fill="#ffe34d" text-anchor="middle">28</text>
+<path d="M 535.0 160.0 C 535.0 133.0, 535.0 97.0, 535.0 70.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 535.0 160.0 C 535.0 133.0, 535.0 97.0, 535.0 70.0" fill="none" stroke="#d62728" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="535.0" cy="160.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/><circle cx="535.0" cy="70.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/>
+<path d="M 553.0 160.0 C 553.0 138.4, 553.0 109.6, 553.0 88.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 553.0 160.0 C 553.0 138.4, 553.0 109.6, 553.0 88.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="553.0" cy="160.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="553.0" cy="88.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
+<path d="M 517.0 286.0 C 517.0 307.6, 517.0 336.4, 517.0 358.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 517.0 286.0 C 517.0 307.6, 517.0 336.4, 517.0 358.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="517.0" cy="286.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="517.0" cy="358.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
+<path d="M 571.0 322.0 C 610.6 376.6, 729.4 376.6, 769.0 322.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 571.0 322.0 C 610.6 376.6, 729.4 376.6, 769.0 322.0" fill="none" stroke="#e377c2" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="571.0" cy="322.0" r="3" fill="#e377c2" stroke="#fff" stroke-width=".8"/><circle cx="769.0" cy="322.0" r="3" fill="#e377c2" stroke="#fff" stroke-width=".8"/>
 <line x1="535.0" y1="178.0" x2="553.0" y2="178.0" stroke="#ffe34d" stroke-width="22" stroke-linecap="round" opacity=".6"/>
 <line x1="535.0" y1="178.0" x2="553.0" y2="178.0" stroke="#9aa0a6" stroke-width="2"/>
 <ellipse cx="544.0" cy="178.0" rx="9.5" ry="8.5" fill="#f2c94c" stroke="#8a6d00"/>
@@ -602,18 +614,6 @@
 <g transform="translate(769.0,133.0) rotate(-90.0)"><rect x="-17.0" y="-5.5" width="34" height="11" rx="4" fill="#d9b779" stroke="#6b5a2d"/><text x="0" y="3" font-size="8.5" font-weight="bold" fill="#3b2a00" text-anchor="middle">R2</text></g>
 <circle cx="769.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="769.0" cy="88.0" r="2.6" fill="#555"/>
-<path d="M 535.0 160.0 C 521.0 133.0, 521.0 97.0, 535.0 70.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 535.0 160.0 C 521.0 133.0, 521.0 97.0, 535.0 70.0" fill="none" stroke="#d62728" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="535.0" cy="160.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/><circle cx="535.0" cy="70.0" r="3" fill="#d62728" stroke="#fff" stroke-width=".8"/>
-<path d="M 553.0 160.0 C 567.0 138.4, 567.0 109.6, 553.0 88.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 553.0 160.0 C 567.0 138.4, 567.0 109.6, 553.0 88.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="553.0" cy="160.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="553.0" cy="88.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
-<path d="M 517.0 286.0 C 503.0 307.6, 503.0 336.4, 517.0 358.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 517.0 286.0 C 503.0 307.6, 503.0 336.4, 517.0 358.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="517.0" cy="286.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="517.0" cy="358.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
-<path d="M 571.0 322.0 C 610.6 376.6, 729.4 376.6, 769.0 322.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 571.0 322.0 C 610.6 376.6, 729.4 376.6, 769.0 322.0" fill="none" stroke="#e377c2" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="571.0" cy="322.0" r="3" fill="#e377c2" stroke="#fff" stroke-width=".8"/><circle cx="769.0" cy="322.0" r="3" fill="#e377c2" stroke="#fff" stroke-width=".8"/>
 <rect x="143.0" y="54.0" width="172.0" height="338.0" rx="8" fill="#ffe34d" opacity=".6"/>
 <rect x="149.0" y="60.0" width="160.0" height="326.0" rx="4" fill="#1e2229" stroke="#000" stroke-width="1.5"/>
 <rect x="139.0" y="74.0" width="34" height="28" rx="2" fill="#2b2b2b" stroke="#000"/>
