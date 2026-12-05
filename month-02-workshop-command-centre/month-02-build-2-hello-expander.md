@@ -1,4 +1,4 @@
-# Month 2 · Build 2 – Say hello to the MCP23017
+# Month 2 (PIC18F47K42/MCP23017) · Build 2 – Say hello to the MCP23017
 
 [← Build 1](month-02-build-1-blink.md) · [Month 2](README.md) · [Next: Build 3 →](month-02-build-3-led-chase.md)
 

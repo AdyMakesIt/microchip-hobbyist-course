@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 1, ISP (optional AVR programmer)
+# Bench validation sheet: Month 1, ISP track (ATmega328P)
 
 **Tools:** Arduino IDE, USBasp or Uno, USB-serial adapter
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 1 · ISP · Build B1 – The minimum ATmega328P board
+## Month 1 ISP (ATmega328P) · Build B1 – The minimum ATmega328P board
 
 Page: `month-01-isp-build-1-minimum-board.md`
 
@@ -33,7 +33,7 @@ Page: `month-01-isp-build-1-minimum-board.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 1 · ISP · Build B2 – Turn it into a programmer
+## Month 1 ISP (ATmega328P) · Build B2 – Turn it into a programmer
 
 Page: `month-01-isp-build-2-programmer.md`
 
@@ -58,7 +58,7 @@ Page: `month-01-isp-build-2-programmer.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 1 · ISP · Build B3 – Program a second chip
+## Month 1 ISP (ATmega328P) · Build B3 – Program a second chip
 
 Page: `month-01-isp-build-3-program-a-chip.md`
 

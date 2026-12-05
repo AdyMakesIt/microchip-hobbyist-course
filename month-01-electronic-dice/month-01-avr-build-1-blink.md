@@ -1,4 +1,4 @@
-# Month 1 · AVR Build 1 – Blink an LED
+# Month 1 (ATmega328P) · AVR Build 1 – Blink an LED
 
 [← Month 1](README.md) · [Next: AVR Build 2 →](month-01-avr-build-2-button.md)
 

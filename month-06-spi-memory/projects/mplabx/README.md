@@ -1,4 +1,4 @@
-# MPLAB X projects
+# MPLAB X projects: Month 6 (PIC24FJ64GA002/25LC1024/23LC1024)
 
 Complete MPLAB X projects for this month's PIC builds: **device PIC24FJ64GA002**, **compiler XC16**, tool **PICkit 3** (3.3 V board).
 

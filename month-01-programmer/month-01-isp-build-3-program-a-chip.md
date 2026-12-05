@@ -1,4 +1,4 @@
-# Month 1 · ISP · Build B3 – Program a second chip
+# Month 1 ISP (ATmega328P) · Build B3 – Program a second chip
 
 [← Build B2](month-01-isp-build-2-programmer.md) · [ISP](README.md)
 

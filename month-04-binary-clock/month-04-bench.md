@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 4 (PIC16F18446 + MCP7940N)
+# Bench validation sheet: Month 4 (PIC16F18446/MCP7940N)
 
 **Tools:** MPLAB X v6.20, XC8, PICkit 3
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 4 · Build 1 – Blink on a new chip
+## Month 4 (PIC16F18446/MCP7940N) · Build 1 – Blink on a new chip
 
 Page: `month-04-build-1-blink.md`
 
@@ -32,7 +32,7 @@ Page: `month-04-build-1-blink.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 4 · Build 2 – Meet the real-time clock
+## Month 4 (PIC16F18446/MCP7940N) · Build 2 – Meet the real-time clock
 
 Page: `month-04-build-2-rtc-hello.md`
 
@@ -59,7 +59,7 @@ Page: `month-04-build-2-rtc-hello.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 4 · Build 3 – The binary clock
+## Month 4 (PIC16F18446/MCP7940N) · Build 3 – The binary clock
 
 Page: `month-04-build-3-binary-clock.md`
 

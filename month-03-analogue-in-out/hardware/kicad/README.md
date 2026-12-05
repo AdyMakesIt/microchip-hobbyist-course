@@ -1,4 +1,4 @@
-# KiCad project files
+# KiCad project files: Month 3 (PIC18F47K42/MCP3008/MCP4822)
 
 Put this month's KiCad project here. Use these names so every month looks the same:
 

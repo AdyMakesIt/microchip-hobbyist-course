@@ -1,4 +1,4 @@
-# Month 2 – Workshop Command Centre (PIC18F47K42 + MCP23017)
+# Month 2 (PIC18F47K42/MCP23017) – Workshop Command Centre
 
 **Time:** three or four evenings  **Chips:** PIC18F47K42 (40-pin) and MCP23017 (28-pin), both free samples  **Supply:** 5 V
 **Everything for this month is in this folder:** pages, pictures and code.

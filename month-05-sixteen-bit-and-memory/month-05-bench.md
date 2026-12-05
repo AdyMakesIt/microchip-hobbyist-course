@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 5 (PIC24FJ64GA002 + 24LC512, 3.3 V)
+# Bench validation sheet: Month 5 (PIC24FJ64GA002/24LC512, 3.3 V)
 
 **Tools:** MPLAB X v6.20, XC16, PICkit 3, multimeter
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 5 · Build 1 – Blink at 3.3 V
+## Month 5 (PIC24FJ64GA002/24LC512) · Build 1 – Blink at 3.3 V
 
 Page: `month-05-build-1-blink.md`
 
@@ -33,7 +33,7 @@ Page: `month-05-build-1-blink.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 5 · Build 2 – Say hello to the EEPROM
+## Month 5 (PIC24FJ64GA002/24LC512) · Build 2 – Say hello to the EEPROM
 
 Page: `month-05-build-2-eeprom-hello.md`
 
@@ -59,7 +59,7 @@ Page: `month-05-build-2-eeprom-hello.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 5 · Build 3 – Memory that survives power-off
+## Month 5 (PIC24FJ64GA002/24LC512) · Build 3 – Memory that survives power-off
 
 Page: `month-05-build-3-boot-counter.md`
 

@@ -1,4 +1,4 @@
-# Hardware files: Month 1, ATmega328P track
+# Hardware files: Month 1 (ATmega328P/PIC16F18857)
 
 This folder holds everything you need to turn this month's circuit into a printed circuit board (PCB).
 

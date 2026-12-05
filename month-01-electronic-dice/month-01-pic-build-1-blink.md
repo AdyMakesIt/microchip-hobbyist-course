@@ -1,4 +1,4 @@
-# Month 1 · PIC Build 1 – Blink an LED
+# Month 1 (PIC16F18857) · PIC Build 1 – Blink an LED
 
 [← Month 1](README.md) · [Next: PIC Build 2 →](month-01-pic-build-2-button.md)
 

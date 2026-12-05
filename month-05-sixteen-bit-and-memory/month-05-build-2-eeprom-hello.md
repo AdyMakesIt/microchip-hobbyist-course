@@ -1,4 +1,4 @@
-# Month 5 · Build 2 – Say hello to the EEPROM
+# Month 5 (PIC24FJ64GA002/24LC512) · Build 2 – Say hello to the EEPROM
 
 [← Build 1](month-05-build-1-blink.md) · [Month 5](README.md) · [Next: Build 3 →](month-05-build-3-boot-counter.md)
 

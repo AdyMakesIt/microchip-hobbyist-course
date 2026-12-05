@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 2 (PIC18F47K42 + MCP23017)
+# Bench validation sheet: Month 2 (PIC18F47K42/MCP23017)
 
 **Tools:** MPLAB X v6.20, XC8, PICkit 3
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 2 · Build 1 – Blink (minimum circuit)
+## Month 2 (PIC18F47K42/MCP23017) · Build 1 – Blink (minimum circuit)
 
 Page: `month-02-build-1-blink.md`
 
@@ -31,7 +31,7 @@ Page: `month-02-build-1-blink.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 2 · Build 2 – Say hello to the MCP23017
+## Month 2 (PIC18F47K42/MCP23017) · Build 2 – Say hello to the MCP23017
 
 Page: `month-02-build-2-hello-expander.md`
 
@@ -58,7 +58,7 @@ Page: `month-02-build-2-hello-expander.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 2 · Build 3 – Eight LEDs and a button
+## Month 2 (PIC18F47K42/MCP23017) · Build 3 – Eight LEDs and a button
 
 Page: `month-02-build-3-led-chase.md`
 
@@ -85,7 +85,7 @@ Page: `month-02-build-3-led-chase.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 2 · Build 4 – Workshop Command Centre
+## Month 2 (PIC18F47K42/MCP23017) · Build 4 – Workshop Command Centre
 
 Page: `month-02-build-4-command-centre.md`
 

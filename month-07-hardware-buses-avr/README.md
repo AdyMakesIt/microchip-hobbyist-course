@@ -1,4 +1,4 @@
-# Month 7 – Hardware SPI and I2C on AVR (ATmega328P, MCP23008, MCP23S17)
+# Month 7 (ATmega328P/MCP23008/MCP23S17) – Hardware SPI and I2C on AVR
 
 **Time:** three or four evenings  **Chips:** MCP23008 (8-bit I2C expander) and MCP23S17 (16-bit SPI expander), both free samples, plus the ATmega328P from Month 1  **Supply:** **5 V**
 **Everything for this month is in this folder:** pages, pictures and code.

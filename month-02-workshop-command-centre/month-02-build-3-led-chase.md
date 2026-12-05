@@ -1,4 +1,4 @@
-# Month 2 · Build 3 – Eight LEDs and a button
+# Month 2 (PIC18F47K42/MCP23017) · Build 3 – Eight LEDs and a button
 
 [← Build 2](month-02-build-2-hello-expander.md) · [Month 2](README.md) · [Next: Build 4 →](month-02-build-4-command-centre.md)
 

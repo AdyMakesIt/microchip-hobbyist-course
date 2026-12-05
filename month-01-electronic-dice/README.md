@@ -1,4 +1,4 @@
-# Month 1 – Electronic Dice (ATmega328P and PIC16F18857)
+# Month 1 (ATmega328P/PIC16F18857) – Electronic Dice
 
 **Time:** four or five evenings  **Chips:** ATmega328P and PIC16F18857, both free samples  **Supply:** 5 V
 **Everything for this month is in this folder:** pages, pictures and code.

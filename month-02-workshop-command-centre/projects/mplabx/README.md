@@ -1,4 +1,4 @@
-# MPLAB X projects
+# MPLAB X projects: Month 2 (PIC18F47K42/MCP23017)
 
 Complete MPLAB X projects for this month's PIC builds: **device PIC18F47K42**, **compiler XC8**, tool **PICkit 3**.
 

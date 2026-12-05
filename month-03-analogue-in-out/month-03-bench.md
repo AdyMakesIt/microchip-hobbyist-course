@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 3 (MCP3008 + MCP4822)
+# Bench validation sheet: Month 3 (PIC18F47K42/MCP3008/MCP4822)
 
 **Tools:** MPLAB X v6.20, XC8, PICkit 3, multimeter
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 3 · Build 1 – Read a knob
+## Month 3 (PIC18F47K42/MCP3008/MCP4822) · Build 1 – Read a knob
 
 Page: `month-03-build-1-adc-bar-graph.md`
 
@@ -34,7 +34,7 @@ Page: `month-03-build-1-adc-bar-graph.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 3 · Build 2 – Add the DAC
+## Month 3 (PIC18F47K42/MCP3008/MCP4822) · Build 2 – Add the DAC
 
 Page: `month-03-build-2-dac.md`
 
@@ -62,7 +62,7 @@ Page: `month-03-build-2-dac.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 3 · Build 3 – Loop the DAC back into the ADC
+## Month 3 (PIC18F47K42/MCP3008/MCP4822) · Build 3 – Loop the DAC back into the ADC
 
 Page: `month-03-build-3-loopback.md`
 

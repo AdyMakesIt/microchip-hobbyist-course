@@ -1,4 +1,4 @@
-# MPLAB X projects
+# MPLAB X projects: Month 4 (PIC16F18446/MCP7940N)
 
 Complete MPLAB X projects for this month's PIC builds: **device PIC16F18446**, **compiler XC8**, tool **PICkit 3**.
 

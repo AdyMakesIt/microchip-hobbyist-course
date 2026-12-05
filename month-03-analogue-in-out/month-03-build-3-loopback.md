@@ -1,4 +1,4 @@
-# Month 3 · Build 3 – Loop the DAC back into the ADC
+# Month 3 (PIC18F47K42/MCP3008/MCP4822) · Build 3 – Loop the DAC back into the ADC
 
 [← Build 2](month-03-build-2-dac.md) · [Month 3](README.md)
 

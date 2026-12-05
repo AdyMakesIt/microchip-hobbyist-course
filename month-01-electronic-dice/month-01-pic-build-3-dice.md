@@ -1,4 +1,4 @@
-# Month 1 · PIC Build 3 – The dice
+# Month 1 (PIC16F18857) · PIC Build 3 – The dice
 
 [← PIC Build 2](month-01-pic-build-2-button.md) · [Month 1](README.md)
 

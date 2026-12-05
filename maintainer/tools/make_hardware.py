@@ -100,7 +100,7 @@ This folder holds everything you need to turn this month's circuit into a printe
 
 The pictures in `../images/` show the circuit on a breadboard. The files here are for designing a board. How to use them: [Taking a project further]({up}start-here/07-taking-a-project-further.md).
 """
-KICAD_README = """# KiCad project files
+KICAD_README = """# KiCad project files: {title}
 
 Put this month's KiCad project here. Use these names so every month looks the same:
 
@@ -152,10 +152,10 @@ def write_readmes(folder, title):
     )
     slug = os.path.basename(folder) if "/" not in folder else os.path.basename(os.path.dirname(folder)) + "-" + os.path.basename(folder)
     path = os.path.join(hw, "kicad", "README.md")
-    generated = KICAD_README.format(slug=slug, status=kicad_status_line(folder))
+    generated = KICAD_README.format(slug=slug, status=kicad_status_line(folder), title=title)
     if os.path.exists(path):
         old = open(path, encoding="utf-8").read()
-        if old != generated and not old.startswith("# KiCad project files\n\nPut this month's KiCad project here."):
+        if old != generated and not old.startswith("# KiCad project files"):
             print(f"NOTE: {folder}/hardware/kicad/README.md looks hand-written; left alone")
             return
     open(path, "w", encoding="utf-8").write(generated)

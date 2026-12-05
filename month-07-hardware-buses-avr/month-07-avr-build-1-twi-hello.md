@@ -1,4 +1,4 @@
-# Month 7 · AVR Build 1 – TWI hello (the MCP23008)
+# Month 7 (ATmega328P/MCP23008/MCP23S17) · AVR Build 1 – TWI hello (the MCP23008)
 
 [← Month 7](README.md) · [Next: Build 2 →](month-07-avr-build-2-spi-hello.md)
 

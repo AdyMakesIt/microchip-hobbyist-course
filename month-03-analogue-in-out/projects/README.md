@@ -1,4 +1,4 @@
-# Ready-to-open projects
+# Ready-to-open projects: Month 3 (PIC18F47K42/MCP3008/MCP4822)
 
 Complete, working projects for every build in this month, so you can open one and run it without typing.
 

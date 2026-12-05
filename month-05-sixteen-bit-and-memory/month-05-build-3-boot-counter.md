@@ -1,4 +1,4 @@
-# Month 5 · Build 3 – Memory that survives power-off
+# Month 5 (PIC24FJ64GA002/24LC512) · Build 3 – Memory that survives power-off
 
 [← Build 2](month-05-build-2-eeprom-hello.md) · [Month 5](README.md)
 

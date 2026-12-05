@@ -1,4 +1,4 @@
-# Month 2 · Build 1 – Blink (minimum circuit)
+# Month 2 (PIC18F47K42/MCP23017) · Build 1 – Blink (minimum circuit)
 
 [← Month 2](README.md) · [Next: Build 2 →](month-02-build-2-hello-expander.md)
 

@@ -1,4 +1,4 @@
-# Month 1 · PIC Build 2 – Add the button
+# Month 1 (PIC16F18857) · PIC Build 2 – Add the button
 
 [← PIC Build 1](month-01-pic-build-1-blink.md) · [Month 1](README.md) · [Next: PIC Build 3 →](month-01-pic-build-3-dice.md)
 

@@ -1,4 +1,4 @@
-# Month 6 · Build 2 – The SRAM
+# Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) · Build 2 – The SRAM
 
 [← Build 1](month-06-build-1-hello-spi.md) · [Month 6](README.md) · [Next: Build 3 →](month-06-build-3-fast-and-slow.md)
 

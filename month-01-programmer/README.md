@@ -1,4 +1,4 @@
-# Month 1 · ISP – Build your own AVR programmer (optional)
+# Month 1 ISP (ATmega328P) · Build your own AVR programmer (optional)
 
 [← Month 1](../README.md)
 

@@ -1,4 +1,4 @@
-# KiCad project files
+# KiCad project files: Month 7 (ATmega328P/MCP23008/MCP23S17)
 
 Put this month's KiCad project here. Use these names so every month looks the same:
 

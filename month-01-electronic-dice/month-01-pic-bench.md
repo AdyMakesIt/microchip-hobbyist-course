@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 1 · PIC Build 1 – Blink an LED
+## Month 1 (PIC16F18857) · PIC Build 1 – Blink an LED
 
 Page: `month-01-pic-build-1-blink.md`
 
@@ -33,7 +33,7 @@ Page: `month-01-pic-build-1-blink.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 1 · PIC Build 2 – Add the button
+## Month 1 (PIC16F18857) · PIC Build 2 – Add the button
 
 Page: `month-01-pic-build-2-button.md`
 
@@ -59,7 +59,7 @@ Page: `month-01-pic-build-2-button.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 1 · PIC Build 3 – The dice
+## Month 1 (PIC16F18857) · PIC Build 3 – The dice
 
 Page: `month-01-pic-build-3-dice.md`
 

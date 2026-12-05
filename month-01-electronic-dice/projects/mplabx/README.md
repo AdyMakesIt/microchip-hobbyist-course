@@ -1,4 +1,4 @@
-# MPLAB X projects
+# MPLAB X projects: Month 1 (ATmega328P/PIC16F18857)
 
 Complete MPLAB X projects for this month's PIC builds: **device PIC16F18857 (for the month-01-pic builds)**, **compiler XC8**, tool **PICkit 3**.
 

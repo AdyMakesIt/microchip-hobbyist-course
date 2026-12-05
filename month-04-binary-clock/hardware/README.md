@@ -1,4 +1,4 @@
-# Hardware files: Month 4
+# Hardware files: Month 4 (PIC16F18446/MCP7940N)
 
 This folder holds everything you need to turn this month's circuit into a printed circuit board (PCB).
 

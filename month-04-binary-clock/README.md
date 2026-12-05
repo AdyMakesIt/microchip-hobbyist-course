@@ -1,4 +1,4 @@
-# Month 4 – The Binary Clock (PIC16F18446 and MCP7940N)
+# Month 4 (PIC16F18446/MCP7940N) – The Binary Clock
 
 **Time:** three or four evenings  **Chips:** PIC16F18446 and MCP7940N, both free samples  **Supply:** 5 V
 **Everything for this month is in this folder:** pages, pictures and code.

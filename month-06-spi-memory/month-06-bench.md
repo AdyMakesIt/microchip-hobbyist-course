@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 6 (PIC24FJ64GA002 + 25LC1024 + 23LC1024)
+# Bench validation sheet: Month 6 (PIC24FJ64GA002/25LC1024/23LC1024)
 
 **Tools:** MPLAB X v6.20, XC16, PICkit 3, multimeter
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 6 · Build 1 – Hello, SPI
+## Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) · Build 1 – Hello, SPI
 
 Page: `month-06-build-1-hello-spi.md`
 
@@ -33,7 +33,7 @@ Page: `month-06-build-1-hello-spi.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 6 · Build 2 – The SRAM
+## Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) · Build 2 – The SRAM
 
 Page: `month-06-build-2-sram.md`
 
@@ -59,7 +59,7 @@ Page: `month-06-build-2-sram.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 6 · Build 3 – Fast and slow memory
+## Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) · Build 3 – Fast and slow memory
 
 Page: `month-06-build-3-fast-and-slow.md`
 

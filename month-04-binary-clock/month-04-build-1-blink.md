@@ -1,4 +1,4 @@
-# Month 4 · Build 1 – Blink on a new chip
+# Month 4 (PIC16F18446/MCP7940N) · Build 1 – Blink on a new chip
 
 [← Month 4](README.md) · [Next: Build 2 →](month-04-build-2-rtc-hello.md)
 

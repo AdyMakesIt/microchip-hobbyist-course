@@ -1,4 +1,4 @@
-# Month 1 · ISP · Build B1 – The minimum ATmega328P board
+# Month 1 ISP (ATmega328P) · Build B1 – The minimum ATmega328P board
 
 [← ISP](README.md) · [Next: Build B2 →](month-01-isp-build-2-programmer.md)
 

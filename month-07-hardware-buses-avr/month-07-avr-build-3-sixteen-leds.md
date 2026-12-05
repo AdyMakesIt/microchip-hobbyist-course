@@ -1,4 +1,4 @@
-# Month 7 · AVR Build 3 – Both buses: 16 LEDs
+# Month 7 (ATmega328P/MCP23008/MCP23S17) · AVR Build 3 – Both buses: 16 LEDs
 
 [← Build 2](month-07-avr-build-2-spi-hello.md) · [Month 7](README.md)
 

@@ -1,4 +1,4 @@
-# Month 6 – SPI Memory (PIC24FJ64GA002, 25LC1024, 23LC1024)
+# Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) – SPI Memory
 
 **Time:** three or four evenings  **Chips:** 25LC1024 (EEPROM) and 23LC1024 (SRAM), both free samples, plus the PIC24FJ64GA002 from Month 5  **Supply:** **3.3 V**
 **Everything for this month is in this folder:** pages, pictures and code.

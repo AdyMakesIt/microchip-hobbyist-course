@@ -1,4 +1,4 @@
-# Hardware files: Month 1 ISP, AVR programmer
+# Hardware files: Month 1 ISP (ATmega328P)
 
 This folder holds everything you need to turn this month's circuit into a printed circuit board (PCB).
 

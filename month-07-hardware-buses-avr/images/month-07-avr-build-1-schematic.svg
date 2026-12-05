@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 2104" width="796" height="2104" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 7 (ATmega328P) - Build 1 - TWI hello (the MCP23008): schematic</text>
+<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 7 (ATmega328P/MCP23008/MCP23S17) - Build 1 - TWI hello (the MCP23008): schematic</text>
 
 <g transform="translate(0,34)">
 <rect x="20" y="60" width="175" height="264" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>

@@ -1,4 +1,4 @@
-# Month 3 – Analogue In, Analogue Out (PIC18F47K42, MCP3008, MCP4822)
+# Month 3 (PIC18F47K42/MCP3008/MCP4822) – Analogue In, Analogue Out
 
 **Time:** three or four evenings  **Chips:** MCP3008 (ADC) and MCP4822 (DAC), both free samples, plus the PIC18F47K42 from Month 2  **Supply:** 5 V
 **Everything for this month is in this folder:** pages, pictures and code.

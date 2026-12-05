@@ -1,4 +1,4 @@
-# Month 1 · AVR Build 2 – Add the button
+# Month 1 (ATmega328P) · AVR Build 2 – Add the button
 
 [← AVR Build 1](month-01-avr-build-1-blink.md) · [Month 1](README.md) · [Next: AVR Build 3 →](month-01-avr-build-3-dice.md)
 

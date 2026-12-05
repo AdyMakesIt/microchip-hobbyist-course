@@ -1,4 +1,4 @@
-# Month 5 · Build 1 – Blink at 3.3 V
+# Month 5 (PIC24FJ64GA002/24LC512) · Build 1 – Blink at 3.3 V
 
 [← Month 5](README.md) · [Next: Build 2 →](month-05-build-2-eeprom-hello.md)
 

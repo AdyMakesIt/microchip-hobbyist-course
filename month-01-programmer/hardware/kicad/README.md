@@ -1,4 +1,4 @@
-# KiCad project files
+# KiCad project files: Month 1 ISP (ATmega328P)
 
 Put this month's KiCad project here. Use these names so every month looks the same:
 

@@ -1,4 +1,4 @@
-# Month 5 – A 16-Bit Chip at 3.3 V (PIC24FJ64GA002 and 24LC512)
+# Month 5 (PIC24FJ64GA002/24LC512) – A 16-Bit Chip at 3.3 V
 
 **Time:** three or four evenings  **Chips:** PIC24FJ64GA002 and 24LC512, both free samples  **Supply:** **3.3 V** (not 5 V)
 **Everything for this month is in this folder:** pages, pictures and code.

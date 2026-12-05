@@ -1,4 +1,4 @@
-# Month 2 · Build 4 – Workshop Command Centre
+# Month 2 (PIC18F47K42/MCP23017) · Build 4 – Workshop Command Centre
 
 [← Build 3](month-02-build-3-led-chase.md) · [Month 2](README.md)
 

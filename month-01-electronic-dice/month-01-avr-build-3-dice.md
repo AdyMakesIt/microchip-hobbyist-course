@@ -1,4 +1,4 @@
-# Month 1 · AVR Build 3 – The dice
+# Month 1 (ATmega328P) · AVR Build 3 – The dice
 
 [← AVR Build 2](month-01-avr-build-2-button.md) · [Month 1](README.md) · [Next: PIC track →](month-01-pic-build-1-blink.md)
 

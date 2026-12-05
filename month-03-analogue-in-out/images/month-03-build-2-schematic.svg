@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 813 1780" width="813" height="1780" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 3 - Build 2 - Add the DAC: schematic</text>
+<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 3 (PIC18F47K42/MCP3008/MCP4822) - Build 2 - Add the DAC: schematic</text>
 <text x="799" y="24" font-size="11" fill="#444" text-anchor="end">X = not connected</text>
 <g transform="translate(0,34)">
 <rect x="20" y="60" width="166" height="310" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>

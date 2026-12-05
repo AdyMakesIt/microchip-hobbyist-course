@@ -1,4 +1,4 @@
-# Month 3 · Build 2 – Add the DAC
+# Month 3 (PIC18F47K42/MCP3008/MCP4822) · Build 2 – Add the DAC
 
 [← Build 1](month-03-build-1-adc-bar-graph.md) · [Month 3](README.md) · [Next: Build 3 →](month-03-build-3-loopback.md)
 

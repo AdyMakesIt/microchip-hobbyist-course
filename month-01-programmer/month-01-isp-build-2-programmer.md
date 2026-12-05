@@ -1,4 +1,4 @@
-# Month 1 · ISP · Build B2 – Turn it into a programmer
+# Month 1 ISP (ATmega328P) · Build B2 – Turn it into a programmer
 
 [← Build B1](month-01-isp-build-1-minimum-board.md) · [ISP](README.md) · [Next: Build B3 →](month-01-isp-build-3-program-a-chip.md)
 

@@ -1,4 +1,4 @@
-# Month 4 · Build 3 – The binary clock
+# Month 4 (PIC16F18446/MCP7940N) · Build 3 – The binary clock
 
 [← Build 2](month-04-build-2-rtc-hello.md) · [Month 4](README.md)
 

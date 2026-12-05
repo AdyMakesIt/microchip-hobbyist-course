@@ -1,4 +1,4 @@
-# Hardware files: Month 5
+# Hardware files: Month 5 (PIC24FJ64GA002/24LC512, 3.3 V)
 
 This folder holds everything you need to turn this month's circuit into a printed circuit board (PCB).
 

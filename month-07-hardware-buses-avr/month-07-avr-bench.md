@@ -1,4 +1,4 @@
-# Bench validation sheet: Month 7 (ATmega328P + MCP23008 + MCP23S17)
+# Bench validation sheet: Month 7 (ATmega328P/MCP23008/MCP23S17)
 
 **Tools:** VS Code + PlatformIO, USBasp or Uno R3, multimeter
 
@@ -6,7 +6,7 @@ Date: ____________   Photo of the breadboard taken: [ ]
 
 Work through the builds **in order**. Tick what happened, and write down any message you saw (compiler, programmer, avrdude) exactly as it appeared.
 
-## Month 7 · AVR Build 1 – TWI hello (the MCP23008)
+## Month 7 (ATmega328P/MCP23008/MCP23S17) · AVR Build 1 – TWI hello (the MCP23008)
 
 Page: `month-07-avr-build-1-twi-hello.md`
 
@@ -36,7 +36,7 @@ Page: `month-07-avr-build-1-twi-hello.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 7 · AVR Build 2 – SPI hello (the MCP23S17)
+## Month 7 (ATmega328P/MCP23008/MCP23S17) · AVR Build 2 – SPI hello (the MCP23S17)
 
 Page: `month-07-avr-build-2-spi-hello.md`
 
@@ -67,7 +67,7 @@ Page: `month-07-avr-build-2-spi-hello.md`
 | ------------------------------------ | ---------------------- |
 | [ ] passed   [ ] partly   [ ] failed |                        |
 
-## Month 7 · AVR Build 3 – Both buses: 16 LEDs
+## Month 7 (ATmega328P/MCP23008/MCP23S17) · AVR Build 3 – Both buses: 16 LEDs
 
 Page: `month-07-avr-build-3-sixteen-leds.md`
 

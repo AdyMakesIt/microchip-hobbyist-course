@@ -1,4 +1,4 @@
-# Ready-to-open projects
+# Ready-to-open projects: Month 4 (PIC16F18446/MCP7940N)
 
 Complete, working projects for every build in this month, so you can open one and run it without typing.
 

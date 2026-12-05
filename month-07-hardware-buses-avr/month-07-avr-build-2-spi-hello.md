@@ -1,4 +1,4 @@
-# Month 7 · AVR Build 2 – SPI hello (the MCP23S17)
+# Month 7 (ATmega328P/MCP23008/MCP23S17) · AVR Build 2 – SPI hello (the MCP23S17)
 
 [← Build 1](month-07-avr-build-1-twi-hello.md) · [Next: Build 3 →](month-07-avr-build-3-sixteen-leds.md)
 

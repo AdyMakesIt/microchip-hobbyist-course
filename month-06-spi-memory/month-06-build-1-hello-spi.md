@@ -1,4 +1,4 @@
-# Month 6 · Build 1 – Hello, SPI
+# Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) · Build 1 – Hello, SPI
 
 [← Month 6](README.md) · [Next: Build 2 →](month-06-build-2-sram.md)
 

@@ -1,4 +1,4 @@
-# Month 4 · Build 2 – Meet the real-time clock
+# Month 4 (PIC16F18446/MCP7940N) · Build 2 – Meet the real-time clock
 
 [← Build 1](month-04-build-1-blink.md) · [Month 4](README.md) · [Next: Build 3 →](month-04-build-3-binary-clock.md)
 
