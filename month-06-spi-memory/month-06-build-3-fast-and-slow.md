@@ -34,12 +34,12 @@ The PIC24 has hardware timers. **Timer 1** counts the instruction clock divided 
 ![Breadboard layout for build 3](images/month-06-build-3-breadboard.svg)
 
 <!-- placement:3 -->
-| Step | Part               | Pin(s) | Where it goes                                                 | Notes                                                                                              |
-| ---: | ------------------ | :----: | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-|    1 | SW1 push button    |   –    | straddling the centre channel with legs in **4e, 6e, 4f, 6f** | only the diagonal legs (4e and 6f) are wired; keep strips 6e and 4f empty. Works either way round. |
-|    2 | jumper wire        |   –    | **4a** → top **blue** rail (−), near column 4                 | ground (black)                                                                                     |
-|    3 | jumper wire        |  U1:3  | **6g** → **10h**                                              | signal RA1 (any colour)                                                                            |
-|    4 | R11 10 kΩ resistor |  U1:3  | **10i** and bottom **red** rail (+), near column 10           | either way round                                                                                   |
+| Step | Part               | Pin(s) | Where it goes                                                     | Notes                                                                                                  |
+| ---: | ------------------ | :----: | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+|    1 | SW1 push button    |   –    | straddling the centre channel with legs in **46e, 48e, 46f, 48f** | only the diagonal legs (46e and 48f) are wired; keep strips 48e and 46f empty. Works either way round. |
+|    2 | jumper wire        |   –    | **46a** → top **blue** rail (−), near column 46                   | ground (black)                                                                                         |
+|    3 | jumper wire        |  U1:3  | **48g** → **10h**                                                 | signal RA1 (any colour)                                                                                |
+|    4 | R11 10 kΩ resistor |  U1:3  | **10i** and bottom **red** rail (+), near column 10               | either way round                                                                                       |
 <!-- /placement -->
 
 Same circuit as a connection list:

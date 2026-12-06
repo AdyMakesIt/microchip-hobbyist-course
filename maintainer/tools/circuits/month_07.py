@@ -18,9 +18,9 @@ MONTH_07_BUILDS = {
 }
 
 
-def _unit(b, src_hole, uc, r, d, build, label):
+def _unit(b, src_hole, uc, r, d, build, label, **wire_kw):
     """One LED unit: chip wire into the top strip, resistor across the channel, LED to the bottom GND rail."""
-    b.wire(src_hole, f"{uc}a", build, label)
+    b.wire(src_hole, f"{uc}a", build, label, **wire_kw)
     b.two(r, f"{uc}d", f"{uc}g", build)
     b.two(d, f"{uc}h", f"BN{uc}", build)
 
@@ -120,17 +120,24 @@ def month_07():
     b.lead("J1", 1, "18c", 1, "MISO")
     b.lead("J1", 2, "17c", 1, "SCK")
     b.lead("J1", 3, "19c", 1, "MOSI")
-    b.lead("J1", 5, "TN6", 1, "GND")
-    # TWI pull-ups in the free columns 5 and 6; wires go to the chip's PC4/PC5 pins
-    b.wire("9e", "5a", 1, "SDA")
-    b.wire("8e", "6a", 1, "SCL")
-    b.two("R2", "5d", "TP5", 1)
-    b.two("R3", "6d", "TP6", 1)
-    # the I2C bus runs to the MCP23008 (pin 2 SDA = 23f, pin 1 SCL = 22f)
-    b.wire("9e", "23f", 1, "SDA")
-    b.wire("8e", "22f", 1, "SCL")
-    # MCP23008 power, address and reset
-    b.wire("22d", "TP22", 1, "+5V")          # pin 18 VDD
+    b.lead("J1", 5, "TN10", 1, "GND")          # right of the MB102, which covers columns 1-7
+    # TWI pull-ups stand on the chip's own SDA/SCL strips (column 9 = pin 27 PC4,
+    # column 8 = pin 28 PC5), right of the MB102, so no part sits on the module PCB.
+    # A strip joins rows a-e, so the resistor leg and the chip pin need no jumper.
+    b.two("R2", "9a", "TP9", 1)
+    b.two("R3", "8a", "TP8", 1)
+    # the I2C bus runs to the MCP23008 (pin 2 SDA = 23f, pin 1 SCL = 22f).  U1 and U2
+    # sit shoulder to shoulder, so the bus leaves over the top of the chips and comes
+    # back down on the right: SCL drops through the 6 px slot between the two packages,
+    # SDA goes round U2's right-hand end.  Neither wire touches the MB102 PCB.
+    b.wire("8e", "22f", 1, "SCL", lane=0,
+           via=[("8e", 6, -62), ("21e", 9, -62), ("21e", 9, 96), ("22e", 6, 96), ("22e", 6, 54)])
+    b.wire("9e", "23f", 1, "SDA", lane=0,
+           via=[("9e", 12, -48), ("31e", -9, -48), ("31e", -9, 100), ("23e", 6, 100),
+                ("23e", 6, 54)])
+    # MCP23008 power, address and reset.  C3 sits in column 22, so +5V goes round it
+    # on the left and enters the rail at column 21.
+    b.wire("22d", "TP21", 1, "+5V", via=["21d"], lane=[-6, -6])          # pin 18 VDD
     b.wire("30i", "BN30", 1, "GND")          # pin 9 VSS
     b.two("C3", "22c", "TN22", 1)
     b.wire("24i", "BN24", 1, "GND")          # pin 3 A2
@@ -142,10 +149,12 @@ def month_07():
         _unit(b, ph, 31 + i, f"R{6+i}", f"D{1+i}", 1 if i == 0 else 3, f"GP{i}")
 
     # ---- build 2: the SPI bus to the MCP23S17 ------------------------------------------------
-    b.wire("20e", "49f", 2, "CS")            # U1 pin 16 (PB2) to U3 pin 11
-    b.wire("17e", "50f", 2, "SCK")           # U1 pin 19 (PB5) to U3 pin 12
-    b.wire("19e", "51f", 2, "MOSI")          # U1 pin 17 (PB3) to U3 pin 13
-    b.wire("18e", "52f", 2, "MISO")          # U1 pin 18 (PB4) to U3 pin 14
+    # The bus leaves U1 above the chips, drops between the LED resistors (columns 31-34)
+    # and runs under the memories to U3's bottom pins, so no wire crosses a body.
+    b.wire("20e", "49f", 2, "CS", via=["31f", "46g", "49f"], lane=[-6, 9, 24, 0, 14, 0])  # U1 pin 16 (PB2) to U3 pin 11
+    b.wire("17e", "50f", 2, "SCK", via=["32f", "50f"], lane=[-30, 9, 42])   # U1 pin 19 (PB5) to U3 pin 12
+    b.wire("19e", "51f", 2, "MOSI", via=["33f", "51f"], lane=[-12, 9, 48])  # U1 pin 17 (PB3) to U3 pin 13
+    b.wire("18e", "52f", 2, "MISO", via=["34f", "52f"], lane=[-24, 9, 60])  # U1 pin 18 (PB4) to U3 pin 14
     b.wire("47i", "BP47", 2, "+5V")          # pin 9 VDD
     b.wire("48i", "BN48", 2, "GND")          # pin 10 VSS
     b.two("C4", "47g", "48g", 2)
@@ -153,9 +162,17 @@ def month_07():
     b.wire("51e", "TN51", 2, "GND")          # pin 16 A1
     b.wire("50e", "TN50", 2, "GND")          # pin 17 A2
     b.two("R5", "49d", "TP49", 2)            # pin 18 RESET pull-up
-    # eight LED units on GPA0..GPA7, columns 53-60
+    # eight LED units on GPA0..GPA7, columns 53-60.  GPA1..GPA7 must cross R5's column,
+    # so each takes its own lane above the resistors and drops onto row a.
+    _gpa = {1: dict(via=["45b", "54b"], lane=[0, 6, 0]),
+            2: dict(via=["44b", "55b"], lane=[0, 12, 0]),
+            3: dict(via=["43b", "56b"], lane=[0, 24, 0]),
+            4: dict(via=["42b", "57b"], lane=[0, 30, 0]),
+            5: dict(via=["41b", "58b"], lane=[0, 42, 6]),
+            6: dict(via=["40b", "59b"], lane=[0, 48, 6]),
+            7: dict(via=["39b", "60b"], lane=[0, -42, 0])}
     for i, ph in enumerate(("46e", "45e", "44e", "43e", "42e", "41e", "40e", "39e")):
-        _unit(b, ph, 53 + i, f"R{14+i}", f"D{9+i}", 2 if i == 0 else 3, f"GPA{i}")
+        _unit(b, ph, 53 + i, f"R{14+i}", f"D{9+i}", 2 if i == 0 else 3, f"GPA{i}", **_gpa.get(i, {}))
     return c, b
 
 

@@ -56,7 +56,7 @@ Two of the **three ATmega328P-PU** chips ordered in Month 1 (you may have used o
 | Ceramic capacitor                                                          | 22pF             |        4 |            5 |
 | Crystal                                                                    | 16MHz            |        2 |            3 |
 | LED, 5 mm                                                                  | red              |        4 |            5 |
-| Jumper wires, solid or male-to-male                                        | assorted lengths |       16 |           22 |
+| Jumper wires, solid or male-to-male                                        | assorted lengths |       17 |           23 |
 | Female-to-male Dupont leads (USB-serial adapter / USBasp ISP → breadboard) |                  |        9 |           10 |
 <!-- /bom -->
 

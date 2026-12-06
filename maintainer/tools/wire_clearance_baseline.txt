@@ -2,12 +2,12 @@
 # A ratchet: the number may go down, never up. A circuit that is not listed
 # here must have 0 overlaps. After rerouting a wire with via=[...], run
 #   python maintainer/tools/make_all.py --update-clearance-baseline
-month-01-avr 3
-month-01-isp 2
-month-01-pic 10
-month-02 14
-month-03 40
-month-04 14
-month-05 21
-month-06 31
-month-07-avr 46
+month-01-avr 0
+month-01-isp 0
+month-01-pic 0
+month-02 0
+month-03 0
+month-04 0
+month-05 0
+month-06 0
+month-07-avr 0

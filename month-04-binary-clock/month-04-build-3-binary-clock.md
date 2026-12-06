@@ -20,17 +20,17 @@
 ![Breadboard layout for build 3](images/month-04-build-3-breadboard.svg)
 
 <!-- placement:3 -->
-| Step | Part               | Pin(s) | Where it goes                                                                      | Notes                                                                                              |
-| ---: | ------------------ | :----: | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-|    1 | jumper wire        |  U1:8  | **15h** → **34a**                                                                  | signal RC6 (any colour)                                                                            |
-|    2 | R10 680 Ω resistor |   –    | **34d** and **34g**                                                                | either way round                                                                                   |
-|    3 | D7 red LED         |   –    | **long leg** in **34h**, **short leg** in bottom **blue** rail (−), near column 34 | the long leg (+) goes towards the resistor                                                         |
-|    4 | jumper wire        |  U1:9  | **16h** → **35a**                                                                  | signal RC7 (any colour)                                                                            |
-|    5 | R11 680 Ω resistor |   –    | **35d** and **35g**                                                                | either way round                                                                                   |
-|    6 | D8 red LED         |   –    | **long leg** in **35h**, **short leg** in bottom **blue** rail (−), near column 35 | the long leg (+) goes towards the resistor                                                         |
-|    7 | SW1 push button    |   –    | straddling the centre channel with legs in **4e, 6e, 4f, 6f**                      | only the diagonal legs (4e and 6f) are wired; keep strips 6e and 4f empty. Works either way round. |
-|    8 | jumper wire        |   –    | **4a** → top **blue** rail (−), near column 4                                      | ground (black)                                                                                     |
-|    9 | jumper wire        | U1:17  | **6g** → **11b**                                                                   | signal RA2 (any colour)                                                                            |
+| Step | Part               | Pin(s) | Where it goes                                                                      | Notes                                                                                                  |
+| ---: | ------------------ | :----: | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+|    1 | jumper wire        |  U1:8  | **15h** → **34a**                                                                  | signal RC6 (any colour)                                                                                |
+|    2 | R10 680 Ω resistor |   –    | **34d** and **34g**                                                                | either way round                                                                                       |
+|    3 | D7 red LED         |   –    | **long leg** in **34h**, **short leg** in bottom **blue** rail (−), near column 34 | the long leg (+) goes towards the resistor                                                             |
+|    4 | jumper wire        |  U1:9  | **16h** → **35a**                                                                  | signal RC7 (any colour)                                                                                |
+|    5 | R11 680 Ω resistor |   –    | **35d** and **35g**                                                                | either way round                                                                                       |
+|    6 | D8 red LED         |   –    | **long leg** in **35h**, **short leg** in bottom **blue** rail (−), near column 35 | the long leg (+) goes towards the resistor                                                             |
+|    7 | SW1 push button    |   –    | straddling the centre channel with legs in **18e, 20e, 18f, 20f**                  | only the diagonal legs (18e and 20f) are wired; keep strips 20e and 18f empty. Works either way round. |
+|    8 | jumper wire        |   –    | **18a** → top **blue** rail (−), near column 18                                    | ground (black)                                                                                         |
+|    9 | jumper wire        | U1:17  | **20g** → **11b**                                                                  | signal RA2 (any colour)                                                                                |
 <!-- /placement -->
 
 Same circuit as a connection list:

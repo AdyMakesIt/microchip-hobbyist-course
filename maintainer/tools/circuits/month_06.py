@@ -10,9 +10,9 @@ from ._helpers import _picks
 MONTH_06_BUILDS = {1: "Build 1 - Hello, SPI (the EEPROM)", 2: "Build 2 - The SRAM", 3: "Build 3 - Fast and slow memory"}
 
 
-def _unit(b, src_hole, uc, r, d, build, label):
+def _unit(b, src_hole, uc, r, d, build, label, **wire_kw):
     """An LED unit: wire from a chip pin to (uc,a); resistor across the centre channel; LED to the bottom GND rail."""
-    b.wire(src_hole, f"{uc}a", build, label)
+    b.wire(src_hole, f"{uc}a", build, label, **wire_kw)
     b.two(r, f"{uc}d", f"{uc}g", build)
     b.two(d, f"{uc}h", f"BN{uc}", build)
 
@@ -71,21 +71,42 @@ def month_06():
     b.wire("8b", "TP8", 1, "+5V"); b.wire("9b", "TN9", 1, "GND")
     b.two("R1", "8i", "BP8", 1); b.lead("J1", 1, "8j", 1, "MCLR")
     # J1 header (6 pins, pin 2 and 6 are NC when vdd=False)
-    b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "11j", 1, "PGD"); b.lead("J1", 5, "12j", 1, "PGC")
-    _unit(b, "9h", 45, "R2", "D1", 1, "RA0")
+    b.lead("J1", 3, "TN10", 1, "VSS"); b.lead("J1", 4, "11j", 1, "PGD"); b.lead("J1", 5, "12j", 1, "PGC")
+    # RA0 is a long haul from U1 to R2/D1 at the far right.  It drops to row h,
+    # runs under U1 and the memories in the gap between U3 and R3, then climbs
+    # into 45a from below.  See LAYER-B-LOG.md.
+    _unit(b, "9h", 45, "R2", "D1", 1, "RA0", via=["33h", "33a"], lane=[-9, 9, -9])
     # eight LEDs on RB8..RB15 (pins 17, 18, 21..26), to the right of the memories
+    # RB12..RB15 pass C2, so they drop into the corridor between rows b and e and
+    # each takes its own lane across to its LED column.
+    _fan = {4: dict(via=["13c"], lane=[0, -6, 0]),
+            5: dict(via=["12c"], lane=[0, 6, 0]),
+            6: dict(via=["11c"], lane=[0, 12, 0]),
+            7: dict(via=["10c"], lane=[0, 24, 0])}
     for i, ph in enumerate(("19b", "18b", "15b", "14b", "13b", "12b", "11b", "10b")):
-        _unit(b, ph, 35 + i, f"R{3+i}", f"D{2+i}", 1, f"RB{8+i}")
+        _unit(b, ph, 35 + i, f"R{3+i}", f"D{2+i}", 1, f"RB{8+i}", **_fan.get(i, {}))
     # the EEPROM (c0=24): pin 1 CS, 2 SO, 3 WP, 4 VSS | 8 VCC, 7 HOLD, 6 SCK, 5 SI
-    b.wire("24b", "TP24", 1, "+5V"); b.wire("25b", "TP25", 1, "+5V"); b.wire("26i", "BP26", 1, "+5V"); b.wire("27i", "BN27", 1, "GND")
+    # +5V reaches the top rail one column left of C3.
+    b.wire("24b", "TP24", 1, "+5V", via=["23b", "TP23"], lane=[6, -9, 6]); b.wire("25b", "TP25", 1, "+5V"); b.wire("26i", "BP26", 1, "+5V"); b.wire("27i", "BN27", 1, "GND")
     b.two("C3", "24c", "TN24", 1)
-    b.wire("18h", "24h", 1, "CS EEPROM"); b.wire("21i", "26b", 1, "SCK"); b.wire("21b", "27b", 1, "MOSI"); b.wire("20c", "25g", 1, "MISO")
+    # CS runs straight under U1 instead of sagging into SCK's riser; SCK climbs
+    # the U1/U2 gap, crosses high, then drops onto 26b; MOSI and MISO take their
+    # own lanes around C3 and U2.
+    b.wire("18h", "24h", 1, "CS EEPROM", via=["21h"], lane=[6, 6])
+    b.wire("21i", "26b", 1, "SCK", via=["22e", "26e"], lane=[9, 9, -48, 0])
+    b.wire("21b", "27b", 1, "MOSI", via=["21d", "27d"], lane=[-9, 12, 0])
+    b.wire("20c", "25g", 1, "MISO", via=["23c", "23g"], lane=[9, 6, -9])
     # the SRAM (c0=29): pin 1 CS, 2 SO, 3 SIO2, 4 VSS | 8 VCC, 7 HOLD, 6 SCK, 5 SI
-    b.wire("29b", "TP29", 2, "+5V"); b.wire("30b", "TP30", 2, "+5V"); b.wire("31i", "BP31", 2, "+5V"); b.wire("32i", "BN32", 2, "GND")
+    b.wire("29b", "TP29", 2, "+5V", via=["28b", "TP28"], lane=[6, -9, 6]); b.wire("30b", "TP30", 2, "+5V"); b.wire("31i", "BP31", 2, "+5V"); b.wire("32i", "BN32", 2, "GND")
     b.two("C4", "29c", "TN29", 2)
-    b.wire("14h", "29h", 2, "CS SRAM"); b.wire("26c", "31c", 2, "SCK"); b.wire("27c", "32c", 2, "MOSI"); b.wire("25h", "30g", 2, "MISO")
+    b.wire("14h", "29h", 2, "CS SRAM", via=["20h"], lane=[9, 9]); b.wire("26c", "31c", 2, "SCK"); b.wire("27c", "32c", 2, "MOSI"); b.wire("25h", "30g", 2, "MISO")
     # the button
-    b.switch("SW1", 4, 3); b.wire("4a", "TN4", 3, "GND"); b.wire("6g", "10h", 3, "RA1"); b.two("R11", "10i", "BP10", 3)
+    # switch moved to far right (columns 46/48) clear of the MB102 and the SPI/SRAM area
+    b.switch("SW1", 46, 3)
+    b.wire("46a", "TN46", 3, "GND")
+    # RA1 signal: from switch leg at 48g, run left on row g past all parts to 10h
+    b.wire("48g", "10h", 3, "RA1", via=["10g"], lane=[-5, -5])
+    b.two("R11", "10i", "BP10", 3)
     return c, b
 
 

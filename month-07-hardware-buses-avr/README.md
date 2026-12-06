@@ -45,7 +45,7 @@ You also need the **ATmega328P-PU** from Month 1 and the same ISP programming le
 | Resistor                                                  | 680 Ω            |       16 |           20 |
 | Ceramic capacitor                                         | 100nF            |        4 |            5 |
 | LED, 5 mm                                                 | red              |       16 |           20 |
-| Jumper wires, solid or male-to-male                       | assorted lengths |       38 |           44 |
+| Jumper wires, solid or male-to-male                       | assorted lengths |       36 |           42 |
 | Female-to-male Dupont leads (ISP programmer → breadboard) |                  |        5 |            6 |
 <!-- /bom -->
 

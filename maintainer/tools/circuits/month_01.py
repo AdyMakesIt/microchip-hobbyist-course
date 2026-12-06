@@ -52,12 +52,12 @@ def month_01_avr():
     b.lead("J1", 3, "19c", 1, "MOSI"); b.lead("J1", 5, "TN6", 1, "GND")
 
     # D1 (Build 3, PD0): col 25 (top) - LED bridges center divide like D3/D4/D5
-    b.wire("9j", "26d", 3, "PD0")
+    b.wire("9j", "26d", 3, "PD0", via=["25j", "25d"], lane=[-13, -9, -5])
     b.two("D1", "26e", "27e", 3)
     b.two("R2", "27d", "TN27", 3)
     
     # D2 (Build 3, PD1): cols 27-28 (top)
-    b.wire("10j", "31d", 3, "PD1")
+    b.wire("10j", "31d", 3, "PD1", via=["25j", "25d"], lane=[-9, 5, -13])
     b.two("D2", "31e", "32e", 3)
     b.two("R3", "32d", "TN32", 3)
     
@@ -154,7 +154,7 @@ def month_01_pic():
     b.two("D1", "29f", "29e", 1)
     b.two("R2", "29d", "TN29", 1)
     # D2 / RC1 (pin 12): the AVR's D2 unit
-    b.wire("19j", "31d", 3, "RC1")
+    b.wire("19j", "31d", 3, "RC1", via=["25j", "25d"], lane=[-9, 5, -13])
     b.two("D2", "31e", "32e", 3)
     b.two("R3", "32d", "TN32", 3)
     # D3 / RC2 (pin 13): the AVR's D3 unit
@@ -162,19 +162,19 @@ def month_01_pic():
     b.two("R4", "28d", "TN28", 3)
     b.two("D3", "28f", "28e", 3)
     # D4 / RC3 (pin 14): the AVR's D1 unit
-    b.wire("21j", "26d", 3, "RC3")
+    b.wire("21j", "26d", 3, "RC3", via=["25j", "25d"], lane=[-13, -9, -5])
     b.two("D4", "26e", "27e", 3)
     b.two("R5", "27d", "TN27", 3)
     # D5 / RC4 (pin 15): the AVR's D5 unit
-    b.wire("21c", "30j", 3, "RC4")
+    b.wire("21c", "30j", 3, "RC4", via=["33c", "33j"], lane=[9, 9, 22])
     b.two("R6", "30d", "TN30", 3)
     b.two("D5", "30f", "30e", 3)
     # D6 / RC5 (pin 16): the AVR's D6 unit (bottom strip of columns 26-27)
-    b.wire("20c", "26g", 3, "RC5")
+    b.wire("20c", "26g", 3, "RC5", via=["25c", "25g"], lane=[-9, 11, -5])
     b.two("D6", "26f", "27f", 3)
     b.two("R7", "27g", "BN27", 3)
     # D7 / RC6 (pin 17): the AVR's D7 unit (bottom strip of columns 31-32)
-    b.wire("19c", "31g", 3, "RC6")
+    b.wire("19c", "31g", 3, "RC6", via=["25c", "25a", "34a", "34g", "31g"], lane=[-13, -9, -24, 9, 9])
     b.two("D7", "31f", "32f", 3)
     b.two("R8", "32g", "BN32", 3)
     # button: same column as the AVR (legs in 22e, 24e, 22f, 24f); RA0 is a bottom-half pin, so the
@@ -253,9 +253,12 @@ def month_01_isp():
     b.wire("14j", "BP14", 1, "+5V"); b.wire("15j", "BN15", 1, "GND"); b.two("C1", "14g", "15g", 1)
     # AVCC pin 20 = 16e, GND pin 22 = 14e; C5 sits across those two strips, just above the chip
     b.wire("16b", "TP16", 1, "+5V"); b.wire("14b", "TN14", 1, "GND"); b.two("C5", "16d", "14d", 1)
-    # reset (pin 1 = 8f); C4 and its DTR lead sit clear of the MB102 at columns 6-8
-    b.two("R1", "8i", "BP8", 1); b.two("C4", "6h", "8h", 1)
-    b.lead("J2", 4, "6j", 1, "DTR")
+    # reset (pin 1 = 8f); C4 and its DTR lead sit right of the MB102 (columns 26-27),
+    # joined to the reset strip by a jumper along the free corridor under the bottom rail
+    b.two("R1", "8i", "BP8", 1); b.two("C4", "26h", "27h", 1)
+    b.lead("J2", 4, "26j", 1, "DTR")
+    b.wire("27i", "8g", 1, "RESET", lane=0,
+           via=[("27i", 6, 86), ("8h", 12, 104), ("8h", 12, -18)])
     b.lead("J2", 2, "9h", 1, "TXD")        # pin 2 = 9f
     b.lead("J2", 3, "10h", 1, "RXD")       # pin 3 = 10f
     b.lead("J2", 1, "BN8", 1, "GND")
@@ -264,11 +267,11 @@ def month_01_isp():
     # USBasp leads (removed after build 1): MISO 18e, SCK 17e, MOSI 19e, RESET 8f
     b.lead("J3", 1, "18c", 1, "MISO", until=1); b.lead("J3", 3, "17c", 1, "SCK", until=1)
     b.lead("J3", 4, "19c", 1, "MOSI", until=1); b.lead("J3", 5, "8j", 1, "RESET", until=1)
-    b.lead("J3", 6, "TN6", 1, "GND", until=1)
+    b.lead("J3", 6, "TN10", 1, "GND", until=1)
     # LED units: D9 pin 15 = 21e, D8 pin 14 = 21f, D7 pin 13 = 20f
     b.wire("21b", "22a", 1, "D9"); b.two("R2", "22d", "22g", 1); b.two("D1", "22h", "BN22", 1)
     b.wire("21h", "23a", 2, "D8"); b.two("R5", "23d", "23g", 2); b.two("D2", "23h", "BN23", 2)
-    b.wire("20h", "24a", 2, "D7"); b.two("R6", "24d", "24g", 2); b.two("D3", "24h", "BN24", 2)
+    b.wire("20h", "24a", 2, "D7", via=["25h", "25a"], lane=[-10, 9, -10]); b.two("R6", "24d", "24g", 2); b.two("D3", "24h", "BN24", 2)
     # build 3: the target
     b.ic("U2", 30, 3)
     b.two("R3", "30i", "BP30", 3); b.wire("20c", "30g", 3, "D10 reset")   # U1 pin 16 = 20e

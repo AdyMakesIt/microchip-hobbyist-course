@@ -183,6 +183,9 @@ class Board:
         self.items.append(dict(kind=kind, ref=ref, a=parse_hole(a), b=parse_hole(b), build=build, **kw))
 
     def wire(self, a, b, build, label="", until=99, **kw):
+        """A jumper. `via=["25j", "25d"]` routes it through those holes instead of
+        drawing the default Bezier; `lane=[...]` sets the offset of each run (see
+        BBDraw.wire_route)."""
         self.items.append(dict(kind="wire", a=parse_hole(a), b=parse_hole(b), build=build, label=label, until=until, **kw))
 
     def pot(self, ref, a, w, b, build):
@@ -201,6 +204,11 @@ class Board:
 
     def mb102(self, build=1, col=1, voltage="5 V", top_voltage=None, bottom_voltage=None, until=99):
         """MB102 breadboard power supply plugged onto the left end of the power rails.
+
+        The real board has two sets of pins, 0.4 in (4 columns) apart, so it can
+        reach the rails on breadboards of either length. Both sets are the same
+        two rails, so the second set is a visual/mechanical detail: electrically
+        it is a no-op (the rails are single nodes).
         Set `voltage` for both rails, or override `top_voltage` / `bottom_voltage` ('5 V', '3.3 V', or 'OFF').
         """
         v_top = top_voltage or voltage
@@ -209,6 +217,7 @@ class Board:
             dict(
                 kind="mb102",
                 col=col,
+                col2=col + 4,
                 voltage=voltage,
                 top_voltage=v_top,
                 bottom_voltage=v_bot,
@@ -284,16 +293,19 @@ class Board:
                     u(("pin", it["ref"], "1"), hole_node((col + 2, "f")))
             elif k == "mb102":
                 col = it["col"]
+                col2 = it.get("col2", col + 4)
                 rail_pairs = [
                     ("TP", "TN", it.get("top_voltage", it.get("voltage", "5 V"))),
                     ("BP", "BN", it.get("bottom_voltage", it.get("voltage", "5 V"))),
                 ]
-                for r_plus, r_gnd, v_str in rail_pairs:
-                    u(("net", "GND"), hole_node((col, r_gnd)))
-                    if v_str == "3.3 V":
-                        u(("net", "+3.3V"), hole_node((col, r_plus)))
-                    elif v_str != "OFF":
-                        u(("net", "+5V"), hole_node((col, r_plus)))
+                # both pin sets land on the same rails
+                for c in (col, col2):
+                    for r_plus, r_gnd, v_str in rail_pairs:
+                        u(("net", "GND"), hole_node((c, r_gnd)))
+                        if v_str == "3.3 V":
+                            u(("net", "+3.3V"), hole_node((c, r_plus)))
+                        elif v_str != "OFF":
+                            u(("net", "+5V"), hole_node((c, r_plus)))
             elif k == "battery":
                 u(("net", "+5V"), hole_node(it["a"]))
                 u(("net", "GND"), hole_node(it["b"]))        # the supply feeds the LEFT end of the top rails
@@ -404,7 +416,7 @@ class BBDraw:
             elif it["kind"] == "SW":
                 cols += [it["col"], it["col"] + 2]
             elif it["kind"] == "mb102":
-                cols += [it["col"], it["col"] + 2]
+                cols += [it["col"], it.get("col2", it["col"] + 4)]
             else:
                 for k in ("a", "b", "w"):
                     if k in it:
@@ -415,69 +427,133 @@ class BBDraw:
             if it["kind"] == "ic":
                 ic = board.c.ics[it["ref"]]; allcols += [it["col"], it["col"] + ic.npins // 2 - 1]
             elif it["kind"] == "SW": allcols += [it["col"], it["col"] + 2]
-            elif it["kind"] == "mb102": allcols += [it["col"], it["col"] + 2]
+            elif it["kind"] == "mb102": allcols += [it["col"], it.get("col2", it["col"] + 4)]
             else:
                 for k in ("a", "b", "w"):
                     if k in it: allcols.append(it[k][0])
         self.cmin = cmin if cmin is not None else max(1, min(allcols) - 3)
         self.cmax = cmax if cmax is not None else min(63, max(allcols) + 3)
     
+    def mb102_rect(self, it):
+        """The module's PCB outline: (left, top, right, bottom) in SVG units."""
+        x1, ytp = self.xy((it["col"], "TP"))
+        x2 = self.xy((it.get("col2", it["col"] + 4), "TP"))[0]
+        _, ybp = self.xy((it["col"], "BP"))
+        return (x1 - 78, ytp - 10, x2 + 44, ybp + 10)
+
     def draw_mb102(self, it, new):
+        """The MB102 as it looks on the real board: black PCB with chamfered left
+        corners, two 5V/OFF/3.3V jumpers, + and - rail pads at both pin columns,
+        the 3.3V/GND/5V auxiliary header, DC-in jack, USB socket, regulators,
+        trimpot, power switch, LED and the MB102 name.
+
+        Drawn BELOW the wires and parts (see render's order): the module is the
+        background board here, so a wire that has to cross it stays visible.
+        """
         col = it["col"]
+        col2 = it.get("col2", col + 4)
         v_top = it.get("top_voltage", it.get("voltage", "5 V"))
         v_bot = it.get("bottom_voltage", it.get("voltage", "5 V"))
-        x_pin, y_tp = self.xy((col, "TP"))
-        _, y_bp = self.xy((col, "BP"))
-        x_right = x_pin + 2 * P + 8
-        x_left = x_pin - 116
-        y_top = y_tp - 10
-        y_bot = y_bp + 10
-        h = y_bot - y_top
-        mid_y = (y_top + y_bot) / 2
+        x1, ytp = self.xy((col, "TP"))
+        x2 = self.xy((col2, "TP"))[0]
+        _, ytn = self.xy((col, "TN"))
+        _, ybn = self.xy((col, "BN"))
+        _, ybp = self.xy((col, "BP"))
+        L, T, R, B = self.mb102_rect(it)
+        ch = 24
         s = []
         if new:
-            s.append(
-                f'<rect x="{x_left-6}" y="{y_top-6}" width="{x_right-x_left+12}" '
-                f'height="{h+12}" rx="8" fill="#ffe34d" opacity=".6"/>'
-            )
-        # Main black PCB on the left end of the rails
+            s.append(f'<rect x="{L-6}" y="{T-6}" width="{R-L+12}" height="{B-T+12}" rx="8" fill="#ffe34d" opacity=".6"/>')
+        # black PCB with the two big chamfers on the left edge (as in the photo)
         s.append(
-            f'<rect x="{x_left}" y="{y_top}" width="{x_right-x_left}" height="{h}" '
-            f'rx="4" fill="#1e2229" stroke="#000" stroke-width="1.5"/>'
+            f'<path d="M {L+ch} {T} L {R} {T} L {R} {B} L {L+ch} {B} '
+            f'L {L} {B-ch} L {L} {T+ch} Z" fill="#1e2229" stroke="#000" stroke-width="1.5"/>'
         )
-        # DC barrel jack (top-left) & USB-A socket (bottom-left)
-        s.append(f'<rect x="{x_left-10}" y="{y_top+14}" width="34" height="28" rx="2" fill="#2b2b2b" stroke="#000"/>')
-        s.append(f'<text x="{x_left+7}" y="{y_top+31}" font-size="8" fill="#ccc" text-anchor="middle">7–12V</text>')
-        s.append(f'<rect x="{x_left-8}" y="{y_bot-44}" width="32" height="30" rx="2" fill="#cfd4dc" stroke="#555"/>')
-        s.append(f'<text x="{x_left+8}" y="{y_bot-26}" font-size="8" fill="#222" text-anchor="middle">USB</text>')
-        # White power switch & green LED
-        s.append(f'<rect x="{x_left+42}" y="{mid_y-12}" width="18" height="24" rx="3" fill="#f2f2f2" stroke="#555"/>')
-        s.append(f'<circle cx="{x_left+74}" cy="{mid_y}" r="4.5" fill="#2ecc71" stroke="#145a32"/>')
 
-        # Top and bottom jumper headers (left = 5V, right = 3.3V)
-        for ry, v_rail in ((y_top + 18, v_top), (y_bot - 18, v_bot)):
-            hx = x_right - 46
-            s.append(f'<rect x="{hx}" y="{ry-7}" width="36" height="14" rx="2" fill="#333" stroke="#666"/>')
-            if v_rail == "5 V":
-                s.append(f'<rect x="{hx+2}" y="{ry-5}" width="16" height="10" rx="1" fill="#f1c40f"/>')
-            elif v_rail == "3.3 V":
-                s.append(f'<rect x="{hx+18}" y="{ry-5}" width="16" height="10" rx="1" fill="#f1c40f"/>')
-            s.append(f'<text x="{hx+18}" y="{ry-10}" font-size="7.5" fill="#ffe34d" text-anchor="middle">{esc(v_rail)}</text>')
+        # DC barrel jack (top-left) and USB-A socket (bottom-left), off the breadboard
+        s.append(f'<rect x="{L+12}" y="{T+16}" width="44" height="40" rx="2" fill="#2b2b2b" stroke="#000"/>')
+        s.append(f'<rect x="{L+17}" y="{T+23}" width="34" height="14" rx="1" fill="#0d0d0d" stroke="#555"/>')
+        s.append(f'<text x="{L+34}" y="{T+13}" font-size="7.5" fill="#ddd" text-anchor="middle">DC-in</text>')
+        s.append(f'<rect x="{L+10}" y="{B-66}" width="52" height="46" rx="3" fill="#cfd4dc" stroke="#555"/>')
+        s.append(f'<text x="{L+36}" y="{B-38}" font-size="8" fill="#222" text-anchor="middle">USB</text>')
 
-        # Title rotated 90 degrees, centered vertically on the right-hand side of the MB102
-        tx = x_right - 22
+        # rail pads: two sets of + and - pins, at columns col and col+4
+        def pad(px, py, sym, side):
+            s.append(f'<circle cx="{px}" cy="{py}" r="5.6" fill="#2b2b2b" stroke="#d9b779" stroke-width="2.4"/>')
+            s.append(f'<circle cx="{px}" cy="{py}" r="1.9" fill="#111"/>')
+            tx = px - 11 if side < 0 else px + 11
+            s.append(f'<text x="{tx}" y="{py+3}" font-size="8" font-weight="bold" fill="#ffe34d" text-anchor="middle">{sym}</text>')
+
+        for c, side in ((x1, -1), (x2, 1)):
+            pad(c, ytp, "+", side); pad(c, ytn, "−", side)
+            pad(c, ybp, "+", side); pad(c, ybn, "−", side)
+        s.append(f'<text x="{x1}" y="{ytn+14}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
+        s.append(f'<text x="{x2}" y="{ytn+14}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
+        s.append(f'<text x="{x1}" y="{ybp-30}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
+        s.append(f'<text x="{x2}" y="{ybp-30}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
+
+        # the two 5V / OFF / 3.3V selector jumpers, one per rail
+        def jumper(y0, v):
+            s.append(f'<rect x="{x1+16}" y="{y0}" width="24" height="74" rx="3" fill="#e8b90c" stroke="#a8860a"/>')
+            pos = {"5 V": 0, "OFF": 1, "3.3 V": 2}.get(v, 0)
+            for i in range(3):
+                py = y0 + 12 + i * 24
+                s.append(f'<rect x="{x1+22}" y="{py-6}" width="12" height="12" rx="1" fill="#f1c40f" stroke="#8a6d00"/>')
+            py = y0 + 12 + pos * 24
+            s.append(f'<rect x="{x1+18}" y="{py-9}" width="20" height="18" rx="2" fill="#c98a00" stroke="#5a3d00"/>')
+            s.append(f'<line x1="{x1+20}" y1="{py}" x2="{x1+36}" y2="{py}" stroke="#f7e7a0" stroke-width="1.5"/>')
+            s.append(f'<text transform="translate({x1+46},{y0+2}) rotate(90)" font-size="7.5" fill="#ffe34d">5V OFF 3.3</text>')
+
+        jumper(T + 4, v_top)
+        jumper(B - 88, v_bot)
+
+        # 3.3V / GND / 5V auxiliary header (2 rows of 4 pins: 2 for 3.3V, 2 for 5V, 4 for GND)
+        ax, ay = x1 + 2, T + 86
+        s.append(f'<rect x="{ax}" y="{ay}" width="54" height="28" rx="2" fill="#e8b90c" stroke="#a8860a"/>')
+        for r in range(2):
+            for c in range(4):
+                s.append(f'<rect x="{ax+4+c*12}" y="{ay+7+r*13}" width="8" height="8" fill="#f1c40f" stroke="#8a6d00"/>')
+        s.append(f'<text x="{ax+10}" y="{ay-3}" font-size="6.5" fill="#ffe34d" text-anchor="middle">3.3V</text>')
+        s.append(f'<text x="{ax+34}" y="{ay-3}" font-size="6.5" fill="#ffe34d" text-anchor="middle">5V</text>')
+        s.append(f'<text x="{ax+22}" y="{ay+37}" font-size="6.5" fill="#ffe34d" text-anchor="middle">GND</text>')
+
+        # the two regulators and their SMD capacitors frame
+        s.append(f'<rect x="{x1-8}" y="{T+124}" width="8" height="62" fill="none" stroke="#fff" stroke-width="1"/>')
+        for k in range(3):
+            s.append(f'<rect x="{x1-7}" y="{T+128+k*19}" width="6" height="12" fill="#cfd4dc" stroke="#555"/>')
+            s.append(f'<line x1="{x1-7}" y1="{T+131+k*19}" x2="{x1-1}" y2="{T+131+k*19}" stroke="#a8860a" stroke-width="1.5"/>')
+            s.append(f'<line x1="{x1-7}" y1="{T+137+k*19}" x2="{x1-1}" y2="{T+137+k*19}" stroke="#a8860a" stroke-width="1.5"/>')
+
+        for i in range(2):
+            ry = T + 128 + i * 36
+            s.append(f'<rect x="{x1+2}" y="{ry}" width="34" height="26" rx="2" fill="#2b2b2b" stroke="#000"/>')
+            s.append(f'<rect x="{x1+36}" y="{ry+6}" width="6" height="14" fill="#9aa0a6" stroke="#555"/>')
+            for k in range(3):
+                s.append(f'<line x1="{x1+2}" y1="{ry+6+k*7}" x2="{x1-4}" y2="{ry+6+k*7}" stroke="#9aa0a6" stroke-width="2"/>')
+
+        # trimpot ("10", 4.2V) and the green power LED
+        px, py = x1 + 61, T + 86
+        s.append(f'<circle cx="{px}" cy="{py}" r="12" fill="#1e2229" stroke="#888" stroke-width="1.5"/>')
+        s.append(f'<circle cx="{px}" cy="{py}" r="8" fill="#cfd4dc" stroke="#555"/>')
+        s.append(f'<text transform="translate({px},{py}) rotate(90)" font-size="6.5" fill="#333" text-anchor="middle">10</text>')
+        s.append(f'<rect x="{px+14}" y="{py+2}" width="24" height="10" rx="1" fill="#111" stroke="#888"/>')
+        s.append(f'<text x="{px+26}" y="{py+9}" font-size="5.5" fill="#ddd" text-anchor="middle">4.2V</text>')
+        s.append(f'<circle cx="{R-11}" cy="{T+116}" r="6" fill="#2ecc71" stroke="#145a32"/>')
+        s.append(f'<circle cx="{R-13}" cy="{T+114}" r="1.8" fill="#a8f0c0"/>')
+
+        # the white power switch
+        s.append(f'<rect x="{x1+72}" y="{T+102}" width="26" height="22" rx="3" fill="#f2f2f2" stroke="#555"/>')
+        s.append(f'<rect x="{x1+78}" y="{T+108}" width="14" height="10" rx="1" fill="#cfd4dc" stroke="#888"/>')
+
+        # name and selected voltage, rotated down the right-hand side
+        tx, ty = R - 9, B - 116
         v_summary = v_top if v_top == v_bot else f"{v_top} / {v_bot}"
         s.append(
-            f'<g transform="translate({tx},{mid_y}) rotate(90)">'
-            f'<text x="0" y="-4" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">MB102</text>'
-            f'<text x="0" y="9" font-size="8.5" fill="#ffe34d" text-anchor="middle">{esc(v_summary)}</text>'
+            f'<g transform="translate({tx},{ty}) rotate(90)">'
+            f'<text x="0" y="0" font-size="11" font-weight="bold" fill="#fff">MB102</text>'
+            f'<text x="0" y="13" font-size="8" fill="#ffe34d">{esc(v_summary)}</text>'
             f'</g>'
         )
-
-        # Header pins plugging into TP, TN, BN, BP
-        for rname in ("TP", "TN", "BN", "BP"):
-            px, py = self.xy((col, rname))
-            s.append(f'<circle cx="{px}" cy="{py}" r="3.2" fill="#f1c40f" stroke="#000" stroke-width=".8"/>')
         return "\n".join(s)
 
     def draw_battery(self, it, new):
@@ -584,11 +660,14 @@ class BBDraw:
                 x = self.xy((col, "a"))[0]
                 o.append(f'<text x="{x}" y="{self.Y0+2.05*P}" font-size="9" fill="#7a725f" text-anchor="middle">{col}</text>')
                 o.append(f'<text x="{x}" y="{self.Y0+15.15*P}" font-size="9" fill="#7a725f" text-anchor="middle">{col}</text>')
-        # items (draw order: IC body, wires, small parts, off-board leads)
-        order = {"ic": 0, "wire": 1, "R": 2, "C": 2, "LED": 2, "PIEZO": 2, "XTAL": 2, "POT": 2, "SW": 2, "lead": 3, "mb102": 3, "battery": 3}
-        wi = 0
+        # programmer panels sit UNDER the leads (so a lead visibly starts at its pin)
+        # and the leads sit UNDER the module, which hides the part of the cable that
+        # would otherwise scribble across the MB102's face.
         self.labels = []
-        self.lead_idx = 0
+        self.panels = self.lead_panels()
+        # items (draw order: module PCB, IC body, wires, small parts, off-board leads)
+        order = {"mb102": -0.5, "ic": 0, "wire": 1, "R": 2, "C": 2, "LED": 2, "PIEZO": 2, "XTAL": 2, "POT": 2, "SW": 2, "lead": -1, "battery": 3}
+        wi = 0
         for it in sorted([i for i in b.items if i["build"] <= upto <= i.get("until", 99)], key=lambda i: order[i["kind"]]):
             new = it["build"] == upto
             k = it["kind"]
@@ -600,6 +679,10 @@ class BBDraw:
             elif k == "lead": o.append(self.draw_lead(it, new))
             elif k == "mb102": o.append(self.draw_mb102(it, new))
             elif k == "battery": o.append(self.draw_battery(it, new))
+        # the programmer panels go last: the leads are clipped by them, so each
+        # cable reads as leaving the header rather than scribbling over its pads
+        for ref, box in self.panels.items():
+            o.append(self.draw_panel(ref, box))
         o.extend(self.labels)
         o.append("</svg>")
         return "\n".join(o)
@@ -725,6 +808,9 @@ class BBDraw:
 
     def wire_points(self, it, idx, n=60):
         """The curve as sampled points, for the clearance check."""
+        route = self.wire_route(it)
+        if route:
+            return self._rounded_points(route)
         p0, c1, c2, p3 = self.wire_ctrl(it, idx)
         pts = []
         for i in range(n + 1):
@@ -733,6 +819,176 @@ class BBDraw:
             pts.append((u*u*u*p0[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p3[0],
                         u*u*u*p0[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p3[1]))
         return pts
+
+    # ---- Layer B: routed wires (via waypoints) -------------------------------
+    LANE = 6.0   # px a lane runs beside the hole row/column it follows
+
+    def _bodies(self):
+        out = []
+        for it in self.b.items:
+            if it["build"] <= self.upto <= it.get("until", 99):
+                s = self._shape(it)
+                if s:
+                    out.append(s[2])
+        return out
+
+    @staticmethod
+    def _dist_to(pt, g):
+        x, y = pt
+        if g[0] == "rect":
+            _, x0, y0, x1, y1 = g
+            return math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
+        if g[0] == "circle":
+            _, cx, cy, r = g
+            return math.hypot(x - cx, y - cy) - r
+        if g[0] == "capsule":
+            _, cx, cy, half, r, ang = g
+            ca, sa = math.cos(-ang), math.sin(-ang)
+            dx, dy = x - cx, y - cy
+            lx, ly = dx * ca - dy * sa, dx * sa + dy * ca
+            lx = max(-half, min(half, lx))
+            return math.hypot(lx, ly) - r
+        return 1e9
+
+    def _lane_score(self, p, q, bodies):
+        n = max(2, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 8))
+        best = 1e9
+        for i in range(n + 1):
+            t = i / n
+            pt = (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+            for g in bodies:
+                best = min(best, self._dist_to(pt, g))
+        return best
+
+    def _via_point(self, v):
+        """A `via` entry as a board point: "23b", or ("23b", dx, dy) for a lane point."""
+        if isinstance(v, (tuple, list)):
+            hole, dx, dy = v
+            x, y = self.xy(parse_hole(hole))
+            return (x + dx, y + dy)
+        return self.xy(parse_hole(v))
+
+    def wire_route(self, it):
+        """Orthogonal path through the wire's `via` holes: [(x, y), ...] or None.
+
+        `via=["25j", "25d"]` means "run along row j, turn at column 25, run along
+        row d": each leg is drawn as a straight run beside its hole row/column,
+        `lane` px off. Corners are rounded when drawn, so a route reads like a
+        jumper laid by hand.
+
+        `lane` may be:
+          None                      pick the side (+/-LANE) with most clearance
+          a number                  same offset on every run
+          (horizontal, vertical)    one offset per direction, all runs
+          [o1, o2, ...]             one offset per run, in order (len == runs)
+        The per-run form is what the Month-1 routes use, because a long run and
+        its short final approach usually want different offsets.
+
+        A `via` entry is normally a hole name.  It may also be ("23b", dx, dy),
+        the point dx/dy pixels from that hole, which lets a route turn in the
+        lane beside a hole row instead of passing through another net's hole.
+        """
+        via = it.get("via") or []
+        if not via:
+            return None
+        raw = [self.xy(it["a"])] + [self._via_point(v) for v in via] + [self.xy(it["b"])]
+        # drop repeats, and turn a diagonal leg into one horizontal + one vertical run
+        pts = [raw[0]]
+        for p in raw[1:]:
+            q = pts[-1]
+            if abs(p[0] - q[0]) < .5 and abs(p[1] - q[1]) < .5:
+                continue
+            if abs(p[0] - q[0]) > .5 and abs(p[1] - q[1]) > .5:
+                pts.append((p[0], q[1]))
+            pts.append(p)
+        if len(pts) < 3:
+            return None
+        lane = it.get("lane")
+        segs = list(zip(pts, pts[1:]))
+        if lane is None:
+            offs = [None] * len(segs)
+        elif isinstance(lane, (tuple, list)) and len(lane) == len(segs):
+            offs = list(lane)          # one offset per run, in order
+        elif isinstance(lane, (tuple, list)):
+            oh, ov = lane             # (horizontal, vertical) for every run
+            offs = [oh if abs(b[1] - a[1]) < .5 else ov for a, b in segs]
+        else:
+            offs = [lane] * len(segs)
+        bodies = self._bodies()
+        lines = []
+        for (a, b), off in zip(segs, offs):
+            horiz = abs(b[1] - a[1]) < .5
+            if off is None:
+                best = None
+                for cand in (self.LANE, -self.LANE):
+                    c = a[1] + cand if horiz else a[0] + cand
+                    p, q = ((a[0], c), (b[0], c)) if horiz else ((c, a[1]), (c, b[1]))
+                    sc = self._lane_score(p, q, bodies)
+                    if best is None or sc > best[0] + .01:
+                        best = (sc, ("h", c) if horiz else ("v", c))
+                lines.append(best[1])
+            else:
+                lines.append(("h", a[1] + off) if horiz else ("v", a[0] + off))
+        out = [pts[0]]
+        k0, c0 = lines[0]
+        out.append((pts[0][0], c0) if k0 == "h" else (c0, pts[0][1]))
+        for (k1, c1), (k2, c2) in zip(lines, lines[1:]):
+            if k1 == "h" and k2 == "v":
+                out.append((c2, c1))
+            elif k1 == "v" and k2 == "h":
+                out.append((c1, c2))
+        kn, cn = lines[-1]
+        out.append((pts[-1][0], cn) if kn == "h" else (cn, pts[-1][1]))
+        out.append(pts[-1])
+        clean = [out[0]]
+        for p in out[1:]:
+            if abs(p[0] - clean[-1][0]) > .01 or abs(p[1] - clean[-1][1]) > .01:
+                clean.append(p)
+        return clean
+
+    @staticmethod
+    def _rounded_points(pts, r=7.0, step=4.0):
+        """The routed path as dense points (corners rounded), for clearance()."""
+        out = [pts[0]]
+        prev = pts[0]
+        for i in range(1, len(pts) - 1):
+            p, c, n = pts[i - 1], pts[i], pts[i + 1]
+            d1 = math.hypot(c[0] - p[0], c[1] - p[1]) or 1
+            d2 = math.hypot(n[0] - c[0], n[1] - c[1]) or 1
+            rr = min(r, d1 / 2, d2 / 2)
+            a = (c[0] + (p[0] - c[0]) * rr / d1, c[1] + (p[1] - c[1]) * rr / d1)
+            b = (c[0] + (n[0] - c[0]) * rr / d2, c[1] + (n[1] - c[1]) * rr / d2)
+            k = max(1, int(math.hypot(a[0] - prev[0], a[1] - prev[1]) / step))
+            for j in range(1, k + 1):
+                t = j / k
+                out.append((prev[0] + (a[0] - prev[0]) * t, prev[1] + (a[1] - prev[1]) * t))
+            for j in range(1, 5):
+                t = j / 4
+                u = 1 - t
+                out.append((u * u * a[0] + 2 * u * t * c[0] + t * t * b[0],
+                            u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]))
+            prev = b
+        k = max(1, int(math.hypot(pts[-1][0] - prev[0], pts[-1][1] - prev[1]) / step))
+        for j in range(1, k + 1):
+            t = j / k
+            out.append((prev[0] + (pts[-1][0] - prev[0]) * t,
+                        prev[1] + (pts[-1][1] - prev[1]) * t))
+        return out
+
+    @staticmethod
+    def _rounded_d(pts, r=7.0):
+        """SVG path for the routed wire: straight runs with rounded corners."""
+        d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"
+        for i in range(1, len(pts) - 1):
+            p, c, n = pts[i - 1], pts[i], pts[i + 1]
+            d1 = math.hypot(c[0] - p[0], c[1] - p[1]) or 1
+            d2 = math.hypot(n[0] - c[0], n[1] - c[1]) or 1
+            rr = min(r, d1 / 2, d2 / 2)
+            ax, ay = c[0] + (p[0] - c[0]) * rr / d1, c[1] + (p[1] - c[1]) * rr / d1
+            bx, by = c[0] + (n[0] - c[0]) * rr / d2, c[1] + (n[1] - c[1]) * rr / d2
+            d += f" L {ax:.1f} {ay:.1f} Q {c[0]:.1f} {c[1]:.1f} {bx:.1f} {by:.1f}"
+        d += f" L {pts[-1][0]:.1f} {pts[-1][1]:.1f}"
+        return d
 
     # ---- clearance: a wire must not be drawn over a part ---------------------
     def _shape(self, it):
@@ -762,8 +1018,10 @@ class BBDraw:
             x0, y0 = self.xy((it["col"], "e")); x1, y1 = self.xy((it["col"] + 2, "f"))
             return it["ref"], "switch", ("rect", x0 - 6, y0 - 5, x1 + 6, y1 + 5)
         if k == "mb102":
-            x, ytp = self.xy((it["col"], "TP")); _, ybp = self.xy((it["col"], "BP"))
-            return "MB102", "power module", ("rect", x - 122, ytp - 10, x + 2 * P + 8, ybp + 10)
+            # The module is drawn UNDER the wires and parts (render's order), so a
+            # wire over it is visible: it is background, not a body a wire hides.
+            # Its own pads sit on the rail holes, where a wire may legally end.
+            return None
         return None
 
     @staticmethod
@@ -809,72 +1067,197 @@ class BBDraw:
         return bad
 
     def draw_wire(self, it, new, idx):
-        (xa, ya), (xb, yb) = self.xy(it["a"]), self.xy(it["b"])
         col = wire_color(it.get("label", ""))
-        p0, (cx1, cy1), (cx2, cy2), p3 = self.wire_ctrl(it, idx)
-        xa, ya = p0; xb, yb = p3
-        d = f"M {xa:.1f} {ya:.1f} C {cx1:.1f} {cy1:.1f}, {cx2:.1f} {cy2:.1f}, {xb:.1f} {yb:.1f}"
+        route = self.wire_route(it)
         s = []
+        if route:
+            d = self._rounded_d(route)
+            xa, ya = route[0]
+            xb, yb = route[-1]
+        else:
+            (xa, ya), (xb, yb) = self.xy(it["a"]), self.xy(it["b"])
+            p0, (cx1, cy1), (cx2, cy2), p3 = self.wire_ctrl(it, idx)
+            xa, ya = p0; xb, yb = p3
+            d = f"M {xa:.1f} {ya:.1f} C {cx1:.1f} {cy1:.1f}, {cx2:.1f} {cy2:.1f}, {xb:.1f} {yb:.1f}"
         if new: s.append(f'<path d="{d}" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>')
-        s.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3.2" stroke-linecap="round"/>')
+        s.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
         s.append(f'<circle cx="{xa}" cy="{ya}" r="3" fill="{col}" stroke="#fff" stroke-width=".8"/><circle cx="{xb}" cy="{yb}" r="3" fill="{col}" stroke="#fff" stroke-width=".8"/>')
         lab = it.get("label", "")
         if lab and lab not in ("+5V", "GND"):
-            ends = sorted([(ya, xa, it["a"]), (yb, xb, it["b"])])
-            ty0, tx0, hole = ends[0]
-            if hole[1] in ROWS_TOP:
-                self.labels.append(f'<text transform="translate({tx0:.1f},{ty0-8:.1f}) rotate(-90)" font-size="8.5" font-weight="bold" fill="{col}" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
+            if route:
+                # on the longest horizontal run, so the label never sits on a pin
+                runs = [(abs(route[i + 1][0] - route[i][0]), i) for i in range(len(route) - 1)
+                        if abs(route[i + 1][1] - route[i][1]) < .5]
+                if runs:
+                    _, i = max(runs)
+                    tx = (route[i][0] + route[i + 1][0]) / 2
+                    ty = route[i][1]
+                else:
+                    tx, ty = route[len(route) // 2]
+                self.labels.append(f'<text x="{tx:.1f}" y="{ty-6:.1f}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
             else:
-                tx, ty = (cx1 + cx2) / 2, (cy1 + cy2) / 2 * 0.75 + (ya + yb) / 2 * 0.25
-                self.labels.append(f'<text x="{tx:.1f}" y="{ty-3:.1f}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
+                ends = sorted([(ya, xa, it["a"]), (yb, xb, it["b"])])
+                ty0, tx0, hole = ends[0]
+                if hole[1] in ROWS_TOP:
+                    self.labels.append(f'<text transform="translate({tx0:.1f},{ty0-8:.1f}) rotate(-90)" font-size="8.5" font-weight="bold" fill="{col}" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
+                else:
+                    tx, ty = (cx1 + cx2) / 2, (cy1 + cy2) / 2 * 0.75 + (ya + yb) / 2 * 0.25
+                    self.labels.append(f'<text x="{tx:.1f}" y="{ty-3:.1f}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
+        return "\n".join(s)
+
+    LEAD_COLS = ("#7a3fb0", "#0077b6", "#2a9d8f", "#d97706", "#c026d3", "#475569")
+
+    def _connector_style(self, ref):
+        """Determine the header style for a connector based on its part name."""
+        ic = self.b.c.ics[ref]
+        part = ic.part.lower()
+        if "pickit" in part or "icsp" in part:
+            # PICkit 3: 1x6 vertical header, pin 1 (MCLR) at top
+            return "pickit3"
+        elif "usbasp" in part or "isp" in part:
+            # USBasp / Arduino ICSP: 2x3 header, pin 1 top-left
+            return "icsp2x3"
+        elif "usb-serial" in part or "serial" in part:
+            # USB-serial adapter: 1x4 vertical
+            return "usbserial"
+        # default: 2x3 for 6 pins, 1xN otherwise
+        n = len(ic.pins)
+        return "icsp2x3" if n == 6 else "pickit3"
+
+    def _header_geometry(self, box, style):
+        """Return (pins, cols, rows, pin_coords) for a header style.
+        pin_coords[p] = (x, y) for pin number p (1-indexed).
+        """
+        x, y, w, h = box
+        pin_r = 4.5
+        pin_gap = 18.0
+        if style == "pickit3":
+            # 1 column, 6 rows
+            cols, rows = 1, 6
+            hx = x + 88
+            hy = y + 8
+            coords = {}
+            for p in range(1, 7):
+                coords[p] = (hx + 9, hy + 9 + (p - 1) * pin_gap)
+            header_rect = (hx, hy, 18, rows * pin_gap + 6)
+        elif style == "icsp2x3":
+            # 2 columns, 3 rows - Arduino ICSP pinout
+            # Pin 1: MISO (top-left), Pin 2: VCC (top-right)
+            # Pin 3: SCK (middle-left), Pin 4: MOSI (middle-right)
+            # Pin 5: RESET (bottom-left), Pin 6: GND (bottom-right)
+            cols, rows = 2, 3
+            hx = x + 82
+            hy = y + 8
+            coords = {}
+            for p in range(1, 7):
+                # Arduino UNO ICSP: 1 top-left, 2 top-right, 3 mid-left,
+                # 4 mid-right, 5 bottom-left, 6 bottom-right
+                col = (p - 1) % 2
+                row = (p - 1) // 2
+                coords[p] = (hx + 9 + col * pin_gap, hy + 9 + row * pin_gap)
+            header_rect = (hx, hy, cols * pin_gap + 4, rows * pin_gap + 6)
+        else:  # usbserial or default
+            # 1 column, 4 rows
+            cols, rows = 1, 4
+            hx = x + 88
+            hy = y + 8
+            coords = {}
+            for p in range(1, 5):
+                coords[p] = (hx + 9, hy + 9 + (p - 1) * pin_gap)
+            header_rect = (hx, hy, 18, rows * pin_gap + 6)
+        pins = max(coords.keys())
+        return pins, cols, rows, coords, header_rect
+
+    def lead_panels(self):
+        """One panel per programmer with active leads. Returns {ref: (x, y, w, h)}."""
+        refs = []
+        for it in self.b.items:
+            if (it["kind"] == "lead" and it["build"] <= self.upto <= it.get("until", 99)
+                    and it["conn"] not in refs):
+                refs.append(it["conn"])
+        # panel height depends on header style
+        panel_h = {}
+        for r in refs:
+            style = self._connector_style(r)
+            pins, _, rows, _, hdr = self._header_geometry((0, 0, 0, 0), style)
+            panel_h[r] = hdr[3] + 24  # header height + margins for legend
+        gap = 12.0
+        total = sum(panel_h.values()) + max(0, len(refs) - 1) * gap
+        y = self.Y0 + 8.5 * P - total / 2
+        out = {}
+        for r in refs:
+            out[r] = (8.0, y, 180.0, panel_h[r])
+            y += panel_h[r] + gap
+        return out
+
+    def draw_panel(self, ref, box):
+        ic = self.b.c.ics[ref]
+        style = self._connector_style(ref)
+        pins, cols, rows, pin_coords, hdr = self._header_geometry(box, style)
+        hx, hy, hw, hh = hdr
+        s = []
+        # NO device box - just the header and legend
+        # Header background (black PCB with keying notch)
+        s.append(f'<rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="3" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/>')
+        # Keying notch (pin 1 indicator) - triangle at top-left
+        if style == "icsp2x3":
+            s.append(f'<path d="M {hx+2} {hy+2} l 6 0 l -3 5 z" fill="#ffe34d"/>')
+        else:
+            s.append(f'<path d="M {hx+2} {hy+2} l 6 0 l -3 5 z" fill="#ffe34d"/>')
+        # Pin pads and numbers
+        for p in range(1, pins + 1):
+            px, py = pin_coords[p]
+            if p in ic.pins:
+                colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
+                s.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.2}" fill="{colr}" stroke="#fff" stroke-width="0.6"/>')
+                s.append(f'<text x="{px:.1f}" y="{py+2.5:.1f}" font-size="6.5" font-weight="bold" fill="#fff" text-anchor="middle">{p}</text>')
+            else:
+                s.append(f'<text x="{px:.1f}" y="{py+3:.1f}" font-size="8" font-weight="bold" fill="#666" text-anchor="middle">×</text>')
+        # Legend on the LEFT of the header, one line per pin that has a lead.
+        # For multi-column headers (2x3 ICSP), stagger the legend horizontally
+        # so labels in different columns don't overlap.
+        short = {}
+        col_of = {}
+        for it in self.b.items:
+            if (it["kind"] == "lead" and it["conn"] == ref
+                    and it["build"] <= self.upto <= it.get("until", 99)):
+                p = int(it["pin"])
+                short[p] = it.get("label") or ic.pins.get(int(it["pin"]), "")
+                col_of[p] = (p - 1) % cols  # which column of the header
+        # Legend position: left of header, vertically centered on each pin
+        # Column 0 labels sit closest to the header; each further column
+        # is offset 14 px to the left so text never overlaps.
+        for p in range(1, pins + 1):
+            if p in short:
+                px, py = pin_coords[p]
+                label = short[p]
+                legend_x = hx - 10 - col_of[p] * 14
+                s.append(f'<text x="{legend_x:.1f}" y="{py+3:.1f}" font-size="7" fill="#1f2937" text-anchor="end" font-weight="500">{esc(label)}</text>')
         return "\n".join(s)
 
     def draw_lead(self, it, new):
         xa, ya = self.xy(it["a"])
         conn = self.b.c.ics[it["conn"]]
-        active_leads = [
-            x for x in self.b.items
-            if x["kind"] == "lead" and x["build"] <= self.upto <= x.get("until", 99)
-        ]
-        total_leads = max(1, len(active_leads))
-        idx = self.lead_idx
-        self.lead_idx += 1
-
-        palette = ["#7a3fb0", "#0077b6", "#2a9d8f", "#d97706", "#c026d3", "#475569"]
-        stroke_col = palette[idx % len(palette)]
-
-        bx = 10.0
-        bw = 128.0
-        step_y = 28.0
-        mid_board_y = self.Y0 + 8.5 * P
-        start_y = mid_board_y - ((total_leads - 1) * step_y) / 2.0
-        yy = start_y + idx * step_y
-        xe = bx + bw
-
-        # Route smoothly above or below an MB102 if present so leads never cut across its PCB
-        ctrl_y1, ctrl_y2 = ya, yy
-        for other in self.b.items:
-            if other["kind"] == "mb102" and other["build"] <= self.upto <= other.get("until", 99):
-                mcol = other["col"]
-                _, my_tp = self.xy((mcol, "TP"))
-                _, my_bp = self.xy((mcol, "BP"))
-                mb_top, mb_bot = my_tp - 14.0, my_bp + 14.0
-                dodge_y = mb_top - 12.0 if ya < mid_board_y else mb_bot + 12.0
-                ctrl_y1 = dodge_y
-                ctrl_y2 = dodge_y
-                break
-
-        d = f"M {xa:.1f} {ya:.1f} C {xa-50:.1f} {ctrl_y1:.1f}, {xe+50:.1f} {ctrl_y2:.1f}, {xe:.1f} {yy:.1f}"
-        txt = f"{conn.part}: {it['label']}" if conn.named_only else f"{conn.part} pin {it['pin']} {it['label']}"
+        pin = int(it["pin"])
+        colr = self.LEAD_COLS[(pin - 1) % len(self.LEAD_COLS)]
+        style = self._connector_style(it["conn"])
+        _, _, _, pin_coords, _ = self._header_geometry(self.panels[it["conn"]], style)
+        px, py = pin_coords[pin]
+        # one smooth cable from the header pin to the hole; the MB102 is drawn over
+        # the middle of it, so the cable reads as passing behind the power module
+        d = f"M {px:.1f} {py:.1f} C {px+60:.1f} {py:.1f}, {xa-60:.1f} {ya:.1f}, {xa:.1f} {ya:.1f}"
         s = []
         if new:
-            s.append(f'<path d="{d}" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>')
-        s.append(f'<path d="{d}" fill="none" stroke="{stroke_col}" stroke-width="2.3" stroke-dasharray="6 3" stroke-linecap="round"/>')
-        s.append(f'<circle cx="{xa}" cy="{ya}" r="3.2" fill="{stroke_col}" stroke="#fff" stroke-width=".7"/>')
-        s.append(
-            f'<rect x="{bx}" y="{yy-9.5}" width="{bw}" height="19" rx="3" fill="#f8f5fc" stroke="{stroke_col}" stroke-width="1.2"/>'
-            f'<text x="{bx+bw/2}" y="{yy+3.5}" font-size="9" fill="#222" text-anchor="middle">{esc(txt)}</text>'
-        )
+            s.append(f'<path d="{d}" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".55"/>')
+        s.append(f'<path d="{d}" fill="none" stroke="{colr}" stroke-width="2.4" stroke-dasharray="7 3.5" stroke-linecap="round"/>')
+        # the plug end and its name are drawn last, so they stay readable
+        self.labels.append(f'<circle cx="{xa}" cy="{ya}" r="3.4" fill="{colr}" stroke="#fff" stroke-width=".8"/>')
+        lab = it.get("label", "")
+        if lab:
+            self.labels.append(
+                f'<text transform="translate({xa-5:.1f},{ya+3:.1f}) rotate(-90)" font-size="7.2" font-weight="bold" '
+                f'fill="{colr}" stroke="#fff" stroke-width="2.2" paint-order="stroke">{esc(lab)}</text>'
+            )
         return "\n".join(s)
 
 # ----------------------------------------------------------------------------

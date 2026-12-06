@@ -84,6 +84,8 @@ def main(png=True, update_baseline=False):
         regress = []
         for key, got in counts.items():
             was = known.get(key)
+            if was is None and got == 0:
+                continue                      # clean page: it needs no line at all
             if was is None:
                 regress.append(f"{key}: new circuit with {got} wire/component overlap(s) - route them, "
                                f"or add '{key} {got}' to {os.path.basename(BASELINE)} on purpose")

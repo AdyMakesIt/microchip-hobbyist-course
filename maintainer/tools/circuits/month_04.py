@@ -46,16 +46,32 @@ def month_04():
     b.ic("U1", 8, 1); b.ic("U2", 22, 2)
     b.wire("8j", "BP8", 1, "+5V"); b.wire("8a", "TN8", 1, "GND"); b.two("C1", "8g", "8d", 1)
     b.two("R1", "11i", "BP11", 1); b.lead("J1", 1, "11j", 1, "MCLR")
-    b.lead("J1", 3, "TN5", 1, "VSS"); b.lead("J1", 4, "9b", 1, "PGD"); b.lead("J1", 5, "10b", 1, "PGC")
+    b.lead("J1", 3, "TN10", 1, "VSS"); b.lead("J1", 4, "9b", 1, "PGD"); b.lead("J1", 5, "10b", 1, "PGC")
     _unit(b, "12b", 28, "R2", "D1", 1, "RC0")
     # build 2
-    b.wire("22b", "TP22", 2, "+5V"); b.wire("25h", "BN25", 2, "GND"); b.wire("24h", "BN24", 2, "GND"); b.two("C2", "22c", "TN22", 2)
+    # +5V climbs to the rail one column left of C2; SCL/SDA run just below their
+    # own rows so the curve no longer arcs up into the capacitor.
+    b.wire("22b", "TP22", 2, "+5V", via=["21b", "TP21"], lane=[5, -9, 0])
+    b.wire("25h", "BN25", 2, "GND"); b.wire("24h", "BN24", 2, "GND"); b.two("C2", "22c", "TN22", 2)
     b.two("Y1", "22h", "23h", 2); b.two("C3", "22i", "BN22", 2); b.two("C4", "23i", "BN23", 2)
-    b.wire("17b", "24b", 2, "SCL"); b.wire("15c", "25c", 2, "SDA"); b.two("R3", "24d", "TP24", 2); b.two("R4", "25d", "TP25", 2)
+    b.wire("17b", "24b", 2, "SCL", via=["18b"], lane=[9, 9])
+    b.wire("15c", "25c", 2, "SDA", via=["16c"], lane=[13, 13])
+    b.two("R3", "24d", "TP24", 2); b.two("R4", "25d", "TP25", 2)
+    # RC3..RC5 leave U1's bottom row, run under the chip, climb the U1/U2 gap at
+    # column 21 (was 20; moved right so the build-3 switch at cols 18/20 has room).
+    # The LED resistors at columns 24/25 still block row a, so we cross between c/d.
+    _rc = {2: dict(via=["21h", "21c", "31c"], lane=[9, 5, 5, 9]),
+           3: dict(via=["21h", "21c", "32c"], lane=[5, 5, 9, 9]),
+           4: dict(via=["21h", "21d"], lane=[-13, -9, 5, 9])}
     for i, (ph, r, d) in enumerate((("13b", "R5", "D2"), ("14b", "R6", "D3"), ("14h", "R7", "D4"), ("13h", "R8", "D5"), ("12h", "R9", "D6"))):
-        _unit(b, ph, 29 + i, r, d, 2, f"RC{i+1}")
+        _unit(b, ph, 29 + i, r, d, 2, f"RC{i+1}", **_rc.get(i, {}))
     # build 3
-    _unit(b, "15h", 34, "R10", "D7", 3, "RC6"); _unit(b, "16h", 35, "R11", "D8", 3, "RC7")
-    b.switch("SW1", 4, 3); b.wire("4a", "TN4", 3, "GND"); b.wire("6g", "11b", 3, "RA2")
+    _unit(b, "15h", 34, "R10", "D7", 3, "RC6", via=["21h", "21d"], lane=[13, 9, 9, 9])
+    # RC7 moved to column 20 with lane 13 so its vertical clears the switch body at cols 18/20
+    _unit(b, "16h", 35, "R11", "D8", 3, "RC7", via=["20h", "20d"], lane=[-5, 13, 13, 13])
+    # switch and its wires moved to columns 18/20 (right of the MB102 module)
+    b.switch("SW1", 18, 3); b.wire("18a", "TN18", 3, "GND")
+    # RA2: from switch signal leg (20g) down to row h, left on row h PAST U1 to col 7, up col 7 to row b, right to 11b
+    b.wire("20g", "11b", 3, "RA2", via=["20h", "7h", "7b"], lane=[5, -5, 5, 5])
     return c, b
 

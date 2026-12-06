@@ -86,9 +86,13 @@ def add_external_power(
             kw["voltage"] = voltage
         b.battery_pack(**kw)
                                         
-def _unit(b, src_hole, uc, r, d, build, label):
-    """An LED unit: wire from a chip pin to (uc,a); resistor across the centre channel; LED to the bottom GND rail."""
-    b.wire(src_hole, f"{uc}a", build, label)
+def _unit(b, src_hole, uc, r, d, build, label, **wire_kw):
+    """An LED unit: wire from a chip pin to (uc,a); resistor across the centre channel; LED to the bottom GND rail.
+
+    `wire_kw` is passed straight to the chip-to-(uc,a) wire, so a page can give
+    that wire waypoints (`via=[...]`) when the straight curve would cut a part.
+    """
+    b.wire(src_hole, f"{uc}a", build, label, **wire_kw)
     b.two(r, f"{uc}d", f"{uc}g", build)
     b.two(d, f"{uc}h", f"BN{uc}", build)
 

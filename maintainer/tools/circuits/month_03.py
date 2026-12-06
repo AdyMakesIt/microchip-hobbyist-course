@@ -59,20 +59,32 @@ def month_03():
     b.wire("18j", "BP18", 1, "+5V"); b.wire("19j", "BN19", 1, "GND"); b.two("C1", "18i", "19i", 1)
     b.wire("16a", "TP16", 1, "+5V"); b.wire("17a", "TN17", 1, "GND"); b.two("C2", "16b", "17b", 1)
     b.two("R1", "8i", "BP8", 1); b.lead("J1", 1, "8j", 1, "MCLR")
-    b.lead("J1", 3, "TN6", 1, "VSS"); b.lead("J1", 4, "8c", 1, "PGD"); b.lead("J1", 5, "9c", 1, "PGC")
-    _unit(b, "15b", 52, "R2", "D1", 1, "RB0")
-    for i, ph in enumerate(("26i", "27i", "27b", "26b", "21b", "20b", "19b", "18b")):
-        _unit(b, ph, 44 + i, f"R{3+i}", f"D{2+i}", 1, f"RD{i}")
-    # SPI wires (build 1: to the ADC)
-    b.wire("22i", "33c", 1, "SCK"); b.wire("23i", "35c", 1, "MOSI"); b.wire("34b", "24i", 1, "MISO"); b.wire("36b", "25i", 1, "CS")
+    b.lead("J1", 3, "TN10", 1, "VSS"); b.lead("J1", 4, "8c", 1, "PGD"); b.lead("J1", 5, "9c", 1, "PGC")
+    b.wire("15b", "52a", 1, "RB0", via=["15a"], lane=[0, -9])
+    b.two("R2", "52d", "52g", 1); b.two("D1", "52h", "BN52", 1)
+    # RD0/RD1 leave U1's bottom row and climb to the top of the dice block, so they
+    # run under the chip, up the U1/U2 gap, then along the top band.
+    b.wire("26i", "44a", 1, "RD0", via=["28i", "28a"], lane=[27, 12, -18])
+    b.wire("27i", "45a", 1, "RD1", via=["28i", "28a"], lane=[37, 24, -27])
+    b.two("R3", "44d", "44g", 1); b.two("D2", "44h", "BN44", 1)
+    b.two("R4", "45d", "45g", 1); b.two("D3", "45h", "BN45", 1)
+    for i, ph in enumerate(("27b", "26b", "21b", "20b", "19b", "18b")):
+        _unit(b, ph, 46 + i, f"R{5+i}", f"D{4+i}", 1, f"RD{2+i}")
+    # SPI wires (build 1: to the ADC).  U1's bottom row and U2's top row are on
+    # opposite sides of the two chips, so each wire goes round U1's right end and
+    # over/under U2: see the lane table in working/wire-clearance/LAYER-B-LOG.md.
+    b.wire("22i", "33c", 1, "SCK", via=["28i", "28d"], lane=[-9, -6, 9, 0])
+    b.wire("23i", "35c", 1, "MOSI", via=["38i", "38d"], lane=[-12, 6, -9, 0])
+    b.wire("34b", "24i", 1, "MISO", via=["34a", "29a", "29i"], lane=[0, -9, 6, 9])
+    b.wire("36b", "25i", 1, "CS", via=["36c", "38j", "25j"], lane=[0, -9, 12, 29, 0])
     b.wire("30b", "TP30", 1, "+5V"); b.wire("31b", "TP31", 1, "+5V"); b.wire("32b", "TN32", 1, "GND"); b.wire("37b", "TN37", 1, "GND")
     b.two("C3", "30c", "32c", 1)
     b.wire("36g", "BP36", 1, "+5V"); b.wire("37g", "BN37", 1, "GND")
-    b.pot("RV1", "55c", "56c", "57c", 1); b.wire("55a", "TP55", 1, "+5V"); b.wire("57a", "TN57", 1, "GND"); b.wire("56b", "30h", 1, "AIN0")
+    b.pot("RV1", "55c", "56c", "57c", 1); b.wire("55a", "TP55", 1, "+5V"); b.wire("57a", "TN57", 1, "GND"); b.wire("56b", "30h", 1, "AIN0", via=["56g", "30g"], lane=[9, 9, 0])
     # build 2: the DAC
-    b.wire("40h", "BP40", 2, "+5V"); b.two("C4", "40i", "BN40", 2); b.wire("41b", "TN41", 2, "GND"); b.wire("43b", "TN43", 2, "GND")
-    b.wire("41h", "25c", 2, "CS DAC"); b.wire("42i", "33d", 2, "SCK"); b.wire("43g", "35d", 2, "MOSI")
+    b.wire("40h", "BP40", 2, "+5V", via=["41h", "BP41"], lane=[-9, 6, -8]); b.two("C4", "40i", "BN40", 2); b.wire("41b", "TN41", 2, "GND"); b.wire("43b", "TN43", 2, "GND")
+    b.wire("41h", "25c", 2, "CS DAC", via=["28h", "28c"], lane=[9, -6, 9]); b.wire("42i", "33d", 2, "SCK", via=["38i", "38d"], lane=[9, 12, 9]); b.wire("43g", "35d", 2, "MOSI", via=["44g", "44a", "35a"], lane=[-9, -9, 27, 0])
     _unit(b, "42b", 54, "R11", "D10", 2, "VOUTB")
     # build 3: loopback
-    b.wire("40b", "31h", 3, "DAC A")
+    b.wire("40b", "31h", 3, "DAC A", via=["30g"], lane=[0, -9, 0, 0])
     return c, b
