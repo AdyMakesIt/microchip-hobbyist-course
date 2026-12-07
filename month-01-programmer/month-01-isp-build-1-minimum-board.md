@@ -17,6 +17,8 @@
 * **D1 + R2:** an LED on D9 (chip pin 15).
 * **J2:** the USB-serial adapter: four leads only (GND, TXD, RXD, DTR). **J3:** the USBasp: used only in this build, to put the first program (the *bootloader*) on the blank chip.
 
+**Why a capacitor and not a wire?** DTR is a steady logic level, not a pulse: wired straight to RESET it would hold the chip in reset the whole time the port is open, and never let it run. C4 passes only the *change*. When DTR drops, it drags RESET down with it for about 0.2 ms (100 nF charging back up through R1's 10 k), which is exactly the short low pulse the bootloader waits for; after that the capacitor blocks the steady DTR level, so the chip runs normally. That is also why C4 must be a **ceramic**, either way round, and never a polarised electrolytic: it sits at 0 V when idle, so it has no steady voltage to keep an electrolytic's oxide formed, and every upload drives it both ways - a polarised part would be reverse-biased on every reset. (The 10 µF capacitor on the build 3 page is a different job: that one *is* polarised, and it holds RESET down while the ISP programs the chip.)
+
 ## 2. Build it
 
 ![Breadboard layout for build B1](images/month-01-isp-build-1-breadboard.svg)
