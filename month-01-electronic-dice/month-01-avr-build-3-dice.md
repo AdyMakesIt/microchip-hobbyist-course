@@ -24,11 +24,11 @@ uses. If you would like it to *look* like a die, bend the LED legs out and arran
 
 ![Breadboard layout for AVR build 3](images/month-01-avr-build-3-breadboard.svg)
 
-Six little "LED units" in two shapes.  D3 and D5 are single-column: the wire from the chip pin lands in the
-bottom strip of one column, the LED crosses the centre channel to the top strip, and a resistor runs from
-the top strip to the **top** ground rail.  The other four are longer: a resistor spans into the neighbouring
-column and the LED runs from there to a ground rail — D1 and D2 sit above the chip and reach the **top**
-ground rail; D6 and D7 sit below the chip and reach the **bottom** ground rail.
+Six little "LED units" in two shapes.  D2, D4 and D6 are single-column: the wire from the chip pin lands in
+the bottom strip of one column, the LED crosses the centre channel to the top strip, and a resistor runs from
+the top strip to the **top** ground rail.  The other four are longer: the LED sits beside a resistor in the
+neighbouring column — D1 and D5 lie in the top strip and reach the **top** ground rail; D3 and D7 lie in the
+bottom strip and reach the **bottom** ground rail.
 
 <!-- placement:avr:3 -->
 | Step | Part              | Pin(s) | Where it goes                                        | Notes                                  |
@@ -36,18 +36,18 @@ ground rail; D6 and D7 sit below the chip and reach the **bottom** ground rail.
 |    1 | jumper wire       |   2    | **9j** → **26d**                                     | signal PD0 (any colour)                |
 |    2 | D1 red LED        |   –    | **long leg** in **26e**, **short leg** in **27e**    | the long leg (+) goes towards the chip |
 |    3 | R2 680 Ω resistor |   –    | **27d** and top **blue** rail (−), near column 27    | either way round                       |
-|    4 | jumper wire       |   3    | **10j** → **31d**                                    | signal PD1 (any colour)                |
-|    5 | D2 red LED        |   –    | **long leg** in **31e**, **short leg** in **32e**    | the long leg (+) goes towards the chip |
-|    6 | R3 680 Ω resistor |   –    | **32d** and top **blue** rail (−), near column 32    | either way round                       |
-|    7 | jumper wire       |   4    | **11j** → **28h**                                    | signal PD2 (any colour)                |
-|    8 | R4 680 Ω resistor |   –    | **28d** and top **blue** rail (−), near column 28    | either way round                       |
-|    9 | D3 red LED        |   –    | **long leg** in **28f**, **short leg** in **28e**    | the long leg (+) goes towards the chip |
-|   10 | jumper wire       |   6    | **13j** → **30j**                                    | signal PD4 (any colour)                |
-|   11 | R6 680 Ω resistor |   –    | **30d** and top **blue** rail (−), near column 30    | either way round                       |
-|   12 | D5 red LED        |   –    | **long leg** in **30f**, **short leg** in **30e**    | the long leg (+) goes towards the chip |
-|   13 | jumper wire       |   11   | **18j** → **26g**                                    | signal PD5 (any colour)                |
-|   14 | D6 red LED        |   –    | **long leg** in **26f**, **short leg** in **27f**    | the long leg (+) goes towards the chip |
-|   15 | R7 680 Ω resistor |   –    | **27g** and bottom **blue** rail (−), near column 27 | either way round                       |
+|    4 | jumper wire       |   3    | **10j** → **28h**                                    | signal PD1 (any colour)                |
+|    5 | D2 red LED        |   –    | **long leg** in **28f**, **short leg** in **28e**    | the long leg (+) goes towards the chip |
+|    6 | R3 680 Ω resistor |   –    | **28d** and top **blue** rail (−), near column 28    | either way round                       |
+|    7 | jumper wire       |   4    | **11j** → **26g**                                    | signal PD2 (any colour)                |
+|    8 | D3 red LED        |   –    | **long leg** in **26f**, **short leg** in **27f**    | the long leg (+) goes towards the chip |
+|    9 | R4 680 Ω resistor |   –    | **27g** and bottom **blue** rail (−), near column 27 | either way round                       |
+|   10 | jumper wire       |   6    | **13j** → **31d**                                    | signal PD4 (any colour)                |
+|   11 | D5 red LED        |   –    | **long leg** in **31e**, **short leg** in **32e**    | the long leg (+) goes towards the chip |
+|   12 | R6 680 Ω resistor |   –    | **32d** and top **blue** rail (−), near column 32    | either way round                       |
+|   13 | jumper wire       |   11   | **18j** → **30j**                                    | signal PD5 (any colour)                |
+|   14 | D6 red LED        |   –    | **long leg** in **30f**, **short leg** in **30e**    | the long leg (+) goes towards the chip |
+|   15 | R7 680 Ω resistor |   –    | **30d** and top **blue** rail (−), near column 30    | either way round                       |
 |   16 | jumper wire       |   12   | **19j** → **31g**                                    | signal PD6 (any colour)                |
 |   17 | D7 red LED        |   –    | **long leg** in **31f**, **short leg** in **32f**    | the long leg (+) goes towards the chip |
 |   18 | R8 680 Ω resistor |   –    | **32g** and bottom **blue** rail (−), near column 32 | either way round                       |
