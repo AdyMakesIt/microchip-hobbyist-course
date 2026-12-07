@@ -17,12 +17,12 @@ int main() {
     CHECK(e.size() >= 11, "LED toggles");
     bool ok = true; for (size_t i = 2; i < e.size(); i++) if (!near((e[i].t - e[i-1].t) / 1000.0, 500, 1)) ok = false;
     CHECK(ok, "500 ms on / 500 ms off");
-    CHECK((TRISC.v & 1) == 0 && (ANSELC.v & 1) == 0, "RC0 is a digital output");
+    CHECK((TRISC.v & 0x08) == 0 && (ANSELC.v & 0x08) == 0, "RC3 is a digital output");
 #elif BUILD == 2
     printf("Month 1 Build 2 (button)\n");
     sim1.reset(); sim1.press(1000, 1500); sim1.press(2000, 2100);
     sim1.run(sim_main, 3000);
-    auto level = [&](double ms) { int v = 0; for (auto& e : sim1.latc_events) if (e.t / 1000.0 <= ms) v = e.v & 1; return v; };
+    auto level = [&](double ms) { int v = 0; for (auto& e : sim1.latc_events) if (e.t / 1000.0 <= ms) v = (e.v >> 3) & 1; return v; };
     CHECK(level(500) == 0, "LED off before pressing");
     CHECK(level(1250) == 1, "LED on while button held");
     CHECK(level(1800) == 0, "LED off after release");

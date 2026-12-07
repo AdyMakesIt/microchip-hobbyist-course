@@ -12,7 +12,7 @@
 
 ![Schematic for build 3](images/month-01-pic-build-3-schematic.svg)
 
-Six more LEDs, each with its own 680 Ω resistor, on RC1 to RC6. Together with D1 (RC0) they are the seven "pips" of a die:
+Six more LEDs, each with its own 680 Ω resistor, on RC0 to RC2 and RC4 to RC6. Together with D4 (RC3, the build-1 LED) they are the seven "pips" of a die:
 
 ![Dice pip map](images/month-01-dice-pip-map.svg)
 
@@ -33,15 +33,15 @@ bottom strip and reach the **bottom** ground rail.
 <!-- placement:pic:3 -->
 | Step | Part              | Pin(s) | Where it goes                                        | Notes                                  |
 | ---: | ----------------- | :----: | ---------------------------------------------------- | -------------------------------------- |
-|    1 | jumper wire       |   12   | **19j** → **28h**                                    | signal RC1 (any colour)                |
-|    2 | D2 red LED        |   –    | **long leg** in **28f**, **short leg** in **28e**    | the long leg (+) goes towards the chip |
-|    3 | R3 680 Ω resistor |   –    | **28d** and top **blue** rail (−), near column 28    | either way round                       |
-|    4 | jumper wire       |   13   | **20j** → **26g**                                    | signal RC2 (any colour)                |
-|    5 | D3 red LED        |   –    | **long leg** in **26f**, **short leg** in **27f**    | the long leg (+) goes towards the chip |
-|    6 | R4 680 Ω resistor |   –    | **27g** and bottom **blue** rail (−), near column 27 | either way round                       |
-|    7 | jumper wire       |   14   | **21j** → **29j**                                    | signal RC3 (any colour)                |
-|    8 | R5 680 Ω resistor |   –    | **29d** and top **blue** rail (−), near column 29    | either way round                       |
-|    9 | D4 red LED        |   –    | **long leg** in **29f**, **short leg** in **29e**    | the long leg (+) goes towards the chip |
+|    1 | jumper wire       |   11   | **18j** → **26d**                                    | signal RC0 (any colour)                |
+|    2 | D1 red LED        |   –    | **long leg** in **26e**, **short leg** in **27e**    | the long leg (+) goes towards the chip |
+|    3 | R2 680 Ω resistor |   –    | **27d** and top **blue** rail (−), near column 27    | either way round                       |
+|    4 | jumper wire       |   12   | **19j** → **28h**                                    | signal RC1 (any colour)                |
+|    5 | D2 red LED        |   –    | **long leg** in **28f**, **short leg** in **28e**    | the long leg (+) goes towards the chip |
+|    6 | R3 680 Ω resistor |   –    | **28d** and top **blue** rail (−), near column 28    | either way round                       |
+|    7 | jumper wire       |   13   | **20j** → **26g**                                    | signal RC2 (any colour)                |
+|    8 | D3 red LED        |   –    | **long leg** in **26f**, **short leg** in **27f**    | the long leg (+) goes towards the chip |
+|    9 | R4 680 Ω resistor |   –    | **27g** and bottom **blue** rail (−), near column 27 | either way round                       |
 |   10 | jumper wire       |   15   | **21c** → **31d**                                    | signal RC4 (any colour)                |
 |   11 | D5 red LED        |   –    | **long leg** in **31e**, **short leg** in **32e**    | the long leg (+) goes towards the chip |
 |   12 | R6 680 Ω resistor |   –    | **32d** and top **blue** rail (−), near column 32    | either way round                       |
@@ -58,9 +58,9 @@ Connections, as a list:
 <!-- connections:pic:3 -->
 | Starts at           | Then goes through                                       |
 | ------------------- | ------------------------------------------------------- |
+| U1 pin **11** (RC0) | D1 LED (long leg towards the chip) → R2 680 Ω → **GND** |
 | U1 pin **12** (RC1) | D2 LED (long leg towards the chip) → R3 680 Ω → **GND** |
 | U1 pin **13** (RC2) | D3 LED (long leg towards the chip) → R4 680 Ω → **GND** |
-| U1 pin **14** (RC3) | D4 LED (long leg towards the chip) → R5 680 Ω → **GND** |
 | U1 pin **15** (RC4) | D5 LED (long leg towards the chip) → R6 680 Ω → **GND** |
 | U1 pin **16** (RC5) | D6 LED (long leg towards the chip) → R7 680 Ω → **GND** |
 | U1 pin **17** (RC6) | D7 LED (long leg towards the chip) → R8 680 Ω → **GND** |
@@ -69,7 +69,7 @@ Connections, as a list:
 ## 3. Check before you power it
 
 1. No short between the +5 V and GND rails.
-2. Check each LED unit in the picture: every LED's long leg matches the picture — on the **chip** side for the three single-column units (D1, D3 and D5), on the **resistor** side for the other four (the picture marks it with a red **+**).
+2. Check each LED unit in the picture: every LED's long leg faces the chip, and the red **+** marks it. That holds for the three single-column units (D2, D4 and D6) and for the four that stretch across two columns (D1, D3, D5 and D7).
 3. Power on: nothing should light yet (the previous build's program may still be running; that is fine).
 
 ## 4. Program it

@@ -1,0 +1,10 @@
+#
+# Generated - do not edit!
+#
+# NOCDDL
+#
+CND_BASEDIR=`pwd`
+# default configuration
+CND_ARTIFACT_DIR_default=dist/default/production
+CND_ARTIFACT_NAME_default=month-01-pic-build-2.X.production.hex
+CND_ARTIFACT_PATH_default=dist/default/production/month-01-pic-build-2.X.production.hex

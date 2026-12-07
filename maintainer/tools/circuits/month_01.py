@@ -115,10 +115,10 @@ def month_01_pic():
     c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1)
     c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 11), ["LED:D1:", "R:R2:680R",  "GND"], 1)
+    c.chain(("U1", 11), ["LED:D1:", "R:R2:680R",  "GND"], 3)
     c.chain(("U1", 12), ["LED:D2:", "R:R3:680R", "GND"], 3)
     c.chain(("U1", 13), ["LED:D3:", "R:R4:680R",  "GND"], 3)
-    c.chain(("U1", 14), ["LED:D4:", "R:R5:680R", "GND"], 3)
+    c.chain(("U1", 14), ["LED:D4:", "R:R5:680R", "GND"], 1)
     c.chain(("U1", 15), ["LED:D5:", "R:R6:680R",  "GND"], 3)
     c.chain(("U1", 16), ["LED:D6:", "R:R7:680R", "GND"], 3)
     c.chain(("U1", 17), ["LED:D7:", "R:R8:680R", "GND"], 3)
@@ -143,16 +143,16 @@ def month_01_pic():
     b.lead("J1", 3, "TN6", 1, "VSS")
     b.lead("J1", 4, "8c", 1, "PGD")
     b.lead("J1", 5, "9c", 1, "PGC")
-    # Build 1 blinks D1 (RC0) in the top-left unit (cols 26-27).
+    # Build 1 blinks D4 (RC3) in the centre unit (col 29), the same LED the AVR track blinks.
     # The PIC board mirrors the AVR dice layout hole-for-hole: every unit is LED first, so the chip
     # wire feeds the LED anode and the resistor runs from the LED cathode to the rail.  The PIC's LED
-    # names follow its own circuit (D1 is the build-1 blink, D4 is RC3), but every pip keeps the
-    # position the pip map gives it: D1 top-left, D4 centre.  Only the wire back to the chip differs,
-    # because the PIC pins 11-17 sit in different holes from the AVR pins 2-6/11/12.
-    # D1 / RC0 (pin 11): top-left (cols 26-27, top row e) - the build-1 blink LED
-    b.wire("18j", "26d", 1, "RC0", via=["25j", "25d"], lane=[-13, -9, -5])
-    b.two("D1", "26e", "27e", 1)
-    b.two("R2", "27d", "TN27", 1)
+    # names follow its own circuit (D4 is the build-1 blink, on RC3), and every pip keeps the position
+    # the pip map gives it: D1 top-left, D4 centre.  Only the wire back to the chip differs, because
+    # the PIC pins 11-17 sit in different holes from the AVR pins 2-6/11/12.
+    # D1 / RC0 (pin 11): top-left (cols 26-27, top row e) - build 3
+    b.wire("18j", "26d", 3, "RC0", via=["25j", "25d"], lane=[-13, -9, -5])
+    b.two("D1", "26e", "27e", 3)
+    b.two("R2", "27d", "TN27", 3)
     # D2 / RC1 (pin 12): mid-left (col 28, vertical across gap)
     b.wire("19j", "28h", 3, "RC1")
     b.two("D2", "28f", "28e", 3)
@@ -161,10 +161,10 @@ def month_01_pic():
     b.wire("20j", "26g", 3, "RC2", via=["25j", "25g"], lane=[-9, 11, -5])
     b.two("D3", "26f", "27f", 3)
     b.two("R4", "27g", "BN27", 3)
-    # D4 / RC3 (pin 14): centre (col 29, vertical across gap)
-    b.wire("21j", "29j", 3, "RC3")
-    b.two("R5", "29d", "TN29", 3)
-    b.two("D4", "29f", "29e", 3)
+    # D4 / RC3 (pin 14): centre (col 29, vertical across gap) - the build-1 blink LED
+    b.wire("21j", "29j", 1, "RC3")
+    b.two("R5", "29d", "TN29", 1)
+    b.two("D4", "29f", "29e", 1)
     # D5 / RC4 (pin 15): top-right (cols 31-32, top row e)
     b.wire("21c", "31d", 3, "RC4", via=["25j", "25d", "31c"], lane=[-9, 5, 5, 5, 5, -13])
     b.two("D5", "31e", "32e", 3)

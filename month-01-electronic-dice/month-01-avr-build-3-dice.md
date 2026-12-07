@@ -12,7 +12,7 @@
 
 ![Schematic for AVR build 3](images/month-01-avr-build-3-schematic.svg)
 
-Six more LEDs, each with its own 680 Ω resistor, on PD1 to PD6. Together with D1 (PD0) they are the seven "pips" of a die:
+Six more LEDs, each with its own 680 Ω resistor, on PD0 to PD2 and PD4 to PD6. Together with D4 (PD3, the build-1 LED) they are the seven "pips" of a die:
 
 ![Dice pip map](images/month-01-dice-pip-map.svg)
 
@@ -69,7 +69,7 @@ Connections, as a list:
 ## 3. Check before you power it
 
 1. No short between the +5 V and GND rails.
-2. Check each LED unit in the picture: every LED's long leg matches the picture — on the **chip** side for the three single-column units (D3, D4 and D5), on the **resistor** side for the other four (the picture marks it with a red **+**).
+2. Check each LED unit in the picture: every LED's long leg faces the chip, and the red **+** marks it. That holds for the three single-column units (D2, D4 and D6) and for the four that stretch across two columns (D1, D3, D5 and D7).
 3. Power on: nothing should light yet.
 
 ## 4. Program it

@@ -30,7 +30,7 @@ What each part does:
 
 * **C1, 100 nF**: a small reservoir right next to the chip that smooths out power spikes. Always fit it.
 * **R1, 10 kΩ**: holds the reset pin (MCLR) high so the chip runs. The programmer can still pull it low.
-* **R2, 680 Ω + D1**: limits the LED current to about 4 mA (5 V minus about 2 V across the LED, divided by 680 Ω).
+* **R5, 680 Ω + D4**: limits the LED current to about 4 mA (5 V minus about 2 V across the LED, divided by 680 Ω).
 * **J1**: not a part. It is the five wires from your PICkit 3 programmer.
 
 ## 2. Build it
@@ -55,9 +55,9 @@ Hole names such as **16c** mean *column 16, row c*; see the
 |    9 | PICkit 3 ICSP lead: VSS             |    –    | from PICkit 3 ICSP pin **3** (VSS) to top **blue** rail (−), near column 6                                                                                 | female-to-male Dupont lead                                                                            |
 |   10 | PICkit 3 ICSP lead: PGD             |   28    | from PICkit 3 ICSP pin **4** (PGD) to **8c**                                                                                                               | female-to-male Dupont lead                                                                            |
 |   11 | PICkit 3 ICSP lead: PGC             |   27    | from PICkit 3 ICSP pin **5** (PGC) to **9c**                                                                                                               | female-to-male Dupont lead                                                                            |
-|   12 | jumper wire                         |   11    | **18j** → **26d**                                                                                                                                          | signal RC0 (any colour)                                                                               |
-|   13 | D1 red LED                          |    –    | **long leg** in **26e**, **short leg** in **27e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
-|   14 | R2 680 Ω resistor                   |    –    | **27d** and top **blue** rail (−), near column 27                                                                                                          | either way round                                                                                      |
+|   12 | jumper wire                         |   14    | **21j** → **29j**                                                                                                                                          | signal RC3 (any colour)                                                                               |
+|   13 | R5 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
+|   14 | D4 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
 <!-- /placement -->
 
 **The PICkit 3 leads:** pin 1 of the PICkit 3 is the one marked with an arrow or triangle on the case.
@@ -82,7 +82,7 @@ Use female-to-male Dupont leads. Pin 6 is not used. Leave the leads attached whi
 | J1 pin **3** (VSS)      | **GND**                                                 |
 | J1 pin **4** (PGD)      | net **PGD**                                             |
 | J1 pin **5** (PGC)      | net **PGC**                                             |
-| U1 pin **11** (RC0)     | D1 LED (long leg towards the chip) → R2 680 Ω → **GND** |
+| U1 pin **14** (RC3)     | D4 LED (long leg towards the chip) → R5 680 Ω → **GND** |
 <!-- /connections -->
 
 ## 3. Check before you power it (2 minutes, saves chips)
@@ -114,7 +114,7 @@ If any check fails, stop and fix it first. See [Troubleshooting](../start-here/0
  * Compiler : MPLAB XC8
  * Supply   : 5 V
  * Clock    : 1 MHz internal oscillator
- * LED      : RC0 (pin 11) -> 680 ohm -> LED -> GND
+ * LED      : RC3 (pin 14) -> 680 ohm -> LED -> GND
  *
  * What it does: LED on for half a second, off for half a second, forever.
  * If you see this, the chip, the programmer and your wiring all work.
@@ -139,13 +139,13 @@ If any check fails, stop and fix it first. See [Troubleshooting](../start-here/0
 
 #define _XTAL_FREQ 1000000UL     /* tells __delay_ms() the clock speed    */
 
-#define LED  0x01                /* RC0 */
+#define LED  0x08                /* RC3 */
 
 void main(void)
 {
     ANSELC = 0x00;               /* make all of port C digital            */
     LATC   = 0x00;               /* every output starts LOW (LED off)     */
-    TRISC  = 0xFE;               /* bit 0 = 0 -> RC0 is an output         */
+    TRISC  = 0xF7;               /* bit 3 = 0 -> RC3 is an output         */
 
     while (1)
     {
@@ -162,7 +162,7 @@ How it works, line by line:
 
 * `ANSELC = 0x00;` many pins start as *analog*. This makes all of port C *digital*.
 * `LATC = 0x00;` sets every port C output to LOW before we use any of them.
-* `TRISC = 0xFE;` a **0** bit means output, a **1** means input. `0xFE` is `1111 1110`, so only RC0 is an output.
+* `TRISC = 0xF7;` a **0** bit means output, a **1** means input. `0xF7` is `1111 0111`, so only RC3 is an output.
 * `LATC |= LED;` sets just the LED's bit HIGH and leaves the others alone. `LATC &= ~LED;` sets it LOW.
 * `__delay_ms(500);` waits half a second. It needs `_XTAL_FREQ` to match the clock (1 MHz here).
 
@@ -178,7 +178,7 @@ How it works, line by line:
 | ----------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | MPLAB cannot find the PICkit 3            | cable, driver or firmware                              | try another USB port/cable; see [setup → PICkit 3 problems](../start-here/04-pic-setup.md#pickit-3-problems)        |
 | "Target device not found"                 | power, MCLR or lead problem                            | recheck the 4 checks above; PICkit pin 1 on the correct wire; **PGD and PGC not swapped**; chip the right way round |
-| It programs fine but the LED never lights | LED backwards or wrong hole                            | long leg towards the chip; wire from pin 11 lands in **18j** and **29j**                                            |
+| It programs fine but the LED never lights | LED backwards or wrong hole                            | long leg towards the chip; wire from pin 14 lands in **21j** and **29j**                                            |
 | LED lights steadily and does not blink    | a different program still in the chip, or the watchdog | re-program; confirm `WDTE = OFF` is in the code                                                                     |
 | Blinks too fast or too slow               | clock setting                                          | the `#pragma config` block must be exactly as shown                                                                 |
 | Compiler error on a `#pragma config` line | header name differs on your tool version               | [setup → If a #pragma config line is rejected](../start-here/04-pic-setup.md#if-a-pragma-config-line-is-rejected)   |

@@ -5,7 +5,7 @@
  * Compiler : MPLAB XC8
  * Supply   : 5 V
  * Clock    : 1 MHz internal oscillator
- * LED      : RC0 (pin 11) -> 680 ohm -> LED -> GND
+ * LED      : RC3 (pin 14) -> 680 ohm -> LED -> GND
  *
  * What it does: LED on for half a second, off for half a second, forever.
  * If you see this, the chip, the programmer and your wiring all work.
@@ -30,13 +30,13 @@
 
 #define _XTAL_FREQ 1000000UL     /* tells __delay_ms() the clock speed    */
 
-#define LED  0x01                /* RC0 */
+#define LED  0x08                /* RC3 */
 
 void main(void)
 {
     ANSELC = 0x00;               /* make all of port C digital            */
     LATC   = 0x00;               /* every output starts LOW (LED off)     */
-    TRISC  = 0xFE;               /* bit 0 = 0 -> RC0 is an output         */
+    TRISC  = 0xF7;               /* bit 3 = 0 -> RC3 is an output         */
 
     while (1)
     {
