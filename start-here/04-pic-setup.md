@@ -39,7 +39,7 @@ Do this once per build. (Each build is a small project of its own.)
 1. **File → New Project → Microchip Embedded → Standalone Project → Next.**
 2. **Device:** type the chip: `PIC16F18857` (Month 1) or `PIC18F47K42` (Month 2). **Next.**
 3. **Tool:** choose **PICkit 3**. (If the entry is not green or not listed, see [PICkit 3 problems](#pickit-3-problems).) **Next.**
-4. **Compiler:** choose **XC8 (v3.10)**. **Next.**
+4. **Compiler:** choose **XC8 (v4.00)**. **Next.**
 5. **Project name:** for example `M1_Build1`. Put it somewhere short, such as `Documents/MPLABXProjects`. **Finish.**
 6. In the **Projects** panel, right-click **Source Files → New → main.c** and delete everything in the new file,
    *or* right-click **Source Files → Add Existing Item** and pick the build's `main.c` from the course folder (choose **Copy** so the course folder stays untouched).
