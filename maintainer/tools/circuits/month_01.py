@@ -216,7 +216,7 @@ def month_01_isp():
     c.chain(("NET", "XTAL1"), ["XTAL:Y1:16MHz", "NET:XTAL2"], 1)
     c.chain(("NET", "XTAL1"), ["C:C2:22pF", "GND"], 1)
     c.chain(("NET", "XTAL2"), ["C:C3:22pF", "GND"], 1)
-    c.chain(("U1", 15), ["R:R2:680R", "LED:D1:red", "GND"], 1)
+    c.chain(("U1", 15), ["R:R2:680R", "LED:D1:yellow", "GND"], 1)
     c.chain(("J2", 1), ["GND"], 1)
     c.chain(("J2", 2), ["NET:TO_RXD"], 1); c.chain(("U1", 2), ["NET:TO_RXD"], 1)
     c.chain(("J2", 3), ["NET:FROM_TXD"], 1); c.chain(("U1", 3), ["NET:FROM_TXD"], 1)
@@ -228,7 +228,7 @@ def month_01_isp():
     c.chain(("U1", 17), ["NET:MOSI"], 1); c.chain(("U1", 18), ["NET:MISO"], 1); c.chain(("U1", 19), ["NET:SCK"], 1)
     # ---- build 2: programmer indicator LEDs
     c.chain(("U1", 14), ["R:R5:680R", "LED:D2:red", "GND"], 2)
-    c.chain(("U1", 13), ["R:R6:680R", "LED:D3:red", "GND"], 2)
+    c.chain(("U1", 13), ["R:R6:680R", "LED:D3:green", "GND"], 2)
     # ---- build 3: the target chip
     c.chain(("U1", 16), ["NET:TRESET"], 3)
     for p in (7, 20): c.chain(("U2", p), ["+5V"], 3)
