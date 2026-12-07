@@ -397,7 +397,10 @@ def wire_color(label):
 
 # ---------------- breadboard drawing ----------------
 P = 18.0                 # pixels per 0.1 inch
-ROWY = {"TP": 0, "TN": 1, "a": 3.0, "b": 4.0, "c": 5.0, "d": 6.0, "e": 7.0,
+# Rail rows are numbered from the outside in: the negative row is the outer one on
+# BOTH rails (that is the order on the real board), so both rails read the same way
+# top to bottom: blue line, -, +, red line.
+ROWY = {"TN": 0, "TP": 1, "a": 3.0, "b": 4.0, "c": 5.0, "d": 6.0, "e": 7.0,
         "f": 10.0, "g": 11.0, "h": 12.0, "i": 13.0, "j": 14.0, "BN": 16.0, "BP": 17.0}
 
 class BBDraw:
@@ -436,10 +439,11 @@ class BBDraw:
     
     def mb102_rect(self, it):
         """The module's PCB outline: (left, top, right, bottom) in SVG units."""
-        x1, ytp = self.xy((it["col"], "TP"))
+        x1, _ = self.xy((it["col"], "TP"))
         x2 = self.xy((it.get("col2", it["col"] + 4), "TP"))[0]
-        _, ybp = self.xy((it["col"], "BP"))
-        return (x1 - 78, ytp - 10, x2 + 44, ybp + 10)
+        y_top = self.Y0 + min(ROWY["TP"], ROWY["TN"]) * P
+        y_bot = self.Y0 + max(ROWY["BP"], ROWY["BN"]) * P
+        return (x1 - 78, y_top - 10, x2 + 44, y_bot + 10)
 
     def draw_mb102(self, it, new):
         """The MB102 as it looks on the real board: black PCB with chamfered left
@@ -487,10 +491,13 @@ class BBDraw:
         for c, side in ((x1, -1), (x2, 1)):
             pad(c, ytp, "+", side); pad(c, ytn, "−", side)
             pad(c, ybp, "+", side); pad(c, ybn, "−", side)
-        s.append(f'<text x="{x1}" y="{ytn+14}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
-        s.append(f'<text x="{x2}" y="{ytn+14}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
-        s.append(f'<text x="{x1}" y="{ybp-30}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
-        s.append(f'<text x="{x2}" y="{ybp-30}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
+        # pin-set numbers sit in the free band between the rail block and the holes
+        y_top_num = self.Y0 + max(ROWY["TP"], ROWY["TN"]) * P + 16
+        y_bot_num = self.Y0 + min(ROWY["BP"], ROWY["BN"]) * P - 16
+        s.append(f'<text x="{x1}" y="{y_top_num}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
+        s.append(f'<text x="{x2}" y="{y_top_num}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
+        s.append(f'<text x="{x1}" y="{y_bot_num}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
+        s.append(f'<text x="{x2}" y="{y_bot_num}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
 
         # the two 5V / OFF / 3.3V selector jumpers, one per rail
         def jumper(y0, v):
@@ -632,12 +639,17 @@ class BBDraw:
         # centre channel
         cy0 = self.Y0 + 7 * P + 5; cy1 = self.Y0 + 10 * P - 5
         o.append(f'<rect x="{bx0}" y="{cy0}" width="{bx1-bx0}" height="{cy1-cy0}" fill="#d9d2c2"/>')
-        # rail colour stripes
-        for rname, colr in (("TP", "#d62728"), ("TN", "#1f5fbf"), ("BN", "#1f5fbf"), ("BP", "#d62728")):
-            y = self.Y0 + ROWY[rname] * P
-            o.append(f'<line x1="{bx0+6}" y1="{y-8.5}" x2="{bx1-6}" y2="{y-8.5}" stroke="{colr}" stroke-width="1.3" opacity=".7"/>')
-            sym = "+" if rname in ("TP", "BP") else "−"
-            o.append(f'<text x="{bx0+14}" y="{y+4}" font-size="11" font-weight="bold" fill="{colr}">{sym}</text>')
+        # rail colour stripes: each rail reads, from the outside in, coloured line,
+        # negative row, positive row, coloured line - so the blue line sits above the
+        # negative row and the red line below the positive row, never between the two
+        # hole rows.  Both rails use the same order (see ROWY).
+        for neg, pos in (("TN", "TP"), ("BN", "BP")):
+            yn = self.Y0 + ROWY[neg] * P
+            yp = self.Y0 + ROWY[pos] * P
+            o.append(f'<line x1="{bx0+6}" y1="{yn-8.5}" x2="{bx1-6}" y2="{yn-8.5}" stroke="#1f5fbf" stroke-width="1.3" opacity=".7"/>')
+            o.append(f'<line x1="{bx0+6}" y1="{yp+8.5}" x2="{bx1-6}" y2="{yp+8.5}" stroke="#d62728" stroke-width="1.3" opacity=".7"/>')
+            o.append(f'<text x="{bx0+14}" y="{yn+4}" font-size="11" font-weight="bold" fill="#1f5fbf">−</text>')
+            o.append(f'<text x="{bx0+14}" y="{yp+4}" font-size="11" font-weight="bold" fill="#d62728">+</text>')
         # holes
         for col in range(self.cmin, self.cmax + 1):
             for row in ROWS_TOP + ROWS_BOT:
@@ -1145,6 +1157,9 @@ class BBDraw:
             # Pin 1: MISO (top-left), Pin 2: VCC (top-right)
             # Pin 3: SCK (middle-left), Pin 4: MOSI (middle-right)
             # Pin 5: RESET (bottom-left), Pin 6: GND (bottom-right)
+            # 24 px pitch (not 18) so the two labels of a row can sit on separate
+            # text lines without touching - see draw_panel's legend.
+            pin_gap = 24.0
             cols, rows = 2, 3
             hx = x + 82
             hy = y + 8
@@ -1213,9 +1228,10 @@ class BBDraw:
                 s.append(f'<text x="{px:.1f}" y="{py+2.5:.1f}" font-size="6.5" font-weight="bold" fill="#fff" text-anchor="middle">{p}</text>')
             else:
                 s.append(f'<text x="{px:.1f}" y="{py+3:.1f}" font-size="8" font-weight="bold" fill="#666" text-anchor="middle">×</text>')
-        # Legend on the LEFT of the header, one line per pin that has a lead.
-        # For multi-column headers (2x3 ICSP), stagger the legend horizontally
-        # so labels in different columns don't overlap.
+        # Legend: one label per leaded pin, printed beside ITS OWN pad and joined
+        # to it by a short leader tick.  A 2x3 header has two pads on the same row,
+        # so those two labels are staggered vertically (left-column label above the
+        # row, right-column label below it) instead of being pushed into each other.
         short = {}
         col_of = {}
         for it in self.b.items:
@@ -1224,15 +1240,29 @@ class BBDraw:
                 p = int(it["pin"])
                 short[p] = it.get("label") or ic.pins.get(int(it["pin"]), "")
                 col_of[p] = (p - 1) % cols  # which column of the header
-        # Legend position: left of header, vertically centered on each pin
-        # Column 0 labels sit closest to the header; each further column
-        # is offset 14 px to the left so text never overlaps.
         for p in range(1, pins + 1):
-            if p in short:
-                px, py = pin_coords[p]
-                label = short[p]
-                legend_x = hx - 10 - col_of[p] * 14
-                s.append(f'<text x="{legend_x:.1f}" y="{py+3:.1f}" font-size="7" fill="#1f2937" text-anchor="end" font-weight="500">{esc(label)}</text>')
+            if p not in short:
+                continue
+            px, py = pin_coords[p]
+            label = short[p]
+            colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
+            if cols == 1:
+                lx, ly = hx - 9.0, py + 2.5
+                tick = f'M {lx+2:.1f} {py:.1f} L {px-4.6:.1f} {py:.1f}'
+            elif col_of[p] == 0:
+                # left pad: label on the pad's own row, tick straight across
+                lx, ly = hx - 26.0, py + 2.5
+                tick = f'M {lx+2:.1f} {py:.1f} L {px-4.6:.1f} {py:.1f}'
+            else:
+                # right pad: label on the line below its row (never on the same
+                # line as the left pad's label); the tick runs under the left pad
+                # and rises into its own pad, so it cannot be misread
+                lx, ly = hx - 26.0, py + 13.0
+                tick = (f'M {lx+2:.1f} {ly-2:.1f} L {hx-6:.1f} {py+15:.1f} '
+                        f'L {px-4.6:.1f} {py+15:.1f} L {px-4.6:.1f} {py+3.8:.1f}')
+            s.append(f'<path d="{tick}" fill="none" stroke="{colr}" stroke-width="1" opacity=".6"/>')
+            s.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="7" fill="{colr}" text-anchor="end" '
+                     f'font-weight="600">{esc(label)}</text>')
         return "\n".join(s)
 
     def draw_lead(self, it, new):

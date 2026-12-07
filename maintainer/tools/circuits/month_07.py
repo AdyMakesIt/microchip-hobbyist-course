@@ -164,7 +164,8 @@ def month_07():
     b.two("R5", "49d", "TP49", 2)            # pin 18 RESET pull-up
     # eight LED units on GPA0..GPA7, columns 53-60.  GPA1..GPA7 must cross R5's column,
     # so each takes its own lane above the resistors and drops onto row a.
-    _gpa = {1: dict(via=["45b", "54b"], lane=[0, 6, 0]),
+    _gpa = {0: dict(via=["46b", "53b"], lane=[0, -36, 0]),   # above R5's body
+            1: dict(via=["45b", "54b"], lane=[0, 6, 0]),
             2: dict(via=["44b", "55b"], lane=[0, 12, 0]),
             3: dict(via=["43b", "56b"], lane=[0, 24, 0]),
             4: dict(via=["42b", "57b"], lane=[0, 30, 0]),
