@@ -47,7 +47,7 @@
 <polygon points="529,211 529,229 545,220" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="545" y1="211" x2="545" y2="229" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 535 208 l 7 -7 m -3 0 h 3 v 3 M 543 211 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="537" y="197" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D4</text><text x="537" y="241" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="537" y="197" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D4</text>
 <line x1="564" y1="220" x2="576" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="576" y1="220" x2="590" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <rect x="599" y="214" width="36" height="12" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>

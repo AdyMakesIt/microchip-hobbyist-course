@@ -28,13 +28,13 @@ def month_01_avr():
     c.chain(("J1", 5), ["GND"], 1)
 
     # Build 1 blinks D4 (centre LED); Build 3 adds the rest of the dice LEDs.
-    c.chain(("U1", 2), ["LED:D1:red", "R:R2:680R", "GND"], 3)
-    c.chain(("U1", 3), ["LED:D2:red", "R:R3:680R", "GND"], 3)    
-    c.chain(("U1", 4), ["LED:D3:red", "R:R4:680R",  "GND"], 3)
-    c.chain(("U1", 5), ["LED:D4:red", "R:R5:680R",  "GND"], 1)
-    c.chain(("U1", 6), ["LED:D5:red", "R:R6:680R",  "GND"], 3)
-    c.chain(("U1", 11), ["LED:D6:red", "R:R7:680R", "GND"], 3)
-    c.chain(("U1", 12), ["LED:D7:red", "R:R8:680R", "GND"], 3)
+    c.chain(("U1", 2), ["LED:D1:", "R:R2:680R", "GND"], 3)
+    c.chain(("U1", 3), ["LED:D2:", "R:R3:680R", "GND"], 3)    
+    c.chain(("U1", 4), ["LED:D3:", "R:R4:680R",  "GND"], 3)
+    c.chain(("U1", 5), ["LED:D4:", "R:R5:680R",  "GND"], 1)
+    c.chain(("U1", 6), ["LED:D5:", "R:R6:680R",  "GND"], 3)
+    c.chain(("U1", 11), ["LED:D6:", "R:R7:680R", "GND"], 3)
+    c.chain(("U1", 12), ["LED:D7:", "R:R8:680R", "GND"], 3)
     
     # Switch: Build 2 adds the button, which connects PD0 to GND when pressed.
     c.chain(("U1", 23), ["SW:SW1:ROLL", "GND"], 2)
@@ -115,13 +115,13 @@ def month_01_pic():
     c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1)
     c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 11), ["LED:D1:red", "R:R2:680R",  "GND"], 1)
-    c.chain(("U1", 12), ["LED:D2:red", "R:R3:680R", "GND"], 3)
-    c.chain(("U1", 13), ["LED:D3:red", "R:R4:680R",  "GND"], 3)
-    c.chain(("U1", 14), ["LED:D4:red", "R:R5:680R", "GND"], 3)
-    c.chain(("U1", 15), ["LED:D5:red", "R:R6:680R",  "GND"], 3)
-    c.chain(("U1", 16), ["LED:D6:red", "R:R7:680R", "GND"], 3)
-    c.chain(("U1", 17), ["LED:D7:red", "R:R8:680R", "GND"], 3)
+    c.chain(("U1", 11), ["LED:D1:", "R:R2:680R",  "GND"], 1)
+    c.chain(("U1", 12), ["LED:D2:", "R:R3:680R", "GND"], 3)
+    c.chain(("U1", 13), ["LED:D3:", "R:R4:680R",  "GND"], 3)
+    c.chain(("U1", 14), ["LED:D4:", "R:R5:680R", "GND"], 3)
+    c.chain(("U1", 15), ["LED:D5:", "R:R6:680R",  "GND"], 3)
+    c.chain(("U1", 16), ["LED:D6:", "R:R7:680R", "GND"], 3)
+    c.chain(("U1", 17), ["LED:D7:", "R:R8:680R", "GND"], 3)
     # --- build 2
     c.chain(("U1", 2), ["SW:SW1:ROLL", "GND"], 2)
 
