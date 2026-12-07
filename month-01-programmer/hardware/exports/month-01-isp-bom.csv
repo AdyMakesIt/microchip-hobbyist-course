@@ -12,9 +12,9 @@ C6,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,3
 C7,22pF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,3
 C8,22pF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,3
 C9,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,3
-D1,red,LED,LED_THT:LED_D5.0mm,1
+D1,yellow,LED,LED_THT:LED_D5.0mm,1
 D2,red,LED,LED_THT:LED_D5.0mm,2
-D3,red,LED,LED_THT:LED_D5.0mm,2
+D3,green,LED,LED_THT:LED_D5.0mm,2
 D4,red,LED,LED_THT:LED_D5.0mm,3
 R1,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
 R2,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1

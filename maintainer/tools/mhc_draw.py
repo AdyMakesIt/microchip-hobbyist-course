@@ -446,10 +446,17 @@ class BBDraw:
         return (x1 - 78, y_top - 10, x2 + 44, y_bot + 10)
 
     def draw_mb102(self, it, new):
-        """The MB102 as it looks on the real board: black PCB with chamfered left
-        corners, two 5V/OFF/3.3V jumpers, + and - rail pads at both pin columns,
-        the 3.3V/GND/5V auxiliary header, DC-in jack, USB socket, regulators,
-        trimpot, power switch, LED and the MB102 name.
+        """The MB102 as it looks plugged into a breadboard: black PCB with chamfered
+        left corners, + and - rail pads at both pin columns, the two 5V/OFF/3.3V
+        jumpers centred between the pin columns and an equal distance from the top
+        and bottom edges, a USB type-A socket at the top left and the DC barrel jack
+        at the bottom left (both facing left, cables come in from the left), the
+        green power LED at the left centre with the electrolytic capacitor just right
+        of it, the white ON/OFF switch between the LED and the DC jack with the small
+        8-pin IC beside it, the two AMS1117 regulators (tall bodies, single tab left,
+        three legs right) with three small resistors stacked beside them, the one
+        further resistor between the USB and the LED, the 3.3V/GND/5V tap header
+        below the regulators, and the MB102 name.
 
         Drawn BELOW the wires and parts (see render's order): the module is the
         background board here, so a wire that has to cross it stays visible.
@@ -465,6 +472,8 @@ class BBDraw:
         _, ybp = self.xy((col, "BP"))
         L, T, R, B = self.mb102_rect(it)
         ch = 24
+        cy = (T + B) / 2
+        jcx = (x1 + x2) / 2
         s = []
         if new:
             s.append(f'<rect x="{L-6}" y="{T-6}" width="{R-L+12}" height="{B-T+12}" rx="8" fill="#ffe34d" opacity=".6"/>')
@@ -474,12 +483,27 @@ class BBDraw:
             f'L {L} {B-ch} L {L} {T+ch} Z" fill="#1e2229" stroke="#000" stroke-width="1.5"/>'
         )
 
-        # DC barrel jack (top-left) and USB-A socket (bottom-left), off the breadboard
-        s.append(f'<rect x="{L+12}" y="{T+16}" width="44" height="40" rx="2" fill="#2b2b2b" stroke="#000"/>')
-        s.append(f'<rect x="{L+17}" y="{T+23}" width="34" height="14" rx="1" fill="#0d0d0d" stroke="#555"/>')
-        s.append(f'<text x="{L+34}" y="{T+13}" font-size="7.5" fill="#ddd" text-anchor="middle">DC-in</text>')
-        s.append(f'<rect x="{L+10}" y="{B-66}" width="52" height="46" rx="3" fill="#cfd4dc" stroke="#555"/>')
-        s.append(f'<text x="{L+36}" y="{B-38}" font-size="8" fill="#222" text-anchor="middle">USB</text>')
+        # USB type-A socket at the TOP LEFT, its mating opening on the left edge so
+        # the cable comes in from the left.  Its top edge lines up with the lower set
+        # of the top rail pins.
+        uy = max(ytp, ytn)
+        s.append(f'<rect x="{L+2}" y="{uy}" width="60" height="42" rx="3" fill="#c9ced4" stroke="#7f838a"/>')
+        s.append(f'<rect x="{L+18}" y="{uy+4}" width="41" height="34" rx="2" fill="#eceef1" stroke="#b6b9be"/>')
+        s.append(f'<rect x="{L+2}" y="{uy+5}" width="13" height="32" fill="#33373c" stroke="#6d7076"/>')
+        s.append(f'<rect x="{L+4}" y="{uy+15}" width="9" height="12" fill="#9ba0a7"/>')
+        s.append(f'<rect x="{L+2}" y="{uy+9}" width="7" height="3" fill="#e3e6ea"/>')
+        s.append(f'<rect x="{L+2}" y="{uy+30}" width="7" height="3" fill="#e3e6ea"/>')
+        s.append(f'<text x="{L+38}" y="{uy+26}" font-size="6.5" fill="#3a3f46" text-anchor="middle">USB-A</text>')
+
+        # DC barrel jack at the BOTTOM LEFT, round bore facing out of the left edge,
+        # 2 mm centre pin (positive on this model)
+        jy = B - 54
+        s.append(f'<rect x="{L+18}" y="{jy+4}" width="40" height="36" rx="3" fill="#23262b" stroke="#000"/>')
+        s.append(f'<rect x="{L+24}" y="{jy+11}" width="28" height="22" rx="2" fill="#141619" stroke="#3c4046"/>')
+        s.append(f'<circle cx="{L+14}" cy="{jy+22}" r="13" fill="#41454b" stroke="#8d9199" stroke-width="1.2"/>')
+        s.append(f'<circle cx="{L+14}" cy="{jy+22}" r="8.5" fill="#0c0e10" stroke="#5b5f66"/>')
+        s.append(f'<circle cx="{L+14}" cy="{jy+22}" r="2.4" fill="#d8b25a" stroke="#8a6d24"/>')
+        s.append(f'<text x="{L+38}" y="{jy-4}" font-size="6" fill="#9aa0a8" text-anchor="middle">DC-in</text>')
 
         # rail pads: two sets of + and - pins, at columns col and col+4
         def pad(px, py, sym, side):
@@ -499,23 +523,48 @@ class BBDraw:
         s.append(f'<text x="{x1}" y="{y_bot_num}" font-size="7.5" fill="#ffe34d" text-anchor="middle">1</text>')
         s.append(f'<text x="{x2}" y="{y_bot_num}" font-size="7.5" fill="#ffe34d" text-anchor="middle">5</text>')
 
-        # the two 5V / OFF / 3.3V selector jumpers, one per rail
+        # the two 5V / OFF / 3.3V selector jumpers, one per rail, centred exactly
+        # halfway between the two pin columns
         def jumper(y0, v):
-            s.append(f'<rect x="{x1+16}" y="{y0}" width="24" height="74" rx="3" fill="#e8b90c" stroke="#a8860a"/>')
+            s.append(f'<rect x="{jcx-12}" y="{y0}" width="24" height="74" rx="3" fill="#e8b90c" stroke="#a8860a"/>')
             pos = {"5 V": 0, "OFF": 1, "3.3 V": 2}.get(v, 0)
             for i in range(3):
                 py = y0 + 12 + i * 24
-                s.append(f'<rect x="{x1+22}" y="{py-6}" width="12" height="12" rx="1" fill="#f1c40f" stroke="#8a6d00"/>')
+                s.append(f'<rect x="{jcx-6}" y="{py-6}" width="12" height="12" rx="1" fill="#f1c40f" stroke="#8a6d00"/>')
             py = y0 + 12 + pos * 24
-            s.append(f'<rect x="{x1+18}" y="{py-9}" width="20" height="18" rx="2" fill="#c98a00" stroke="#5a3d00"/>')
-            s.append(f'<line x1="{x1+20}" y1="{py}" x2="{x1+36}" y2="{py}" stroke="#f7e7a0" stroke-width="1.5"/>')
-            s.append(f'<text transform="translate({x1+46},{y0+2}) rotate(90)" font-size="7.5" fill="#ffe34d">5V OFF 3.3</text>')
+            s.append(f'<rect x="{jcx-10}" y="{py-9}" width="20" height="18" rx="2" fill="#c98a00" stroke="#5a3d00"/>')
+            s.append(f'<line x1="{jcx-8}" y1="{py}" x2="{jcx+8}" y2="{py}" stroke="#f7e7a0" stroke-width="1.5"/>')
+            s.append(f'<text transform="translate({jcx+18},{y0+2}) rotate(90)" font-size="7.5" fill="#ffe34d">5V OFF 3.3</text>')
 
         jumper(T + 4, v_top)
-        jumper(B - 88, v_bot)
+        jumper(B - 78, v_bot)
 
-        # 3.3V / GND / 5V auxiliary header (2 rows of 4 pins: 2 for 3.3V, 2 for 5V, 4 for GND)
-        ax, ay = x1 + 2, T + 86
+        # the two AMS1117 regulators on the RIGHT side: one dead centre, the other
+        # in line above it.  Rotated 180 degrees so the body is tall (14 wide, 38
+        # high) with the single tab on the LEFT and the three legs on the RIGHT.
+        for by in (cy - 19, cy - 63):
+            s.append(f'<rect x="{R-70}" y="{by}" width="14" height="38" rx="2" fill="#2b2b2b" stroke="#000"/>')
+            s.append(f'<rect x="{R-68}" y="{by+2}" width="10" height="34" fill="#2f333a" stroke="#666"/>')
+            s.append(f'<text transform="translate({R-63},{by+19}) rotate(90)" font-size="5" fill="#9aa0a8" text-anchor="middle">1117</text>')
+            for k in range(3):
+                s.append(f'<rect x="{R-56}" y="{by+8+k*9}" width="7" height="4" fill="#c9ced4" stroke="#777"/>')
+            s.append(f'<rect x="{R-79}" y="{by+14}" width="9" height="10" fill="#c9ced4" stroke="#777"/>')
+
+        # three small resistors just right of the regulators, stacked one above the
+        # other: the lowest starts at the bottom body edge and they climb upwards,
+        # each about half the regulator body length
+        for i in range(3):
+            ry = cy - i * 25
+            s.append(f'<rect x="{R-36}" y="{ry}" width="7" height="19" rx="1" fill="#b98b52" stroke="#7a5a2e"/>')
+            s.append(f'<rect x="{R-36}" y="{ry}" width="7" height="2.5" fill="#d8dde3"/>')
+            s.append(f'<rect x="{R-36}" y="{ry+16.5}" width="7" height="2.5" fill="#d8dde3"/>')
+            s.append(f'<rect x="{R-36}" y="{ry+5}" width="7" height="2" fill="#5c3f1c"/>')
+            s.append(f'<rect x="{R-36}" y="{ry+12}" width="7" height="2" fill="#2f7d3a"/>')
+            s.append(f'<rect x="{R-36}" y="{ry+14}" width="7" height="2" fill="#7a5a2e"/>')
+
+        # 3.3V / GND / 5V auxiliary header (2 rows of 4 pins), on the RIGHT edge
+        # BELOW the regulators
+        ax, ay = R - 58, cy + 33
         s.append(f'<rect x="{ax}" y="{ay}" width="54" height="28" rx="2" fill="#e8b90c" stroke="#a8860a"/>')
         for r in range(2):
             for c in range(4):
@@ -524,41 +573,44 @@ class BBDraw:
         s.append(f'<text x="{ax+34}" y="{ay-3}" font-size="6.5" fill="#ffe34d" text-anchor="middle">5V</text>')
         s.append(f'<text x="{ax+22}" y="{ay+37}" font-size="6.5" fill="#ffe34d" text-anchor="middle">GND</text>')
 
-        # the two regulators and their SMD capacitors frame
-        s.append(f'<rect x="{x1-8}" y="{T+124}" width="8" height="62" fill="none" stroke="#fff" stroke-width="1"/>')
-        for k in range(3):
-            s.append(f'<rect x="{x1-7}" y="{T+128+k*19}" width="6" height="12" fill="#cfd4dc" stroke="#555"/>')
-            s.append(f'<line x1="{x1-7}" y1="{T+131+k*19}" x2="{x1-1}" y2="{T+131+k*19}" stroke="#a8860a" stroke-width="1.5"/>')
-            s.append(f'<line x1="{x1-7}" y1="{T+137+k*19}" x2="{x1-1}" y2="{T+137+k*19}" stroke="#a8860a" stroke-width="1.5"/>')
+        # one more resistor of the same size, running left to right between the USB
+        # socket and the green LED
+        r6y = ((uy + 42) + (cy - 7)) / 2 - 9.5
+        s.append(f'<rect x="{L+22}" y="{r6y}" width="19" height="7" rx="1" fill="#b98b52" stroke="#7a5a2e"/>')
+        s.append(f'<rect x="{L+22}" y="{r6y}" width="2.5" height="7" fill="#d8dde3"/>')
+        s.append(f'<rect x="{L+38.5}" y="{r6y}" width="2.5" height="7" fill="#d8dde3"/>')
+        s.append(f'<rect x="{L+27}" y="{r6y}" width="2" height="7" fill="#5c3f1c"/>')
+        s.append(f'<rect x="{L+34}" y="{r6y}" width="2" height="7" fill="#2f7d3a"/>')
+        s.append(f'<rect x="{L+36}" y="{r6y}" width="2" height="7" fill="#7a5a2e"/>')
 
-        for i in range(2):
-            ry = T + 128 + i * 36
-            s.append(f'<rect x="{x1+2}" y="{ry}" width="34" height="26" rx="2" fill="#2b2b2b" stroke="#000"/>')
-            s.append(f'<rect x="{x1+36}" y="{ry+6}" width="6" height="14" fill="#9aa0a6" stroke="#555"/>')
-            for k in range(3):
-                s.append(f'<line x1="{x1+2}" y1="{ry+6+k*7}" x2="{x1-4}" y2="{ry+6+k*7}" stroke="#9aa0a6" stroke-width="2"/>')
+        # green power LED at the vertical centre of the left edge, and the one
+        # electrolytic capacitor just to its right
+        s.append(f'<circle cx="{L+15}" cy="{cy}" r="7" fill="#2ecc71" stroke="#145a32"/>')
+        s.append(f'<circle cx="{L+13}" cy="{cy-2}" r="2" fill="#a8f0c0"/>')
+        s.append(f'<circle cx="{L+49}" cy="{cy}" r="12.5" fill="#2a2e34" stroke="#000"/>')
+        s.append(f'<circle cx="{L+49}" cy="{cy}" r="10" fill="none" stroke="#8f959d" stroke-width="1.2"/>')
+        s.append(f'<path d="M {L+39} {cy} A 10 10 0 0 1 {L+59} {cy}" fill="#3b4048" stroke="#8f959d" stroke-width="1.2"/>')
+        s.append(f'<rect x="{L+37}" y="{cy+3}" width="3" height="9" fill="#d8dde3"/>')
 
-        # trimpot ("10", 4.2V) and the green power LED
-        px, py = x1 + 61, T + 86
-        s.append(f'<circle cx="{px}" cy="{py}" r="12" fill="#1e2229" stroke="#888" stroke-width="1.5"/>')
-        s.append(f'<circle cx="{px}" cy="{py}" r="8" fill="#cfd4dc" stroke="#555"/>')
-        s.append(f'<text transform="translate({px},{py}) rotate(90)" font-size="6.5" fill="#333" text-anchor="middle">10</text>')
-        s.append(f'<rect x="{px+14}" y="{py+2}" width="24" height="10" rx="1" fill="#111" stroke="#888"/>')
-        s.append(f'<text x="{px+26}" y="{py+9}" font-size="5.5" fill="#ddd" text-anchor="middle">4.2V</text>')
-        s.append(f'<circle cx="{R-11}" cy="{T+116}" r="6" fill="#2ecc71" stroke="#145a32"/>')
-        s.append(f'<circle cx="{R-13}" cy="{T+114}" r="1.8" fill="#a8f0c0"/>')
+        # the white ON/OFF switch on the left edge, between the LED and the DC jack,
+        # with the small 8-pin IC beside it
+        sy = cy + 33
+        s.append(f'<rect x="{L+4}" y="{sy}" width="26" height="36" rx="3" fill="#f2f2f2" stroke="#555"/>')
+        s.append(f'<rect x="{L+9}" y="{sy+6}" width="16" height="24" rx="2" fill="#dfe3e8" stroke="#9aa0a8"/>')
+        s.append(f'<rect x="{L+11}" y="{sy+14}" width="12" height="8" rx="1" fill="#33373c"/>')
+        s.append(f'<text x="{L+17}" y="{sy+48}" font-size="5.5" fill="#9aa0a8" text-anchor="middle">ON/OFF</text>')
+        s.append(f'<rect x="{L+37}" y="{sy}" width="12" height="36" rx="1.5" fill="#23262b" stroke="#000"/>')
+        s.append(f'<circle cx="{L+43}" cy="{sy+5}" r="2.2" fill="#4b5159" stroke="#6d7076"/>')
+        for k in range(4):
+            s.append(f'<rect x="{L+32}" y="{sy+4+k*8}" width="5" height="3" fill="#c9ced4" stroke="#777"/>')
+            s.append(f'<rect x="{L+49}" y="{sy+4+k*8}" width="5" height="3" fill="#c9ced4" stroke="#777"/>')
 
-        # the white power switch
-        s.append(f'<rect x="{x1+72}" y="{T+102}" width="26" height="22" rx="3" fill="#f2f2f2" stroke="#555"/>')
-        s.append(f'<rect x="{x1+78}" y="{T+108}" width="14" height="10" rx="1" fill="#cfd4dc" stroke="#888"/>')
-
-        # name and selected voltage, rotated down the right-hand side
-        tx, ty = R - 9, B - 116
-        v_summary = v_top if v_top == v_bot else f"{v_top} / {v_bot}"
+        # name only (the voltage is already on the two selectors), rotated in the
+        # free column just right of the electrolytic and made larger
+        tx, ty = x2 - 53, cy - 21
         s.append(
             f'<g transform="translate({tx},{ty}) rotate(90)">'
-            f'<text x="0" y="0" font-size="11" font-weight="bold" fill="#fff">MB102</text>'
-            f'<text x="0" y="13" font-size="8" fill="#ffe34d">{esc(v_summary)}</text>'
+            f'<text x="0" y="0" font-size="14" font-weight="bold" fill="#fff">MB102</text>'
             f'</g>'
         )
         return "\n".join(s)

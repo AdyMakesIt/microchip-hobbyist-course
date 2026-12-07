@@ -51,7 +51,7 @@
 <polygon points="859,73 859,91 875,82" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="875" y1="73" x2="875" y2="91" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 865 70 l 7 -7 m -3 0 h 3 v 3 M 873 73 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="867" y="59" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D3</text><text x="867" y="103" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="867" y="59" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D3</text><text x="867" y="103" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">green</text>
 <line x1="894" y1="82" x2="906" y2="82" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="906" y1="82" x2="920" y2="82" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="920" y1="82" x2="920" y2="88"/><line x1="910" y1="88" x2="930" y2="88"/><line x1="914" y1="92" x2="926" y2="92"/><line x1="917.5" y1="96" x2="922.5" y2="96"/></g><text x="934" y="95" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -77,7 +77,7 @@
 <polygon points="859,165 859,183 875,174" fill="#fff" stroke="#222" stroke-width="1.8"/>
 <line x1="875" y1="165" x2="875" y2="183" stroke="#222" stroke-width="1.8"/>
 <path d="M 865 162 l 7 -7 m -3 0 h 3 v 3 M 873 165 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#222" stroke-width="1.1"/>
-<text x="867" y="151" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">D1</text><text x="867" y="195" font-size="10" font-weight="600" fill="#222" text-anchor="middle">red</text>
+<text x="867" y="151" font-size="10" font-weight="bold" fill="#222" text-anchor="middle">D1</text><text x="867" y="195" font-size="10" font-weight="600" fill="#222" text-anchor="middle">yellow</text>
 <line x1="894" y1="174" x2="906" y2="174" stroke="#222" stroke-width="1.8"/>
 <line x1="906" y1="174" x2="920" y2="174" stroke="#222" stroke-width="1.8"/>
 <g stroke="#222" stroke-width="1.8"><line x1="920" y1="174" x2="920" y2="180"/><line x1="910" y1="180" x2="930" y2="180"/><line x1="914" y1="184" x2="926" y2="184"/><line x1="917.5" y1="188" x2="922.5" y2="188"/></g><text x="934" y="187" font-size="9" fill="#222" text-anchor="start">GND</text>
