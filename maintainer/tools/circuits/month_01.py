@@ -49,7 +49,7 @@ def month_01_avr():
     b.wire("16c", "TP16", 1, "+5V"); b.wire("14c", "TN14", 1, "GND"); b.two("C2", "16d", "14d", 1)
     b.two("R1", "8i", "BP8", 1)
     b.lead("J1", 4, "8h", 1, "RESET"); b.lead("J1", 1, "18c", 1, "MISO"); b.lead("J1", 2, "17c", 1, "SCK")
-    b.lead("J1", 3, "19c", 1, "MOSI"); b.lead("J1", 5, "TN6", 1, "GND")
+    b.lead("J1", 3, "19c", 1, "MOSI"); b.lead("J1", 5, "TN35", 1, "GND")
 
     # D1 (Build 3, PD0): top-left (cols 26-27, top row e)
     b.wire("9j", "26d", 3, "PD0", via=["25j", "25d"], lane=[-13, -9, -5])
@@ -140,7 +140,7 @@ def month_01_pic():
     # reset + programmer (same holes the AVR track uses for reset and the programmer GND lead)
     b.two("R1", "8i", "BP8", 1)              # MCLR pull-up
     b.lead("J1", 1, "8h", 1, "MCLR")
-    b.lead("J1", 3, "TN6", 1, "VSS")
+    b.lead("J1", 3, "TN35", 1, "VSS")
     b.lead("J1", 4, "8c", 1, "PGD")
     b.lead("J1", 5, "9c", 1, "PGC")
     # Build 1 blinks D4 (RC3) in the centre unit (col 29), the same LED the AVR track blinks.
