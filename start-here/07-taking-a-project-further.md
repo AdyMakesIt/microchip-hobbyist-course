@@ -7,11 +7,11 @@ The course gives you a head start.
 
 Every month's `hardware/` folder contains:
 
-| File                    | What it is                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------- |
-| `exports/*-bom.csv`     | the **parts list**: every part, its value, and a *suggested* KiCad footprint              |
-| `exports/*-netlist.csv` | the **connection list**: every wire, as the pins it joins                                 |
-| `kicad/`                | the **KiCad schematic**, when one has been drawn (see the status table in the repository) |
+| File                    | What it is                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `exports/*-bom.csv`     | the **parts list**: every part, its value, and a *suggested* KiCad footprint |
+| `exports/*-netlist.csv` | the **connection list**: every wire, as the pins it joins                    |
+| `kicad/`                | the **KiCad schematic**, when one has been drawn for this month              |
 
 The pictures in `images/` are for building on a breadboard; these files are for designing a board.
 
@@ -38,4 +38,4 @@ The pictures in `images/` are for building on a breadboard; these files are for 
 * Print the board at 1:1 scale on paper and lay your real parts on it to check the footprints.
 * Treat the first board as a **prototype**. Expect to change something.
 
-If you design a board for one of the projects, consider sharing it: see the notes in the repository's maintainer guide on committing KiCad files.
+If you design a board for one of the projects, consider sharing it: open an issue and attach the KiCad files and a photo of the finished board.

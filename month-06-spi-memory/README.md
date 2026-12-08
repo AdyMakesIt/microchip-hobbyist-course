@@ -20,9 +20,7 @@ Do them in order. Each ends with a **pass check**.
 |  2  | [The SRAM](month-06-build-2-sram.md)                      | the 23LC1024 on the same three wires | two chips can share a bus, each with its own chip select |
 |  3  | [Fast and slow memory](month-06-build-3-fast-and-slow.md) | a button                             | you can measure how much slower the EEPROM is            |
 
-**Status:** the logic of all three programs, including the SPI module, the pin mapping, both memory chips (the EEPROM's write-enable, status polling and 5 ms busy time; the SRAM's modes) and the timing measurement,
-has been tested against a simulated PIC24 (see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures are machine-checked against the schematics.
-Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
+**Status:** the logic of all three programs, including the SPI module and both memory chips, has been tested in simulation. Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
 
 ## What you need
 

@@ -21,9 +21,7 @@ Do them in order. Each ends with a **pass check**.
 |  2  | [Say hello to the EEPROM](month-05-build-2-eeprom-hello.md)        | the 24LC512, eight LEDs                     | you can store and fetch a byte               |
 |  3  | [Memory that survives power-off](month-05-build-3-boot-counter.md) | a button                                    | a counter that remembers across power cycles |
 
-**Status:** the logic of all three programs, including the I2C conversation with a simulated EEPROM (16-bit addresses, pages, the 5 ms busy time, and several simulated power cycles),
-has been tested (see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures are machine-checked against the schematics.
-Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
+**Status:** the logic of all three programs, including the I2C conversation with a simulated EEPROM, has been tested in simulation. Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
 
 ## What you need
 

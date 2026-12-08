@@ -20,9 +20,7 @@ Do them in order. Each ends with a **pass check**.
 |  2  | [SPI hello](month-07-avr-build-2-spi-hello.md)        | the MCP23S17 on four more wires       | SPI, chip select and a second expander work           |
 |  3  | [Both: 16 LEDs](month-07-avr-build-3-sixteen-leds.md) | seven more LEDs on each expander      | two buses can run side by side in one program         |
 
-**Status:** the logic of all three programs, including the ATmega328P's TWI and SPI modules, both expanders (registers, addressing, chip select, read-back) and the sixteen-LED pattern,
-has been tested against a simulated ATmega328P (see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures are machine-checked against the schematics.
-Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
+**Status:** the logic of all three programs, including the TWI and SPI hardware modules and the sixteen-LED pattern, has been tested in simulation. Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
 
 ## What you need
 

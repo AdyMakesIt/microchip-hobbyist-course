@@ -126,18 +126,18 @@ def generate():
         existing = {os.path.basename(p)[:-2] for p in glob.glob(os.path.join(mp, "*.X"))}
         lines = [f"# MPLAB X projects: {full_title}", "",
                  f"Complete MPLAB X projects for this month's PIC builds: **device {device}**, **compiler {compiler}**, tool **PICkit 3**{' (' + note + ')' if note else ''}.", "",
-                 "Each project is a folder ending in `.X`. Open it with **File → Open Project** in MPLAB X. A project is added here only **after** its build has compiled and run on a real board.", "",
+                 "Each project is a folder ending in `.X`. Open it with **File → Open Project** in MPLAB X.", "",
                  "| Build | Project folder | Status |", "|---|---|---|"]
         for b in pic:
             lines.append(f"| `code/{b}/main.c` | `{b}.X` | {'present' if b in existing else 'not yet exported'} |")
-        lines += ["", "How projects are added: see the [projects and hardware guide](../../../maintainer/PROJECTS_AND_HARDWARE_GUIDE.md).", ""]
+        lines += [""]
         if pic: write(os.path.join(mp, "README.md"), "\n".join(lines))
         # per-month projects README
         pr = [f"# Ready-to-open projects: {full_title}", "", "Complete, working projects for every build in this month, so you can open one and run it without typing.", "",
               "| Folder | What is in it |", "|---|---|"]
-        if pic: pr.append("| [`mplabx/`](mplabx/README.md) | MPLAB X projects for the PIC builds (added after each has been bench-tested) |")
+        if pic: pr.append("| [`mplabx/`](mplabx/README.md) | MPLAB X projects for the PIC builds |")
         if avr: pr.append("| [`platformio/`](platformio/) | PlatformIO projects for the ATmega328P builds: open the folder in VS Code and press Build and Upload |")
-        pr += ["", "The source on the build pages comes from `../code/`; these projects always hold an identical copy (checked automatically).", ""]
+        pr += ["", "The program on each build page is the same as the one in these projects, so you can type it yourself or open it ready-made.", ""]
         write(os.path.join(base, "projects", "README.md"), "\n".join(pr))
     # ISP Arduino sketch
     pb = os.path.join(ROOT, "month-01-programmer")

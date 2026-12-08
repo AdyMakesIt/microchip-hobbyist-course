@@ -18,9 +18,7 @@ Do them in order. Each ends with a **pass check**.
 |  2  | [Meet the real-time clock](month-04-build-2-rtc-hello.md) | the MCP7940N, its crystal, five more LEDs  | the clock keeps time and the PIC can read it         |
 |  3  | [The binary clock](month-04-build-3-binary-clock.md)      | two mode LEDs and a button                 | the finished clock                                   |
 
-**Status:** the logic of all three programs, including the I2C conversation with a simulated clock chip (oscillator start, BCD times, minute and midnight rollover),
-has been tested (see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures are machine-checked against the schematics.
-Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
+**Status:** the logic of all three programs, including the I2C conversation with a simulated clock chip, has been tested in simulation. Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
 
 ## What you need
 

@@ -95,14 +95,15 @@ This folder holds everything you need to turn this month's circuit into a printe
 
 | Folder | What is in it |
 |---|---|
-| [`kicad/`](kicad/README.md) | the **KiCad** schematic and project files (see the note there) |
-| [`exports/`](exports/) | **parts lists** (`*-bom.csv`, with suggested KiCad footprints) and **connection lists** (`*-netlist.csv`, every wire and the pins on it), generated from the same circuit description as the pictures |
+| [`kicad/`](kicad/README.md) | the **KiCad** schematic and project files, if one has been drawn for this month |
+| [`exports/`](exports/) | **parts lists** (`*-bom.csv`, with suggested KiCad footprints) and **connection lists** (`*-netlist.csv`, every wire and the pins on it), the same parts and wires as the pictures |
 
 The pictures in `../images/` show the circuit on a breadboard. The files here are for designing a board. How to use them: [Taking a project further]({up}start-here/07-taking-a-project-further.md).
 """
 KICAD_README = """# KiCad project files: {title}
 
-Put this month's KiCad project here. Use these names so every month looks the same:
+A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
+this month with the others:
 
 | File | Name |
 |---|---|
@@ -111,12 +112,12 @@ Put this month's KiCad project here. Use these names so every month looks the sa
 | PCB (if you make one) | `{slug}.kicad_pcb` |
 | schematic printed to PDF | `{slug}-schematic.pdf` (so people can read it without KiCad) |
 
-Rules:
+Tips:
 
-* One KiCad project per month. Mark which build each ISPelongs to with a **field** (for example `Build = 2`), or draw one sheet per build.
-* Use KiCad's standard symbol and footprint libraries. If a part is missing, make it in KiCad's editors and store the library **in this folder** (`mhc-parts.kicad_sym`, `mhc-parts.pretty/`), so the project opens on any computer.
+* One project per month. To show which build it matches, add a **field** (for example `Build = 2`), or draw one sheet per build.
+* Use KiCad's standard symbol and footprint libraries. If a part is missing, make it in KiCad's editors and keep the library **in this folder** (`mhc-parts.kicad_sym`, `mhc-parts.pretty/`), so the project opens on any computer.
 * Use the **parts list** in `../exports/` for values and footprints, and the **connection list** to check your wiring.
-* Do **not** commit KiCad backups or caches (the repository's `.gitignore` already excludes them).
+* You do not need to keep KiCad backups or caches.
 
 {status}"""
 

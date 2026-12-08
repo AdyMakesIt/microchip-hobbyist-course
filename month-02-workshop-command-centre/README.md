@@ -23,10 +23,7 @@ Do them in order. Each ends with a **pass check**.
 |  3  | [Eight LEDs and a button](month-02-build-3-led-chase.md)        | seven more LEDs, button 1                        | writing and reading through the expander     |
 |  4  | [Workshop Command Centre](month-02-build-4-command-centre.md)   | button 2, piezo                                  | the finished project                         |
 
-**Status:** the logic of all four programs, including the I2C protocol and its timing, has been tested against a
-simulated MCP23017 (see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures have been machine-checked
-against the schematics. Nothing here has been run on a real bench *in this new format* yet. If something does not work,
-that is useful information, so please report it.
+**Status:** the logic of all four programs, including the I2C protocol and its timing, has been tested in simulation. Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
 
 ## What you need
 

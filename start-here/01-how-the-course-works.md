@@ -22,13 +22,13 @@ month-NN-name/
   README.md                 what you build, what to order, the list of builds
   month-NN-build-1-....md   one short page per build
   month-NN-build-2-....md
-  month-NN-bench.md         bench validation sheet
+  month-NN-bench.md         printable validation sheet
   images/                   a schematic and a breadboard picture for every build
-  photos/                   Pictures of completed circuits on Breadboard/PCB
+  photos/                   photos of finished circuits, when we have them
   code/                     one folder per build, each with a complete main.c
-  hardware/exports          BOM and net list
-  hardware/kicad            KiCad Projects if Applicable
-  projects                  completed Arduino/PlatformIO/MPLab projects                 
+  hardware/exports/         parts list (BOM) and connection list
+  hardware/kicad/           KiCad files, when a board has been drawn
+  projects/                 ready-to-open PlatformIO, MPLAB X or Arduino projects
 ```
 
 A **build** is one small step that ends with something you can see working. You never build more than one step at a time.
@@ -55,11 +55,11 @@ A **build** is one small step that ends with something you can see working. You 
 
 Each build page shows how far it has been checked. We are honest about this:
 
-| Level                          | Meaning                                                                                                                                                                      |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Logic tested in simulation** | the program was run on a PC against a model of the chip's pins and the other chips, and behaved as described (see [the verification log](../maintainer/VERIFICATION_LOG.md)) |
-| **Compiled**                   | built with Microchip's XC compiler without errors                                                                                                                            |
-| **Bench tested**               | built on a real breadboard and every pass check ticked                                                                                                                       |
+| Level                          | Meaning                                                                                        |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| **Logic tested in simulation** | the program was run on a PC against a model of the chips it talks to, and behaved as described |
+| **Compiled**                   | built with Microchip's XC compiler without errors                                              |
+| **Bench tested**               | built on a real breadboard and every pass check ticked                                         |
 
 A build is only "finished" when it is **bench tested**. Until then, treat the pages as a careful draft and tell us what you find.
 

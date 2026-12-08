@@ -4,7 +4,7 @@
 
 ## 1. One-time starter kit
 
-The [purchasing plan](purchasing-plan.md) turns this into exact quantities and shows which round to buy each part in, with links. This page explains the thinking.
+The [purchasing plan](purchasing-plan.md) turns this into exact quantities and shows which round to buy each part in, with links. This page explains what to look for.
 
 Buy this once. Prices are **rough hobby-market guides, not quotes**; they vary by supplier and change often.
 
@@ -24,7 +24,7 @@ Buy this once. Prices are **rough hobby-market guides, not quotes**; they vary b
 | **AVR programmer: USBasp** *or* an **Arduino Uno R3** | either works as the ATmega328P programmer (see [AVR setup](03-avr-setup.md)); a USBasp costs a few pounds, an Uno you may already own |         £2–5 |
 | USB cables / chargers                                 | for the PICkit and the breadboard supply                                                                                              | have already |
 
-*Optional extras for the Month 1 AVR programmer (ISP) are listed in that part's own page.*
+*Optional extras for the optional AVR programmer build (Month 1 ISP) are listed on [its own page](../month-01-programmer/README.md).*
 
 A realistic one-off total is **about £45–£95**, and almost all of it is reusable for all 24 months.
 
@@ -40,7 +40,7 @@ The same rules apply every time:
 * **Choose the through-hole package** (named SPDIP, PDIP or DIP in the part number's suffix). Surface-mount packages cannot be used on a breadboard.
 * **Use the exact part number** from the month's page. Near-identical part numbers can be a different package or a different supply voltage.
 * **Check Microchip's current sample rules** (limits per part, per order and per account, and which countries and email addresses qualify) before you order. They change over time.
-* **If a chip is out of stock or your order is declined,** report it. The month's page can be changed to suit.
+* **If a chip is out of stock or your order is declined,** report it, so the page can be corrected for everyone.
 
 Order the chips for a month **a few weeks before you need them**, since delivery times vary.
 
@@ -54,6 +54,6 @@ Order the chips for a month **a few weeks before you need them**, since delivery
 
 * [Purchasing plan](purchasing-plan.md): the global guide to what to order each month and what to buy ahead in bulk.
 * [Parts catalogue](parts-catalogue.md): the specification of every part, with links.
-* Each month's `README.md` has a parts list **counted automatically from that month's circuit**.
+* Each month's `README.md` lists the parts that month uses, with the exact quantities.
 
 Next: [AVR software and programmer setup](03-avr-setup.md)

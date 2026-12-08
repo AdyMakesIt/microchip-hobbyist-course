@@ -27,8 +27,7 @@ The USBasp stays the quicker everyday tool. Skip ISP if you would rather move on
 | B2  | [Turn it into a programmer](month-01-isp-build-2-programmer.md)       | two status LEDs                          | the chip is running the programmer software         |
 | B3  | [Program a second chip](month-01-isp-build-3-program-a-chip.md)       | a second ATmega328P board and four wires | your programmer really programs another chip        |
 
-**Status:** the wiring in the pictures is machine-checked against the schematics. The programs are Arduino's standard examples plus a ten-line blink sketch.
-Nothing here has been run on a real bench yet. Please report what you find.
+**Status:** the wiring in the pictures matches the schematics, and the programs are Arduino's standard examples plus a ten-line blink sketch. Nothing here has been run on a real bench yet. Please report what you find.
 
 ## What you need
 

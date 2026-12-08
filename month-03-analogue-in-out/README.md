@@ -20,9 +20,7 @@ Do them in order. Each ends with a **pass check**.
 |  2  | [Add the DAC](month-03-build-2-dac.md)                         | the MCP4822 and an LED                        | the chip can output exact voltages     |
 |  3  | [Loop the DAC back into the ADC](month-03-build-3-loopback.md) | one wire                                      | both converters check each other       |
 
-**Status:** the logic of all three programs, including the SPI protocol and its timing, has been tested against simulated MCP3008 and MCP4822 chips
-(see [`../maintainer/VERIFICATION_LOG.md`](../maintainer/VERIFICATION_LOG.md)). The wiring pictures are machine-checked against the schematics.
-Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
+**Status:** the logic of all three programs, including the SPI protocol and its timing, has been tested in simulation. Nothing here has been run on a real bench yet. If something does not work, that is useful information, so please report it.
 
 ## What you need
 

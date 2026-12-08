@@ -5,11 +5,10 @@
 [![CI](https://github.com/AdyMakesIt/microchip-hobbyist-course/actions/workflows/check.yml/badge.svg)](https://github.com/AdyMakesIt/microchip-hobbyist-course/actions/workflows/check.yml)
 
 Learn to build with Microchip's **PIC** and **AVR** microcontrollers on a breadboard, one small project a month,
-using **free chip samples** with a **low-cost PICkit 3 programmer** and a **USB/ASP programmer**. No soldering. No degree needed.
+using **free chip samples**, a low-cost **PICkit 3** programmer, and a **USBasp** (or an Arduino Uno you may already own) as the AVR programmer. No soldering. No degree needed.
 
-> **Status: Months 1 to 7 are complete.** Their programs are tested in simulation and their wiring is machine-checked,
-> but they still need their first **bench test** on real hardware (see [the verification log](maintainer/VERIFICATION_LOG.md)).
-> Months 8 to 24 are in preparation.
+> **Status: Months 1 to 7 are complete.** Their programs have been checked in simulation, but none of them has been
+> built on a real bench yet. Months 8 to 24 are in preparation.
 
 ## Start here
 
@@ -58,8 +57,8 @@ using **free chip samples** with a **low-cost PICkit 3 programmer** and a **USB/
 
 * **One folder per month** with the pages, pictures and code together.
 * **One short page per build**, each ending in a pass check.
-* **Plain-C programs** you can read from top to bottom. No generated code in the early months.
-* **Every circuit is drawn from one description** and the breadboard layout is **machine-checked** against the schematic.
+* **Plain-C programs** you can read from top to bottom.
+* **Every breadboard picture matches its schematic**, so you can check your wiring against either one.
 * **Hole-by-hole assembly tables** instead of "wire it like the picture".
 * **Fault codes** on the heartbeat LED, so a failure tells you *what* failed.
 * **Honest status labels** on every page.
@@ -68,16 +67,16 @@ using **free chip samples** with a **low-cost PICkit 3 programmer** and a **USB/
 
 ```text
 README.md                          this page
-start-here/                        introduction, overview, ordering and purchasing, setup, basics, troubleshooting
+start-here/                        introduction, overview, ordering, purchasing, setup, basics, troubleshooting
 month-01-electronic-dice/          pages + images + code, all together
+month-01-programmer/               optional: build your own AVR programmer
 month-02-workshop-command-centre/  pages + images + code, all together
-month-03-analogue-in-out/          (and months 4 and 5, the same layout)
-maintainer/                        tests, diagram tools, GitHub guide, verification log
+month-03-analogue-in-out/          the same layout for every month, 3 to 7
 ```
 
-## For maintainers and contributors
+## Contributing
 
-See [maintainer/README.md](maintainer/README.md).
+Spotted a mistake, or built a month on real hardware? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
