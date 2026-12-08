@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1046 1286" width="1046" height="1286" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1046 1306" width="1046" height="1306" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 1 ISP (ATmega328P) - Build B1 - The minimum ATmega328P board: schematic</text>
+<line x1="14" y1="40" x2="31" y2="40" stroke="#0a7a2f" stroke-width="3"/><text x="38" y="44" font-size="11.5" fill="#444">Green = parts added in THIS build.</text>
 
-<g transform="translate(0,34)">
+<g transform="translate(0,54)">
 <rect x="20" y="40" width="208" height="218" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="124.0" y="57" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J2  USB-serial adapter</text>
 <text x="220" y="86" font-size="11" fill="#111" text-anchor="end">GND  <tspan font-weight="bold"></tspan></text>
@@ -70,7 +71,7 @@
 <polygon points="859,165 859,183 875,174" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="875" y1="165" x2="875" y2="183" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 865 162 l 7 -7 m -3 0 h 3 v 3 M 873 165 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="867" y="151" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D1</text><text x="867" y="195" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">yellow</text>
+<text x="867" y="151" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D1</tspan><tspan dx="3.5" font-weight="600">yellow</tspan></text>
 <line x1="894" y1="174" x2="906" y2="174" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="906" y1="174" x2="920" y2="174" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="920" y1="174" x2="920" y2="180"/><line x1="910" y1="180" x2="930" y2="180"/><line x1="914" y1="184" x2="926" y2="184"/><line x1="917.5" y1="188" x2="922.5" y2="188"/></g><text x="934" y="187" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>

@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 712" width="796" height="712" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 732" width="796" height="732" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 1 (ATmega328P) - AVR Build 3 - The dice (seven LEDs): schematic</text>
+<line x1="14" y1="40" x2="31" y2="40" stroke="#0a7a2f" stroke-width="3"/><text x="38" y="44" font-size="11.5" fill="#444">Green = parts added in THIS build.</text>
 
-<g transform="translate(0,34)">
+<g transform="translate(0,54)">
 <rect x="20" y="60" width="175" height="264" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="107.5" y="77" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J1  ISP programmer</text>
 <text x="187" y="106" font-size="11" fill="#111" text-anchor="end">MISO  <tspan font-weight="bold"></tspan></text>

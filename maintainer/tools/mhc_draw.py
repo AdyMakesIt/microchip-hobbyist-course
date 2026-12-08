@@ -679,14 +679,20 @@ class BBDraw:
 
     def render(self):
         b, upto = self.b, self.upto
-        W = self.X0 + (self.cmax - self.cmin + 1) * P + 40
+        self.labels = []
+        self._labelbox = []
+        self.panels = self.lead_panels()
+        self._leadcor = {}
+        bx0 = self.X0 - 38; bx1 = self.X0 + (self.cmax - self.cmin) * P + 38
+        by0 = self.Y0 - 22; by1 = self.Y0 + 17 * P + 22
+        W = bx1 + 40
+        if self.panels:
+            W = max(W, max(x + w for x, _, w, _ in self.panels.values()) + 24)
         H = self.Y0 + 19 * P + 44
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" font-family="{FONT}">']
         o.append(f'<rect width="100%" height="100%" fill="#ffffff"/>')
         o.append(f'<text x="14" y="26" font-size="17" font-weight="bold" fill="#111">{esc(self.title)}</text>')
         o.append(f'<text x="14" y="46" font-size="11.5" fill="#444">Yellow glow = parts to add in THIS build.</text>')
-        bx0 = self.X0 - 38; bx1 = self.X0 + (self.cmax - self.cmin) * P + 38
-        by0 = self.Y0 - 22; by1 = self.Y0 + 17 * P + 22
         o.append(f'<rect x="{bx0}" y="{by0}" width="{bx1-bx0}" height="{by1-by0}" rx="6" fill="#f4efe6" stroke="#b9b09f" stroke-width="1.5"/>')
         # centre channel
         cy0 = self.Y0 + 7 * P + 5; cy1 = self.Y0 + 10 * P - 5
@@ -725,12 +731,9 @@ class BBDraw:
                 o.append(f'<text x="{x}" y="{self.Y0+2.05*P}" font-size="9" fill="#7a725f" text-anchor="middle">{col}</text>')
                 o.append(f'<text x="{x}" y="{self.Y0+15.15*P}" font-size="9" fill="#7a725f" text-anchor="middle">{col}</text>')
         # programmer panels sit UNDER the leads (so a lead visibly starts at its pin)
-        # and the leads sit UNDER the module, which hides the part of the cable that
-        # would otherwise scribble across the MB102's face.
-        self.labels = []
-        self.panels = self.lead_panels()
-        # items (draw order: module PCB, IC body, wires, small parts, off-board leads)
-        order = {"mb102": -0.5, "ic": 0, "wire": 1, "R": 2, "C": 2, "LED": 2, "PIEZO": 2, "XTAL": 2, "POT": 2, "SW": 2, "lead": -1, "battery": 3}
+        # and the leads sit ABOVE the parts, so a cable can never be hidden again
+        # items (draw order: module PCB, IC body, wires, small parts, leads)
+        order = {"mb102": -0.5, "ic": 0, "wire": 1, "R": 2, "C": 2, "LED": 2, "PIEZO": 2, "XTAL": 2, "POT": 2, "SW": 2, "lead": 2.5, "battery": 3}
         wi = 0
         for it in sorted([i for i in b.items if i["build"] <= upto <= i.get("until", 99)], key=lambda i: order[i["kind"]]):
             new = it["build"] == upto
@@ -888,12 +891,15 @@ class BBDraw:
     LANE = 6.0   # px a lane runs beside the hole row/column it follows
 
     def _bodies(self):
+        if hasattr(self, "_bodycache"):
+            return self._bodycache
         out = []
         for it in self.b.items:
             if it["build"] <= self.upto <= it.get("until", 99):
                 s = self._shape(it)
                 if s:
                     out.append(s[2])
+        self._bodycache = out
         return out
 
     @staticmethod
@@ -932,7 +938,230 @@ class BBDraw:
             return (x + dx, y + dy)
         return self.xy(parse_hole(v))
 
+    # ---- flat default routes (wires that have no explicit `via`) -------------
+    @staticmethod
+    def _seg_dist(p, q, pt):
+        """Distance from pt to the segment p-q."""
+        px, py = pt; ax, ay = p; bx, by = q
+        dx, dy = bx - ax, by - ay
+        L2 = dx * dx + dy * dy
+        if L2 < 1e-9:
+            return math.hypot(px - ax, py - ay)
+        t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+        return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+    def _hole_rows(self):
+        """Holes binned by rounded y and by rounded x, so a run only tests the
+        holes it could actually touch (the next row/column is 13 px away)."""
+        if not hasattr(self, "_hbin"):
+            rows, cols = {}, {}
+            for col in range(self.cmin, self.cmax + 1):
+                for row in "abcdefghij":
+                    x, y = self.xy((col, row))
+                    rows.setdefault(round(y), []).append((x, y))
+                    cols.setdefault(round(x), []).append((x, y))
+            for row in ("TN", "TP", "BN", "BP"):
+                for col in range(self.cmin, self.cmax + 1):
+                    x, y = self.xy((col, row))
+                    rows.setdefault(round(y), []).append((x, y))
+                    cols.setdefault(round(x), []).append((x, y))
+            self._hbin = (rows, cols)
+        return self._hbin
+
+    def _holes_near(self, segs):
+        """Holes within 8 px of any run, deduplicated."""
+        rows, cols = self._hole_rows()
+        out, seen = [], set()
+        for (x0, y0), (x1, y1) in segs:
+            if abs(y1 - y0) < .5:            # horizontal
+                bins = [v for k, v in rows.items() if abs(k - y0) < 9]
+            else:                            # vertical
+                bins = [v for k, v in cols.items() if abs(k - x0) < 9]
+            for lst in bins:
+                for p in lst:
+                    if p not in seen:
+                        seen.add(p)
+                        out.append(p)
+        return out
+
+    @staticmethod
+    def _shape_bbox(g):
+        """Bounding box of a body shape, for the cheap "is it anywhere near?" test."""
+        if g[0] == "rect":
+            return (g[1], g[2], g[3], g[4])
+        if g[0] == "circle":
+            _, cx, cy, r = g
+            return (cx - r, cy - r, cx + r, cy + r)
+        if g[0] == "capsule":
+            _, cx, cy, half, r, ang = g
+            reach = half + r
+            return (cx - reach, cy - reach, cx + reach, cy + reach)
+        return (-1e9, -1e9, 1e9, 1e9)
+
+    @staticmethod
+    def _dedupe(pts):
+        out = [pts[0]]
+        for p in pts[1:]:
+            if abs(p[0] - out[-1][0]) > .05 or abs(p[1] - out[-1][1]) > .05:
+                out.append(p)
+        return out
+
+    def _route_score(self, pts, it):
+        """How good an orthogonal route is: clear of holes, clear of parts, short."""
+        pts = self._dedupe(pts)
+        if len(pts) < 2:
+            return -1e9
+        segs = list(zip(pts, pts[1:]))
+        ends = [self.xy(it["a"]), self.xy(it["b"])]
+        score = 0.0
+        bb = (min(p[0] for p in pts) - 6, min(p[1] for p in pts) - 6,
+              max(p[0] for p in pts) + 6, max(p[1] for p in pts) + 6)
+
+        def near(a, b):
+            return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+        # keep parallel wires apart, or five jumpers in one band read as one thick line
+        for u in getattr(self, "_used", ()):
+            ub = (min(u[0][0], u[1][0]), min(u[0][1], u[1][1]),
+                  max(u[0][0], u[1][0]), max(u[0][1], u[1][1]))
+            if not near(bb, ub):
+                continue
+            best = 1e9
+            for p, q in segs:
+                n = max(2, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 7))
+                for i in range(n + 1):
+                    t = i / n
+                    d = self._seg_dist(u[0], u[1], (p[0] + (q[0] - p[0]) * t,
+                                                    p[1] + (q[1] - p[1]) * t))
+                    if d < best:
+                        best = d
+            if best < 2.0:
+                score -= 400.0
+            elif best < 6.0:
+                score -= (6.0 - best) * 30.0
+        # a run must never sit on another net's hole (it would read as a connection)
+        for hx, hy in self._holes_near(segs):
+            if min(math.hypot(hx - ex, hy - ey) for ex, ey in ends) < 1.0:
+                continue
+            d = min(self._seg_dist(p, q, (hx, hy)) for p, q in segs)
+            if d < 4.0:
+                score -= 5000.0          # hard: never sit on another net's hole
+            elif d < 7.0:
+                score -= (7.0 - d) * 8.0
+        # clearance from part bodies (the same shapes clearance() uses)
+        for g in self._bodies():
+            if not near(bb, self._shape_bbox(g)):
+                continue
+            best = 1e9
+            for p, q in segs:
+                n = max(2, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 6))
+                for i in range(n + 1):
+                    t = i / n
+                    d = self._dist_to((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t), g)
+                    if d < best:
+                        best = d
+            if best < 2.0:
+                score -= 5000.0          # hard: never draw over a part
+            elif best < 5.0:
+                score -= (5.0 - best) * 20.0
+            score += min(best, 12.0)
+        score -= 0.02 * sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in segs)
+        return score
+
+    def _clear_line(self, it, pts):
+        """True if a straight run touches no foreign hole and no part body."""
+        segs = list(zip(pts, pts[1:]))
+        ends = [self.xy(it["a"]), self.xy(it["b"])]
+        for hx, hy in self._holes_near(segs):
+            if min(math.hypot(hx - ex, hy - ey) for ex, ey in ends) < 1.0:
+                continue
+            if min(self._seg_dist(p, q, (hx, hy)) for p, q in segs) < 4.0:
+                return False
+        for g in self._bodies():
+            best = 1e9
+            for p, q in segs:
+                n = max(2, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 6))
+                for i in range(n + 1):
+                    t = i / n
+                    d = self._dist_to((p[0] + (q[0] - p[0]) * t,
+                                       p[1] + (q[1] - p[1]) * t), g)
+                    if d < best:
+                        best = d
+            if best < 2.0:
+                return False
+        return True
+
+    def _build_routes(self):
+        """Route every wire once, in board order, so each can see the ones before it.
+
+        Explicit `via` routes are taken as-is; the rest get `_compute_default`,
+        scored against the runs already placed.  The result is cached, because
+        wire_route() is asked for the same wire several times per render.
+        """
+        if hasattr(self, "_allroutes"):
+            return self._allroutes
+        self._allroutes, self._used = {}, []
+        for it in self.b.items:
+            if it["kind"] != "wire":
+                continue
+            if not (it["build"] <= self.upto <= it.get("until", 99)):
+                continue
+            r = self._via_route(it) if it.get("via") else self._compute_default(it)
+            self._allroutes[id(it)] = r
+            if r:
+                for p, q in zip(r, r[1:]):
+                    self._used.append((p, q))
+        return self._allroutes
+
+    def _compute_default(self, it):
+        """A flat, orthogonal route for a wire that has no `via`.
+
+        Straight when that is honest (a short hop, or a run with no other net's
+        hole on it); otherwise a Z: a short jog off the hole row, a run in the
+        lane beside that row, a run in the lane beside the target column and a
+        short jog into the hole.  Lanes are 5/9/13 px off the hole grid, the same
+        grid the hand-routed Layer B wires use, so every run sits between hole
+        rows/columns instead of on them.
+        """
+        xa, ya = self.xy(it["a"]); xb, yb = self.xy(it["b"])
+        if abs(xa - xb) < .5 or abs(ya - yb) < .5:
+            line = [(xa, ya), (xb, yb)]
+            if self._clear_line(it, line):
+                return line
+        # Horizontal lanes: the 5/9/13 px lanes either side of every hole row that
+        # is near enough to matter, nearest first.  A bus of eight jumpers does not
+        # fit one 18 px band, so this spans the bands above and below both ends.
+        rows = sorted({round(self.Y0 + r * P) for r in ROWY.values()})
+        yl = []
+        for ry in rows:
+            if ry < min(ya, yb) - 2.6 * P or ry > max(ya, yb) + 2.6 * P:
+                continue
+            for o in (9, -9, 5, -5, 13, -13):
+                yl.append(ry + o)
+        yl.sort(key=lambda y: min(abs(y - ya), abs(y - yb)))
+        yl = yl[:16]
+        gridx = (9, -9, 5, -5, 13, -13)
+        best = None
+        for order in ("hv", "vh"):
+            for y in yl:
+                for ox in gridx:
+                    if order == "hv":
+                        pts = [(xa, ya), (xa, y), (xb + ox, y), (xb + ox, yb), (xb, yb)]
+                    else:
+                        pts = [(xa, ya), (xa + ox, ya), (xa + ox, y), (xb, y), (xb, yb)]
+                    pts = self._dedupe(pts)
+                    sc = self._route_score(pts, it)
+                    if best is None or sc > best[0]:
+                        best = (sc, pts)
+        return best[1]
+
     def wire_route(self, it):
+        """The wire's drawn path: its explicit `via` route, or a flat default."""
+        if it.get("via"):
+            return self._via_route(it)
+        return self._build_routes()[id(it)]
+
+    def _via_route(self, it):
         """Orthogonal path through the wire's `via` holes: [(x, y), ...] or None.
 
         `via=["25j", "25d"]` means "run along row j, turn at column 25, run along
@@ -1149,16 +1378,46 @@ class BBDraw:
         lab = it.get("label", "")
         if lab and lab not in ("+5V", "GND"):
             if route:
-                # on the longest horizontal run, so the label never sits on a pin
-                runs = [(abs(route[i + 1][0] - route[i][0]), i) for i in range(len(route) - 1)
-                        if abs(route[i + 1][1] - route[i][1]) < .5]
-                if runs:
-                    _, i = max(runs)
-                    tx = (route[i][0] + route[i + 1][0]) / 2
+                # put the label on a horizontal run, but slide it along every run
+                # until the text box is clear of the labels already placed - a bus
+                # of parallel jumpers has far more room than one spot per wire
+                runs = sorted(((abs(route[i + 1][0] - route[i][0]), i)
+                               for i in range(len(route) - 1)
+                               if abs(route[i + 1][1] - route[i][1]) < .5), reverse=True)
+                tw = 5.3 * len(lab)
+                ups = (-6, 12) if idx % 2 == 0 else (12, -6)
+                spot = None
+                for _, i in runs:
+                    x0, x1 = sorted((route[i][0], route[i + 1][0]))
                     ty = route[i][1]
+                    for dy in ups:
+                        for t in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88):
+                            tx = x0 + (x1 - x0) * t
+                            yo = ty + dy
+                            box = (tx - tw / 2 - 1.5, yo - 10, tx + tw / 2 + 1.5, yo + 4)
+                            if not any(box[0] < b[2] and b[0] < box[2] and
+                                       box[1] < b[3] and b[1] < box[3] for b in self._labelbox):
+                                spot = (tx, yo, box)
+                                break
+                        if spot:
+                            break
+                    if spot:
+                        break
+                if spot is None and runs:
+                    i = runs[0][1]
+                    spot = ((route[i][0] + route[i + 1][0]) / 2, route[i][1] - 6,
+                            (route[i][0] - tw / 2, route[i][1] - 16,
+                             route[i][0] + tw / 2, route[i][1] - 2))
+                if spot is None:
+                    # a pure vertical run: label it along the wire, at its top end
+                    tx, ty = min(route, key=lambda p: p[1])
+                    tw = 5.0 * len(lab)
+                    self._labelbox.append((tx - 16, ty - 8 - tw, tx - 2, ty - 4))
+                    self.labels.append(f'<text transform="translate({tx:.1f},{ty-8:.1f}) rotate(-90)" font-size="8.5" font-weight="bold" fill="{col}" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
                 else:
-                    tx, ty = route[len(route) // 2]
-                self.labels.append(f'<text x="{tx:.1f}" y="{ty-6:.1f}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
+                    tx, yo, box = spot
+                    self._labelbox.append(box)
+                    self.labels.append(f'<text x="{tx:.1f}" y="{yo:.1f}" font-size="9.5" font-weight="bold" fill="{col}" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">{esc(lab)}</text>')
             else:
                 ends = sorted([(ya, xa, it["a"]), (yb, xb, it["b"])])
                 ty0, tx0, hole = ends[0]
@@ -1196,9 +1455,11 @@ class BBDraw:
         pin_r = 4.5
         pin_gap = 18.0
         if style == "pickit3":
-            # 1 column, 6 rows
+            # 1 column, 6 rows; the programmer panels sit RIGHT of the board, so
+            # the header hugs the panel's left edge and the cables leave towards
+            # the board
             cols, rows = 1, 6
-            hx = x + 88
+            hx = x + 8
             hy = y + 8
             coords = {}
             for p in range(1, 7):
@@ -1213,7 +1474,7 @@ class BBDraw:
             # text lines without touching - see draw_panel's legend.
             pin_gap = 24.0
             cols, rows = 2, 3
-            hx = x + 82
+            hx = x + 8
             hy = y + 8
             coords = {}
             for p in range(1, 7):
@@ -1226,7 +1487,7 @@ class BBDraw:
         else:  # usbserial or default
             # 1 column, 4 rows
             cols, rows = 1, 4
-            hx = x + 88
+            hx = x + 8
             hy = y + 8
             coords = {}
             for p in range(1, 5):
@@ -1235,12 +1496,24 @@ class BBDraw:
         pins = max(coords.keys())
         return pins, cols, rows, coords, header_rect
 
+    def board_right(self):
+        """x of the breadboard's right edge (the same rect render() draws)."""
+        return self.X0 + (self.cmax - self.cmin) * P + 38
+
+    def _active_leads(self):
+        return [it for it in self.b.items
+                if it["kind"] == "lead" and it["build"] <= self.upto <= it.get("until", 99)]
+
     def lead_panels(self):
-        """One panel per programmer with active leads. Returns {ref: (x, y, w, h)}."""
+        """One panel per programmer with active leads. Returns {ref: (x, y, w, h)}.
+
+        The panels sit to the RIGHT of the board: the programmer is an off-board
+        thing, and on the left the MB102 hid every cable.  A loom of vertical
+        cable lanes runs between the board edge and the panel.
+        """
         refs = []
-        for it in self.b.items:
-            if (it["kind"] == "lead" and it["build"] <= self.upto <= it.get("until", 99)
-                    and it["conn"] not in refs):
+        for it in self._active_leads():
+            if it["conn"] not in refs:
                 refs.append(it["conn"])
         # panel height depends on header style
         panel_h = {}
@@ -1251,9 +1524,10 @@ class BBDraw:
         gap = 12.0
         total = sum(panel_h.values()) + max(0, len(refs) - 1) * gap
         y = self.Y0 + 8.5 * P - total / 2
+        px = self.board_right() + 12 + 8 * len(self._active_leads()) + 16
         out = {}
         for r in refs:
-            out[r] = (8.0, y, 180.0, panel_h[r])
+            out[r] = (px, y, 150.0, panel_h[r])
             y += panel_h[r] + gap
         return out
 
@@ -1298,36 +1572,87 @@ class BBDraw:
             px, py = pin_coords[p]
             label = short[p]
             colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
+            hwe = hdr[2]
             if cols == 1:
-                lx, ly = hx - 9.0, py + 2.5
-                tick = f'M {lx+2:.1f} {py:.1f} L {px-4.6:.1f} {py:.1f}'
+                lx, ly = hx + hwe + 9.0, py + 2.5
+                tick = f'M {lx-2:.1f} {py:.1f} L {px+4.6:.1f} {py:.1f}'
             elif col_of[p] == 0:
                 # left pad: label on the pad's own row, tick straight across
-                lx, ly = hx - 26.0, py + 2.5
-                tick = f'M {lx+2:.1f} {py:.1f} L {px-4.6:.1f} {py:.1f}'
+                lx, ly = hx + hwe + 26.0, py + 2.5
+                tick = f'M {lx-2:.1f} {py:.1f} L {px+4.6:.1f} {py:.1f}'
             else:
                 # right pad: label on the line below its row (never on the same
                 # line as the left pad's label); the tick runs under the left pad
                 # and rises into its own pad, so it cannot be misread
-                lx, ly = hx - 26.0, py + 13.0
-                tick = (f'M {lx+2:.1f} {ly-2:.1f} L {hx-6:.1f} {py+15:.1f} '
-                        f'L {px-4.6:.1f} {py+15:.1f} L {px-4.6:.1f} {py+3.8:.1f}')
+                lx, ly = hx + hwe + 26.0, py + 13.0
+                tick = (f'M {lx-2:.1f} {ly-2:.1f} L {hx+hwe+6:.1f} {py+15:.1f} '
+                        f'L {px+4.6:.1f} {py+15:.1f} L {px+4.6:.1f} {py+3.8:.1f}')
             s.append(f'<path d="{tick}" fill="none" stroke="{colr}" stroke-width="1" opacity=".6"/>')
-            s.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="7" fill="{colr}" text-anchor="end" '
+            s.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="7" fill="{colr}" text-anchor="start" '
                      f'font-weight="600">{esc(label)}</text>')
         return "\n".join(s)
 
-    def draw_lead(self, it, new):
+    def lead_path(self, it):
+        """The cable from the header pin to its hole.
+
+        The programmer sits to the RIGHT of the board.  Each cable drops into its
+        own vertical lane in the gutter between the board's edge and the panel,
+        runs to a clear corridor that passes ABOVE or BELOW every part standing
+        between the board's right edge and the target column, runs along that
+        corridor, then turns beside the target column and steps into the hole at a
+        right angle.  Nothing is drawn through an LED block or across a chip.
+        """
         xa, ya = self.xy(it["a"])
-        conn = self.b.c.ics[it["conn"]]
         pin = int(it["pin"])
-        colr = self.LEAD_COLS[(pin - 1) % len(self.LEAD_COLS)]
         style = self._connector_style(it["conn"])
         _, _, _, pin_coords, _ = self._header_geometry(self.panels[it["conn"]], style)
         px, py = pin_coords[pin]
-        # one smooth cable from the header pin to the hole; the MB102 is drawn over
-        # the middle of it, so the cable reads as passing behind the power module
-        d = f"M {px:.1f} {py:.1f} C {px+60:.1f} {py:.1f}, {xa-60:.1f} {ya:.1f}, {xa:.1f} {ya:.1f}"
+        k = self._active_leads().index(it)
+        loom = self.board_right() + 12 + 7 * k
+        # Corridors: the blank strips of board that carry no holes and no parts -
+        # above the top rail, between the top rail and row a, below row j, and
+        # below the bottom rail.  A cable's long run lives in one of those, so it
+        # can never be drawn through an LED block or across a chip body, and its
+        # only contact with the working area is the short approach to its hole.
+        yn = self.Y0 + ROWY["TN"] * P
+        yp = self.Y0 + ROWY["TP"] * P
+        yj = self.Y0 + ROWY["j"] * P
+        by0 = self.Y0 - 22
+        by1 = self.Y0 + 17 * P + 22
+        bp = self.Y0 + ROWY["BP"] * P
+        top_lanes = [by0 + 8, by0 + 13, yp + 8, yp + 14, yp + 20, yp + 26]
+        bot_lanes = [yj + 8, yj + 14, yj + 20, yj + 26, bp + 14, bp + 19]
+        top = ya < self.Y0 + 8.5 * P
+        lanes = top_lanes if top else bot_lanes
+        # pick the lane whose long run crosses the fewest part bodies for this wire,
+        # and never give two cables the same line
+        if not hasattr(self, "_leadcor"):
+            self._leadcor = {}
+        if id(it) in self._leadcor:
+            cor = self._leadcor[id(it)]
+        else:
+            xr = self.board_right()
+            x0 = min(xa, xr) - 2
+            bodies = [self._shape_bbox(g) for g in self._bodies()]
+            taken = list(self._leadcor.values())
+
+            def cost(c):
+                hits = sum(1 for b in bodies
+                           if b[2] >= x0 and b[0] <= xr + 2 and b[1] - 2 <= c <= b[3] + 2)
+                clash = sum(1 for v in taken if abs(v - c) < 4.0)
+                return (hits + 1.5 * clash, abs(c - ya))
+            cor = min(lanes, key=cost)
+            self._leadcor[id(it)] = cor
+        side = 9.0 if xa + 9.0 < self.board_right() - 6 else -9.0
+        return [(px, py), (loom, py), (loom, cor), (xa + side, cor),
+                (xa + side, ya), (xa, ya)]
+
+    def draw_lead(self, it, new):
+        pts = self.lead_path(it)
+        xa, ya = pts[-1]
+        pin = int(it["pin"])
+        colr = self.LEAD_COLS[(pin - 1) % len(self.LEAD_COLS)]
+        d = self._rounded_d(pts, r=6.0)
         s = []
         if new:
             s.append(f'<path d="{d}" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".55"/>')
@@ -1459,17 +1784,28 @@ class SchDraw:
                 x = fx0 + 120 + col * 430; y = fy0 + 44 + row * 66
                 o.append(self.draw_chain(x, y, 1, ch, start_label=True))
             maxy = fy0 + 44 + ((len(free) + 1) // 2) * 66 + 10
-        W = max(maxx, 760); H = maxy + 20
+        W = max(maxx, 760)
+        top = 54          # title (y 24) + the green "added in this build" line (y 44)
+        H = maxy + top + 20
         has_nc = any(e.split(":")[0] == "NC"
                      for ch in c.chains if ch.build <= self.upto <= ch.until
                      for e in ch.elems)
         legend = (f'<text x="{W-14}" y="24" font-size="11" fill="#444" text-anchor="end">'
                   'X = not connected</text>') if has_nc else ""
-        out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H+34}" width="{W}" height="{H+34}" font-family="{FONT}">',
+        # the same tip the breadboard carries: green = the parts this build adds
+        has_new = any(ch.build == self.upto and ch.build <= self.upto <= ch.until
+                      for ch in c.chains)
+        note = ""
+        if has_new:
+            note = ('<line x1="14" y1="40" x2="31" y2="40" stroke="#0a7a2f" stroke-width="3"/>'
+                    '<text x="38" y="44" font-size="11.5" fill="#444">'
+                    'Green = parts added in THIS build.</text>')
+        out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
                '<rect width="100%" height="100%" fill="#fff"/>',
                f'<text x="14" y="24" font-size="17" font-weight="bold" fill="#111">{esc(self.title)}</text>',
+               note,
                legend,
-               f'<g transform="translate(0,34)">'] + o + ['</g></svg>']
+               f'<g transform="translate(0,{top})">'] + o + ['</g></svg>']
         return "\n".join(out)
 
     # a chain drawn horizontally; d = +1 to the right, -1 to the left
@@ -1606,7 +1942,17 @@ class SchDraw:
             s.append(f'<polygon points="{base},{y-9} {base},{y+9} {tip},{y}" fill="#fff" stroke="{col}" stroke-width="1.8"/>')
             s.append(f'<line x1="{tip}" y1="{y-9}" x2="{tip}" y2="{y+9}" stroke="{col}" stroke-width="1.8"/>')
             s.append(f'<path d="M {cx-2} {y-12} l 7 -7 m -3 0 h 3 v 3 M {cx+6} {y-9} l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="{col}" stroke-width="1.1"/>')
-            s.append(lab.replace(f'y="{y-12}"', f'y="{y-23}"') + (val_tag(y + 21, val) if val else ""))
+            # The designator and the optional colour (D3 green) share ONE line above
+            # the symbol.  Chains are 46 px apart, so a colour under the LED (y+21)
+            # landed 2 px from the next chain's designator (y+23) and the two texts
+            # overwrote each other - see the ISP build-3 page.
+            if val:
+                s.append(
+                    f'<text x="{cx}" y="{y-23}" font-size="10" fill="{col}" text-anchor="middle">'
+                    f'<tspan font-weight="bold">{esc(ref)}</tspan>'
+                    f'<tspan dx="3.5" font-weight="600">{esc(val)}</tspan></text>')
+            else:
+                s.append(lab.replace(f'y="{y-12}"', f'y="{y-23}"'))
         elif kind == "POT":
             s.append(f'<rect x="{cx-18}" y="{y-6}" width="36" height="12" fill="#fff" stroke="{col}" stroke-width="1.8"/>')
             s.append(f'<path d="M {cx} {y-20} L {cx} {y-7} M {cx-4} {y-12} L {cx} {y-7} L {cx+4} {y-12}" fill="none" stroke="{col}" stroke-width="1.6"/>')

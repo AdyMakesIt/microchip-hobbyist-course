@@ -86,5 +86,5 @@ def month_03():
     b.wire("41h", "25c", 2, "CS DAC", via=["28h", "28c"], lane=[9, -6, 9]); b.wire("42i", "33d", 2, "SCK", via=["38i", "38d"], lane=[9, 12, 9]); b.wire("43g", "35d", 2, "MOSI", via=["44g", "44a", "35a"], lane=[-9, -9, 27, 0])
     _unit(b, "42b", 54, "R11", "D10", 2, "VOUTB")
     # build 3: loopback
-    b.wire("40b", "31h", 3, "DAC A", via=["30g"], lane=[0, -9, 0, 0])
+    b.wire("40b", "31h", 3, "DAC A")
     return c, b

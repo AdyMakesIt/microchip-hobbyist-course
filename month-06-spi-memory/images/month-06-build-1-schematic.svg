@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 1972" width="864" height="1972" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 1992" width="864" height="1992" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 6 (PIC24FJ64GA002/25LC1024/23LC1024) - Build 1 - Hello, SPI (the EEPROM): schematic</text>
+<line x1="14" y1="40" x2="31" y2="40" stroke="#0a7a2f" stroke-width="3"/><text x="38" y="44" font-size="11.5" fill="#444">Green = parts added in THIS build.</text>
 <text x="850" y="24" font-size="11" fill="#444" text-anchor="end">X = not connected</text>
-<g transform="translate(0,34)">
+<g transform="translate(0,54)">
 <rect x="20" y="60" width="166" height="310" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="103.0" y="77" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J1  PICkit 3 ICSP</text>
 <text x="178" y="106" font-size="11" fill="#111" text-anchor="end">MCLR  <tspan font-weight="bold">1</tspan></text>
@@ -81,7 +82,7 @@
 <polygon points="660,73 660,91 676,82" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="73" x2="676" y2="91" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 70 l 7 -7 m -3 0 h 3 v 3 M 674 73 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="59" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D1</text><text x="668" y="103" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="59" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D1</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="82" x2="707" y2="82" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="82" x2="721" y2="82" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="82" x2="721" y2="88"/><line x1="711" y1="88" x2="731" y2="88"/><line x1="715" y1="92" x2="727" y2="92"/><line x1="718.5" y1="96" x2="723.5" y2="96"/></g><text x="735" y="95" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -94,7 +95,7 @@
 <polygon points="660,119 660,137 676,128" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="119" x2="676" y2="137" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 116 l 7 -7 m -3 0 h 3 v 3 M 674 119 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="105" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D2</text><text x="668" y="149" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="105" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D2</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="128" x2="707" y2="128" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="128" x2="721" y2="128" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="128" x2="721" y2="134"/><line x1="711" y1="134" x2="731" y2="134"/><line x1="715" y1="138" x2="727" y2="138"/><line x1="718.5" y1="142" x2="723.5" y2="142"/></g><text x="735" y="141" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -107,7 +108,7 @@
 <polygon points="660,165 660,183 676,174" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="165" x2="676" y2="183" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 162 l 7 -7 m -3 0 h 3 v 3 M 674 165 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="151" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D3</text><text x="668" y="195" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="151" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D3</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="174" x2="707" y2="174" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="174" x2="721" y2="174" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="174" x2="721" y2="180"/><line x1="711" y1="180" x2="731" y2="180"/><line x1="715" y1="184" x2="727" y2="184"/><line x1="718.5" y1="188" x2="723.5" y2="188"/></g><text x="735" y="187" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -120,7 +121,7 @@
 <polygon points="660,211 660,229 676,220" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="211" x2="676" y2="229" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 208 l 7 -7 m -3 0 h 3 v 3 M 674 211 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="197" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D4</text><text x="668" y="241" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="197" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D4</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="220" x2="707" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="220" x2="721" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="220" x2="721" y2="226"/><line x1="711" y1="226" x2="731" y2="226"/><line x1="715" y1="230" x2="727" y2="230"/><line x1="718.5" y1="234" x2="723.5" y2="234"/></g><text x="735" y="233" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -133,7 +134,7 @@
 <polygon points="660,257 660,275 676,266" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="257" x2="676" y2="275" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 254 l 7 -7 m -3 0 h 3 v 3 M 674 257 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="243" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D5</text><text x="668" y="287" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="243" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D5</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="266" x2="707" y2="266" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="266" x2="721" y2="266" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="266" x2="721" y2="272"/><line x1="711" y1="272" x2="731" y2="272"/><line x1="715" y1="276" x2="727" y2="276"/><line x1="718.5" y1="280" x2="723.5" y2="280"/></g><text x="735" y="279" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -146,7 +147,7 @@
 <polygon points="660,303 660,321 676,312" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="303" x2="676" y2="321" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 300 l 7 -7 m -3 0 h 3 v 3 M 674 303 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="289" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D6</text><text x="668" y="333" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="289" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D6</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="312" x2="707" y2="312" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="312" x2="721" y2="312" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="312" x2="721" y2="318"/><line x1="711" y1="318" x2="731" y2="318"/><line x1="715" y1="322" x2="727" y2="322"/><line x1="718.5" y1="326" x2="723.5" y2="326"/></g><text x="735" y="325" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -159,7 +160,7 @@
 <polygon points="660,349 660,367 676,358" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="349" x2="676" y2="367" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 346 l 7 -7 m -3 0 h 3 v 3 M 674 349 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="335" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D7</text><text x="668" y="379" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="335" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D7</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="358" x2="707" y2="358" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="358" x2="721" y2="358" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="358" x2="721" y2="364"/><line x1="711" y1="364" x2="731" y2="364"/><line x1="715" y1="368" x2="727" y2="368"/><line x1="718.5" y1="372" x2="723.5" y2="372"/></g><text x="735" y="371" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -172,7 +173,7 @@
 <polygon points="660,395 660,413 676,404" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="395" x2="676" y2="413" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 392 l 7 -7 m -3 0 h 3 v 3 M 674 395 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="381" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D8</text><text x="668" y="425" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="381" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D8</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="404" x2="707" y2="404" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="404" x2="721" y2="404" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="404" x2="721" y2="410"/><line x1="711" y1="410" x2="731" y2="410"/><line x1="715" y1="414" x2="727" y2="414"/><line x1="718.5" y1="418" x2="723.5" y2="418"/></g><text x="735" y="417" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
@@ -185,7 +186,7 @@
 <polygon points="660,441 660,459 676,450" fill="#fff" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="676" y1="441" x2="676" y2="459" stroke="#0a7a2f" stroke-width="1.8"/>
 <path d="M 666 438 l 7 -7 m -3 0 h 3 v 3 M 674 441 l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="#0a7a2f" stroke-width="1.1"/>
-<text x="668" y="427" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">D9</text><text x="668" y="471" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">red</text>
+<text x="668" y="427" font-size="10" fill="#0a7a2f" text-anchor="middle"><tspan font-weight="bold">D9</tspan><tspan dx="3.5" font-weight="600">red</tspan></text>
 <line x1="695" y1="450" x2="707" y2="450" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="707" y1="450" x2="721" y2="450" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="721" y1="450" x2="721" y2="456"/><line x1="711" y1="456" x2="731" y2="456"/><line x1="715" y1="460" x2="727" y2="460"/><line x1="718.5" y1="464" x2="723.5" y2="464"/></g><text x="735" y="463" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
