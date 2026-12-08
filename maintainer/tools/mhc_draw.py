@@ -684,7 +684,7 @@ class BBDraw:
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" font-family="{FONT}">']
         o.append(f'<rect width="100%" height="100%" fill="#ffffff"/>')
         o.append(f'<text x="14" y="26" font-size="17" font-weight="bold" fill="#111">{esc(self.title)}</text>')
-        o.append(f'<text x="14" y="46" font-size="11.5" fill="#444">Breadboard layout. Yellow glow = parts to add in THIS build. Hole names such as 13j mean column 13, row j.</text>')
+        o.append(f'<text x="14" y="46" font-size="11.5" fill="#444">Yellow glow = parts to add in THIS build.</text>')
         bx0 = self.X0 - 38; bx1 = self.X0 + (self.cmax - self.cmin) * P + 38
         by0 = self.Y0 - 22; by1 = self.Y0 + 17 * P + 22
         o.append(f'<rect x="{bx0}" y="{by0}" width="{bx1-bx0}" height="{by1-by0}" rx="6" fill="#f4efe6" stroke="#b9b09f" stroke-width="1.5"/>')
