@@ -1,5 +1,5 @@
 Reference,Value / part,Type,Suggested KiCad footprint (check it matches your part),Added in build
-J1,ISP programmer,connector,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,1
+J1,ISP programmer,connector,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,1
 U1,ATmega328P-PU,IC,Package_DIP:DIP-28_W7.62mm,1
 U2,MCP23008-E/SP,IC,Package_DIP:DIP-18_W7.62mm,1
 U3,MCP23S17-E/SP,IC,Package_DIP:DIP-28_W7.62mm,2

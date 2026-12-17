@@ -28,9 +28,11 @@ def _unit(b, src_hole, uc, r, d, build, label, **wire_kw):
 def month_07():
     c = Circuit("Month 7")
     # ---- the programmer and the three chips ------------------------------------------------
-    c.ic("J1", "ISP programmer", 5, "skinny",
-         {1: "MISO", 2: "SCK", 3: "MOSI", 4: "RESET", 5: "GND"}, at=(20, 60),
-         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True, named_only=True)
+    # Standard 6-pin AVR ISP header: 1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RESET, 6 GND.
+    # Pin 2 is not connected (the board powers the chip) - see the NC chain below.
+    c.ic("J1", "ISP programmer", 6, "skinny",
+         {1: "MISO", 2: "VCC", 3: "SCK", 4: "MOSI", 5: "RESET", 6: "GND"}, at=(20, 60),
+         sides={p: "R" for p in range(1, 7)}, connector=True)
     n1 = {1: "RESET", 7: "VCC", 8: "GND", 16: "PB2 (CS)", 17: "PB3 (MOSI)", 18: "PB4 (MISO)",
           19: "PB5 (SCK)", 20: "AVCC", 22: "GND", 27: "PC4 (SDA)", 28: "PC5 (SCL)"}
     c.ic("U1", "ATmega328P-PU", 28, "skinny", n1, at=(330, 40),
@@ -54,11 +56,12 @@ def month_07():
     c.decoupleIC(("U1", 20), ("U1", 22), "C:C2:100nF", 1)
     c.chain(("U1", 1), ["NET:RESET"], 1)
     c.chain(("NET", "RESET"), ["R:R1:10k", "+5V"], 1)
-    for jp, nm in ((1, "MISO"), (2, "SCK"), (3, "MOSI")):
+    for jp, nm in ((1, "MISO"), (3, "SCK"), (4, "MOSI")):
         c.chain(("J1", jp), [f"NET:{nm}"], 1)
-        c.chain(("U1", {1: 18, 2: 19, 3: 17}[jp]), [f"NET:{nm}"], 1)
-    c.chain(("J1", 4), ["NET:RESET"], 1)
-    c.chain(("J1", 5), ["GND"], 1)
+        c.chain(("U1", {1: 18, 3: 19, 4: 17}[jp]), [f"NET:{nm}"], 1)
+    c.chain(("J1", 5), ["NET:RESET"], 1)
+    c.chain(("J1", 6), ["GND"], 1)
+    c.chain(("J1", 2), ["NC"], 1)               # VCC: the board powers the chip
     # TWI: two wires and two pull-up resistors
     c.chain(("U1", 27), ["NET:SDA"], 1)
     c.chain(("U1", 28), ["NET:SCL"], 1)
@@ -116,11 +119,11 @@ def month_07():
     b.two("C2", "16d", "14d", 1)
     # reset and the ISP leads
     b.two("R1", "8i", "BP8", 1)
-    b.lead("J1", 4, "8h", 1, "RESET")
+    b.lead("J1", 5, "8h", 1, "RESET")
     b.lead("J1", 1, "18c", 1, "MISO")
-    b.lead("J1", 2, "17c", 1, "SCK")
-    b.lead("J1", 3, "19c", 1, "MOSI")
-    b.lead("J1", 5, "TN10", 1, "GND")          # right of the MB102, which covers columns 1-7
+    b.lead("J1", 3, "17c", 1, "SCK")
+    b.lead("J1", 4, "19c", 1, "MOSI")
+    b.lead("J1", 6, "TN10", 1, "GND")          # right of the MB102, which covers columns 1-7
     # TWI pull-ups stand on the chip's own SDA/SCL strips (column 9 = pin 27 PC4,
     # column 8 = pin 28 PC5), right of the MB102, so no part sits on the module PCB.
     # A strip joins rows a-e, so the resistor leg and the chip pin need no jumper.

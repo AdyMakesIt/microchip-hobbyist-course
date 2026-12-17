@@ -2,43 +2,47 @@
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="14" y="24" font-size="17" font-weight="bold" fill="#111">Month 1 ISP (ATmega328P) - Build B1 - The minimum ATmega328P board: schematic</text>
 <line x1="14" y1="40" x2="31" y2="40" stroke="#0a7a2f" stroke-width="3"/><text x="38" y="44" font-size="11.5" fill="#444">Green = parts added in THIS build.</text>
-
+<text x="1032" y="24" font-size="11" fill="#444" text-anchor="end">X = not connected</text>
 <g transform="translate(0,54)">
 <rect x="20" y="40" width="208" height="218" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="124.0" y="57" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J2  USB-serial adapter</text>
-<text x="220" y="86" font-size="11" fill="#111" text-anchor="end">GND  <tspan font-weight="bold"></tspan></text>
+<text x="220" y="86" font-size="11" fill="#111" text-anchor="end">GND  <tspan font-weight="bold">1</tspan></text>
 <line x1="228" y1="82" x2="242" y2="82" stroke="#0a7a2f" stroke-width="1.8"/>
 <g stroke="#0a7a2f" stroke-width="1.8"><line x1="242" y1="82" x2="242" y2="88"/><line x1="232" y1="88" x2="252" y2="88"/><line x1="236" y1="92" x2="248" y2="92"/><line x1="239.5" y1="96" x2="244.5" y2="96"/></g><text x="256" y="95" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
-<text x="220" y="132" font-size="11" fill="#111" text-anchor="end">TXD (to chip RXD)  <tspan font-weight="bold"></tspan></text>
+<text x="220" y="132" font-size="11" fill="#111" text-anchor="end">TXD (to chip RXD)  <tspan font-weight="bold">2</tspan></text>
 <line x1="228" y1="128" x2="242" y2="128" stroke="#0a7a2f" stroke-width="1.8"/>
 <polygon points="242,128 250,120 297.2,120 297.2,136 250,136" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="273.6" y="132" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">TO_RXD</text>
-<text x="220" y="178" font-size="11" fill="#111" text-anchor="end">RXD (from chip TXD)  <tspan font-weight="bold"></tspan></text>
+<text x="220" y="178" font-size="11" fill="#111" text-anchor="end">RXD (from chip TXD)  <tspan font-weight="bold">3</tspan></text>
 <line x1="228" y1="174" x2="242" y2="174" stroke="#0a7a2f" stroke-width="1.8"/>
 <polygon points="242,174 250,166 311.6,166 311.6,182 250,182" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="280.8" y="178" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">FROM_TXD</text>
-<text x="220" y="224" font-size="11" fill="#111" text-anchor="end">DTR  <tspan font-weight="bold"></tspan></text>
+<text x="220" y="224" font-size="11" fill="#111" text-anchor="end">DTR  <tspan font-weight="bold">4</tspan></text>
 <line x1="228" y1="220" x2="242" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="265" y1="209" x2="265" y2="231" stroke="#0a7a2f" stroke-width="2"/><line x1="273" y1="209" x2="273" y2="231" stroke="#0a7a2f" stroke-width="2"/>
 <text x="269" y="208" font-size="10" font-weight="bold" fill="#0a7a2f" text-anchor="middle">C4</text><text x="269" y="245" font-size="10" font-weight="600" fill="#0a7a2f" text-anchor="middle">100nF</text>
 <line x1="296" y1="220" x2="308" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <line x1="308" y1="220" x2="322" y2="220" stroke="#0a7a2f" stroke-width="1.8"/>
 <polygon points="322,220 330,212 370.0,212 370.0,228 330,228" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="350.0" y="224" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">RESET</text>
-<rect x="20" y="330" width="150" height="264" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
+<rect x="20" y="330" width="150" height="310" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="95.0" y="347" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J3  USBasp ISP</text>
 <text x="162" y="376" font-size="11" fill="#111" text-anchor="end">MISO  <tspan font-weight="bold">1</tspan></text>
 <line x1="170" y1="372" x2="184" y2="372" stroke="#0a7a2f" stroke-width="1.8"/>
 <polygon points="184,372 192,364 224.8,364 224.8,380 192,380" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="208.4" y="376" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MISO</text>
-<text x="162" y="422" font-size="11" fill="#111" text-anchor="end">SCK  <tspan font-weight="bold">3</tspan></text>
+<text x="162" y="422" font-size="11" fill="#111" text-anchor="end">VCC  <tspan font-weight="bold">2</tspan></text>
 <line x1="170" y1="418" x2="184" y2="418" stroke="#0a7a2f" stroke-width="1.8"/>
-<polygon points="184,418 192,410 217.6,410 217.6,426 192,426" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="204.8" y="422" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCK</text>
-<text x="162" y="468" font-size="11" fill="#111" text-anchor="end">MOSI  <tspan font-weight="bold">4</tspan></text>
+<line x1="179" y1="413" x2="189" y2="423" stroke="#0a7a2f" stroke-width="2"/>
+<line x1="179" y1="423" x2="189" y2="413" stroke="#0a7a2f" stroke-width="2"/>
+<text x="162" y="468" font-size="11" fill="#111" text-anchor="end">SCK  <tspan font-weight="bold">3</tspan></text>
 <line x1="170" y1="464" x2="184" y2="464" stroke="#0a7a2f" stroke-width="1.8"/>
-<polygon points="184,464 192,456 224.8,456 224.8,472 192,472" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="208.4" y="468" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MOSI</text>
-<text x="162" y="514" font-size="11" fill="#111" text-anchor="end">RESET  <tspan font-weight="bold">5</tspan></text>
+<polygon points="184,464 192,456 217.6,456 217.6,472 192,472" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="204.8" y="468" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">SCK</text>
+<text x="162" y="514" font-size="11" fill="#111" text-anchor="end">MOSI  <tspan font-weight="bold">4</tspan></text>
 <line x1="170" y1="510" x2="184" y2="510" stroke="#0a7a2f" stroke-width="1.8"/>
-<polygon points="184,510 192,502 232.0,502 232.0,518 192,518" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="212.0" y="514" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">RESET</text>
-<text x="162" y="560" font-size="11" fill="#111" text-anchor="end">GND  <tspan font-weight="bold">6</tspan></text>
+<polygon points="184,510 192,502 224.8,502 224.8,518 192,518" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="208.4" y="514" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MOSI</text>
+<text x="162" y="560" font-size="11" fill="#111" text-anchor="end">RESET  <tspan font-weight="bold">5</tspan></text>
 <line x1="170" y1="556" x2="184" y2="556" stroke="#0a7a2f" stroke-width="1.8"/>
-<g stroke="#0a7a2f" stroke-width="1.8"><line x1="184" y1="556" x2="184" y2="562"/><line x1="174" y1="562" x2="194" y2="562"/><line x1="178" y1="566" x2="190" y2="566"/><line x1="181.5" y1="570" x2="186.5" y2="570"/></g><text x="198" y="569" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
+<polygon points="184,556 192,548 232.0,548 232.0,564 192,564" fill="#eef4ff" stroke="#0a7a2f" stroke-width="1.6"/><text x="212.0" y="560" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">RESET</text>
+<text x="162" y="606" font-size="11" fill="#111" text-anchor="end">GND  <tspan font-weight="bold">6</tspan></text>
+<line x1="170" y1="602" x2="184" y2="602" stroke="#0a7a2f" stroke-width="1.8"/>
+<g stroke="#0a7a2f" stroke-width="1.8"><line x1="184" y1="602" x2="184" y2="608"/><line x1="174" y1="608" x2="194" y2="608"/><line x1="178" y1="612" x2="190" y2="612"/><line x1="181.5" y1="616" x2="186.5" y2="616"/></g><text x="198" y="615" font-size="9" fill="#0a7a2f" text-anchor="start">GND</text>
 <rect x="470" y="40" width="276" height="448" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="608.0" y="57" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">U1  ATmega328P-PU (programmer)</text>
 <text x="478" y="86" font-size="11" fill="#111"><tspan font-weight="bold">1</tspan>  RESET</text>

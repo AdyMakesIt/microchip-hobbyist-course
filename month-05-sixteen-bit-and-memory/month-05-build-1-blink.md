@@ -10,19 +10,19 @@
 
 ## 1. What is different about this chip?
 
-|                     | PIC16 / PIC18 (Months 1 to 4)      | PIC24FJ64GA002 (this month)                                                   |
-| ------------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
-| Data width          | 8-bit                              | **16-bit** (so `int` is 16 bits and registers are 16 bits wide)               |
-| Compiler            | XC8                                | **XC16**                                                                      |
-| Supply              | 5 V                                | **3.3 V**                                                                     |
-| Digital/analog pins | `ANSELx` register: **0 = digital** | `AD1PCFG` register: **1 = digital** (the opposite!)                           |
-| Clock               | `OSCFRQ`, `RSTOSC`                 | the internal 8 MHz oscillator; the instruction clock is half of it, **4 MHz** |
-| Delay function      | `__delay_ms()` with `_XTAL_FREQ`   | `__delay_ms()` with **`FCY`** and `#include <libpic30.h>`                     |
-| Core supply pin     | none                               | **VCAP** (pin 20) needs a 10 µF capacitor                                     |
-| Programmer pins     | PGC / PGD on fixed pins            | **PGEC1 = pin 5, PGED1 = pin 4**                                              |
-| Power pins          | one or two of each                 | VDD pin 13 and **AVDD pin 28**; VSS pins 8 and 19 and **AVSS pin 27**         |
+|                       | PIC16 / PIC18 (Months 1 to 4)      | PIC24FJ64GA002 (this month)                                                   |
+| --------------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
+| Data width            | 8-bit                              | **16-bit** (so `int` is 16 bits and registers are 16 bits wide)               |
+| Compiler              | XC8                                | **XC16**                                                                      |
+| Supply                | 5 V                                | **3.3 V**                                                                     |
+| Digital/analogue pins | `ANSELx` register: **0 = digital** | `AD1PCFG` register: **1 = digital** (the opposite)                            |
+| Clock                 | `OSCFRQ`, `RSTOSC`                 | the internal 8 MHz oscillator; the instruction clock is half of it, **4 MHz** |
+| Delay function        | `__delay_ms()` with `_XTAL_FREQ`   | `__delay_ms()` with **`FCY`** and `#include <libpic30.h>`                     |
+| Core supply pin       | none                               | **VCAP** (pin 20) needs a 10 µF capacitor                                     |
+| Programmer pins       | PGC / PGD on fixed pins            | **PGEC1 = pin 5, PGED1 = pin 4**                                              |
+| Power pins            | one or two of each                 | VDD pin 13 and **AVDD pin 28**; VSS pins 8 and 19 and **AVSS pin 27**         |
 
-The two "A" pins (AVDD and AVSS) feed the analog part of the chip. **You must connect them even though this month uses no analog function.**
+The two "A" pins (AVDD and AVSS) feed the analogue part of the chip. **You must connect them even though this month uses no analogue function.**
 
 ## 2. What you are building
 

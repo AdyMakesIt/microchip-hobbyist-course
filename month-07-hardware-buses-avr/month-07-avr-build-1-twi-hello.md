@@ -40,11 +40,11 @@ Why bother? The ATmega328P has plenty of pins, but the same idea lets you add ei
 |    8 | jumper wire                         |     U1:22     | **14c** → top **blue** rail (−), near column 14                                                                                                             | ground (black)                                                                                        |
 |    9 | C2 100nF capacitor                  | U1:20 / U1:22 | **16d** and **14d**                                                                                                                                         | ceramic: either way round; keep the legs short                                                        |
 |   10 | R1 10 kΩ resistor                   |     U1:1      | **8i** and bottom **red** rail (+), near column 8                                                                                                           | either way round                                                                                      |
-|   11 | ISP programmer lead: RESET          |     U1:1      | from ISP programmer **RESET** to **8h**                                                                                                                     | female-to-male Dupont lead                                                                            |
-|   12 | ISP programmer lead: MISO           |     U1:18     | from ISP programmer **MISO** to **18c**                                                                                                                     | female-to-male Dupont lead                                                                            |
-|   13 | ISP programmer lead: SCK            |     U1:19     | from ISP programmer **SCK** to **17c**                                                                                                                      | female-to-male Dupont lead                                                                            |
-|   14 | ISP programmer lead: MOSI           |     U1:17     | from ISP programmer **MOSI** to **19c**                                                                                                                     | female-to-male Dupont lead                                                                            |
-|   15 | ISP programmer lead: GND            |       –       | from ISP programmer **GND** to top **blue** rail (−), near column 10                                                                                        | female-to-male Dupont lead                                                                            |
+|   11 | ISP programmer lead: RESET          |     U1:1      | from ISP programmer pin **5** (RESET) to **8h**                                                                                                             | female-to-male Dupont lead                                                                            |
+|   12 | ISP programmer lead: MISO           |     U1:18     | from ISP programmer pin **1** (MISO) to **18c**                                                                                                             | female-to-male Dupont lead                                                                            |
+|   13 | ISP programmer lead: SCK            |     U1:19     | from ISP programmer pin **3** (SCK) to **17c**                                                                                                              | female-to-male Dupont lead                                                                            |
+|   14 | ISP programmer lead: MOSI           |     U1:17     | from ISP programmer pin **4** (MOSI) to **19c**                                                                                                             | female-to-male Dupont lead                                                                            |
+|   15 | ISP programmer lead: GND            |       –       | from ISP programmer pin **6** (GND) to top **blue** rail (−), near column 10                                                                                | female-to-male Dupont lead                                                                            |
 |   16 | R2 4.7 kΩ resistor                  |     U1:27     | **9a** and top **red** rail (+), near column 9                                                                                                              | either way round                                                                                      |
 |   17 | R3 4.7 kΩ resistor                  |     U1:28     | **8a** and top **red** rail (+), near column 8                                                                                                              | either way round                                                                                      |
 |   18 | jumper wire                         | U1:28 / U2:1  | **8e** → **22f**                                                                                                                                            | signal SCL (any colour)                                                                               |
@@ -84,12 +84,13 @@ Connections, as a list:
 | net **RESET**              | R1 10 kΩ → **+5 V**                                         |
 | J1 pin **1** (MISO)        | net **MISO**                                                |
 | U1 pin **18** (PB4 (MISO)) | net **MISO**                                                |
-| J1 pin **2** (SCK)         | net **SCK**                                                 |
+| J1 pin **3** (SCK)         | net **SCK**                                                 |
 | U1 pin **19** (PB5 (SCK))  | net **SCK**                                                 |
-| J1 pin **3** (MOSI)        | net **MOSI**                                                |
+| J1 pin **4** (MOSI)        | net **MOSI**                                                |
 | U1 pin **17** (PB3 (MOSI)) | net **MOSI**                                                |
-| J1 pin **4** (RESET)       | net **RESET**                                               |
-| J1 pin **5** (GND)         | **GND**                                                     |
+| J1 pin **5** (RESET)       | net **RESET**                                               |
+| J1 pin **6** (GND)         | **GND**                                                     |
+| J1 pin **2** (VCC)         | **not connected**                                           |
 | U1 pin **27** (PC4 (SDA))  | net **SDA**                                                 |
 | U1 pin **28** (PC5 (SCL))  | net **SCL**                                                 |
 | net **SDA**                | R2 4.7 kΩ → **+5 V**                                        |

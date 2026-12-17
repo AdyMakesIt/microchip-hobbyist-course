@@ -4,28 +4,6 @@
 <line x1="14" y1="40" x2="31" y2="40" stroke="#0a7a2f" stroke-width="3"/><text x="38" y="44" font-size="11.5" fill="#444">Green = parts added in THIS build.</text>
 <text x="850" y="24" font-size="11" fill="#444" text-anchor="end">X = not connected</text>
 <g transform="translate(0,54)">
-<rect x="20" y="60" width="166" height="310" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
-<text x="103.0" y="77" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J1  PICkit 3 ICSP</text>
-<text x="178" y="106" font-size="11" fill="#111" text-anchor="end">MCLR  <tspan font-weight="bold">1</tspan></text>
-<line x1="186" y1="102" x2="200" y2="102" stroke="#222" stroke-width="1.8"/>
-<polygon points="200,102 208,94 240.8,94 240.8,110 208,110" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="224.4" y="106" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MCLR</text>
-<text x="178" y="152" font-size="11" fill="#111" text-anchor="end">VDD  <tspan font-weight="bold">2</tspan></text>
-<line x1="186" y1="148" x2="200" y2="148" stroke="#222" stroke-width="1.8"/>
-<line x1="195" y1="143" x2="205" y2="153" stroke="#222" stroke-width="2"/>
-<line x1="195" y1="153" x2="205" y2="143" stroke="#222" stroke-width="2"/>
-<text x="178" y="198" font-size="11" fill="#111" text-anchor="end">VSS  <tspan font-weight="bold">3</tspan></text>
-<line x1="186" y1="194" x2="200" y2="194" stroke="#222" stroke-width="1.8"/>
-<g stroke="#222" stroke-width="1.8"><line x1="200" y1="194" x2="200" y2="200"/><line x1="190" y1="200" x2="210" y2="200"/><line x1="194" y1="204" x2="206" y2="204"/><line x1="197.5" y1="208" x2="202.5" y2="208"/></g><text x="214" y="207" font-size="9" fill="#222" text-anchor="start">GND</text>
-<text x="178" y="244" font-size="11" fill="#111" text-anchor="end">PGD  <tspan font-weight="bold">4</tspan></text>
-<line x1="186" y1="240" x2="200" y2="240" stroke="#222" stroke-width="1.8"/>
-<polygon points="200,240 208,232 233.6,232 233.6,248 208,248" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="220.8" y="244" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">PGD</text>
-<text x="178" y="290" font-size="11" fill="#111" text-anchor="end">PGC  <tspan font-weight="bold">5</tspan></text>
-<line x1="186" y1="286" x2="200" y2="286" stroke="#222" stroke-width="1.8"/>
-<polygon points="200,286 208,278 233.6,278 233.6,294 208,294" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="220.8" y="290" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">PGC</text>
-<text x="178" y="336" font-size="11" fill="#111" text-anchor="end">NC  <tspan font-weight="bold">6</tspan></text>
-<line x1="186" y1="332" x2="200" y2="332" stroke="#222" stroke-width="1.8"/>
-<line x1="195" y1="327" x2="205" y2="337" stroke="#222" stroke-width="2"/>
-<line x1="195" y1="337" x2="205" y2="327" stroke="#222" stroke-width="2"/>
 <rect x="330" y="40" width="217" height="724" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
 <text x="438.5" y="57" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">U1  PIC24FJ64GA002-I/SP</text>
 <text x="338" y="86" font-size="11" fill="#111"><tspan font-weight="bold">1</tspan>  MCLR</text>
@@ -246,6 +224,28 @@
 <text x="338" y="1648" font-size="11" fill="#111"><tspan font-weight="bold">8</tspan>  VCC</text>
 <line x1="330" y1="1644" x2="316" y2="1644" stroke="#222" stroke-width="1.8"/>
 <g stroke="#222" stroke-width="1.8"><line x1="316" y1="1644" x2="316" y2="1636"/><line x1="307" y1="1636" x2="325" y2="1636"/></g><text x="316" y="1632" font-size="10" font-weight="bold" fill="#b00020" text-anchor="middle">+3.3 V</text>
+<rect x="20" y="60" width="166" height="310" fill="#f6f8fb" stroke="#1d3557" stroke-width="2"/>
+<text x="103.0" y="77" font-size="13" font-weight="bold" fill="#1d3557" text-anchor="middle">J1  PICkit 3 ICSP</text>
+<text x="178" y="106" font-size="11" fill="#111" text-anchor="end">MCLR  <tspan font-weight="bold">1</tspan></text>
+<line x1="186" y1="102" x2="200" y2="102" stroke="#222" stroke-width="1.8"/>
+<polygon points="200,102 208,94 240.8,94 240.8,110 208,110" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="224.4" y="106" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">MCLR</text>
+<text x="178" y="152" font-size="11" fill="#111" text-anchor="end">VDD  <tspan font-weight="bold">2</tspan></text>
+<line x1="186" y1="148" x2="200" y2="148" stroke="#222" stroke-width="1.8"/>
+<line x1="195" y1="143" x2="205" y2="153" stroke="#222" stroke-width="2"/>
+<line x1="195" y1="153" x2="205" y2="143" stroke="#222" stroke-width="2"/>
+<text x="178" y="198" font-size="11" fill="#111" text-anchor="end">VSS  <tspan font-weight="bold">3</tspan></text>
+<line x1="186" y1="194" x2="200" y2="194" stroke="#222" stroke-width="1.8"/>
+<g stroke="#222" stroke-width="1.8"><line x1="200" y1="194" x2="200" y2="200"/><line x1="190" y1="200" x2="210" y2="200"/><line x1="194" y1="204" x2="206" y2="204"/><line x1="197.5" y1="208" x2="202.5" y2="208"/></g><text x="214" y="207" font-size="9" fill="#222" text-anchor="start">GND</text>
+<text x="178" y="244" font-size="11" fill="#111" text-anchor="end">PGD  <tspan font-weight="bold">4</tspan></text>
+<line x1="186" y1="240" x2="200" y2="240" stroke="#222" stroke-width="1.8"/>
+<polygon points="200,240 208,232 233.6,232 233.6,248 208,248" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="220.8" y="244" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">PGD</text>
+<text x="178" y="290" font-size="11" fill="#111" text-anchor="end">PGC  <tspan font-weight="bold">5</tspan></text>
+<line x1="186" y1="286" x2="200" y2="286" stroke="#222" stroke-width="1.8"/>
+<polygon points="200,286 208,278 233.6,278 233.6,294 208,294" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="220.8" y="290" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">PGC</text>
+<text x="178" y="336" font-size="11" fill="#111" text-anchor="end">NC  <tspan font-weight="bold">6</tspan></text>
+<line x1="186" y1="332" x2="200" y2="332" stroke="#222" stroke-width="1.8"/>
+<line x1="195" y1="327" x2="205" y2="337" stroke="#222" stroke-width="2"/>
+<line x1="195" y1="337" x2="205" y2="327" stroke="#222" stroke-width="2"/>
 <text x="40" y="1732" font-size="12" font-weight="bold" fill="#444">Parts hanging on a net (same net name = same wire)</text>
 <polygon points="154,1776 146,1768 120.4,1768 120.4,1784 146,1784" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="133.2" y="1780" font-size="11" font-weight="bold" fill="#0b3d91" text-anchor="middle">+5V</text>
 <line x1="154" y1="1776" x2="160" y2="1776" stroke="#222" stroke-width="1.8"/>

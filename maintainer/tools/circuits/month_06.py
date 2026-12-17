@@ -19,8 +19,7 @@ def _unit(b, src_hole, uc, r, d, build, label, **wire_kw):
 
 def month_06():
     c = Circuit("Month 6"); c.supply_label = "+3.3 V"
-    c.ic("J1", "PICkit 3 ICSP", 5, "skinny", {1: "MCLR", 2: "VDD", 3: "VSS", 4: "PGD", 5: "PGC"}, at=(20, 60),
-         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True)
+    # (the PICkit 3 header is declared by _picks() below: 6 pins, pins 2 and 6 NC)
     n1 = {1: "MCLR", 2: "RA0 (heartbeat)", 3: "RA1 (button)", 4: "RB0 (PGED1)", 5: "RB1 (PGEC1)", 7: "RB3 (CS SRAM)", 8: "VSS",
           11: "RB4 (CS EEPROM)", 13: "VDD", 14: "RB5 (SCK1)", 15: "RB6 (SDO1)", 16: "RB7 (SDI1)", 17: "RB8", 18: "RB9",
           19: "VSS", 20: "VCAP", 21: "RB10", 22: "RB11", 23: "RB12", 24: "RB13", 25: "RB14", 26: "RB15", 27: "AVSS", 28: "AVDD"}

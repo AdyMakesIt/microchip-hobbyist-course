@@ -10,8 +10,14 @@ MONTH_01_AVR_BUILDS = {1: "AVR Build 1 - Blink an LED", 2: "AVR Build 2 - Add th
 
 def month_01_avr():
     c = Circuit("Month 1 AVR")
-    c.ic("J1", "ISP programmer", 5, "skinny", {1: "MISO", 2: "SCK", 3: "MOSI", 4: "RESET", 5: "GND"}, at=(20, 60),
-         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True, named_only=True)
+    # Standard 6-pin AVR ISP header - the same numbering the setup page prints:
+    # 1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RESET, 6 GND.  Pin 2 is deliberately NOT
+    # connected (the breadboard supply powers the chip), so it gets an NC chain:
+    # the schematic prints "2 VCC" with the not-connected X, and the header does
+    # not look like a 5-pin plug.
+    c.ic("J1", "ISP programmer", 6, "skinny",
+         {1: "MISO", 2: "VCC", 3: "SCK", 4: "MOSI", 5: "RESET", 6: "GND"}, at=(20, 60),
+         sides={p: "R" for p in range(1, 7)}, connector=True)
     names = {1: "RESET", 2: "PD0", 3: "PD1", 4: "PD2", 5: "PD3", 6: "PD4", 7: "VCC", 8: "GND", 11: "PD5", 12: "PD6",
              17: "MOSI (PB3)", 18: "MISO (PB4)", 19: "SCK (PB5)", 20: "AVCC", 22: "GND", 23: "PC0"}
     c.ic("U1", "ATmega328P-PU", 28, "skinny", names, at=(330, 40),
@@ -22,10 +28,11 @@ def month_01_avr():
     c.decoupleIC(("U1", 20), ("U1", 22), "C:C2:100nF", 1)          # AVCC decoupling (added after bench feedback)
     c.chain(("U1", 1), ["NET:RESET"], 1)
     c.chain(("NET", "RESET"), ["R:R1:10k", "+5V"], 1)
-    c.chain(("J1", 4), ["NET:RESET"], 1)
-    for jp, up, nm in ((1, 18, "MISO"), (2, 19, "SCK"), (3, 17, "MOSI")):
+    c.chain(("J1", 5), ["NET:RESET"], 1)
+    for jp, up, nm in ((1, 18, "MISO"), (3, 19, "SCK"), (4, 17, "MOSI")):
         c.chain(("J1", jp), [f"NET:{nm}"], 1); c.chain(("U1", up), [f"NET:{nm}"], 1)
-    c.chain(("J1", 5), ["GND"], 1)
+    c.chain(("J1", 6), ["GND"], 1)
+    c.chain(("J1", 2), ["NC"], 1)      # VCC: the board powers the chip
 
     # Build 1 blinks D4 (centre LED); Build 3 adds the rest of the dice LEDs.
     c.chain(("U1", 2), ["LED:D1:", "R:R2:680R", "GND"], 3)
@@ -48,8 +55,8 @@ def month_01_avr():
     b.wire("14h", "BP14", 1, "+5V"); b.wire("15h", "BN15", 1, "GND"); b.two("C1", "14g", "15g", 1)
     b.wire("16c", "TP16", 1, "+5V"); b.wire("14c", "TN14", 1, "GND"); b.two("C2", "16d", "14d", 1)
     b.two("R1", "8i", "BP8", 1)
-    b.lead("J1", 4, "8h", 1, "RESET"); b.lead("J1", 1, "18c", 1, "MISO"); b.lead("J1", 2, "17c", 1, "SCK")
-    b.lead("J1", 3, "19c", 1, "MOSI"); b.lead("J1", 5, "TN35", 1, "GND")
+    b.lead("J1", 5, "8h", 1, "RESET"); b.lead("J1", 1, "18c", 1, "MISO"); b.lead("J1", 3, "17c", 1, "SCK")
+    b.lead("J1", 4, "19c", 1, "MOSI"); b.lead("J1", 6, "TN35", 1, "GND")
 
     # D1 (Build 3, PD0): top-left (cols 26-27, top row e)
     b.wire("9j", "26d", 3, "PD0", via=["25j", "25d"], lane=[-13, -9, -5])
@@ -193,9 +200,11 @@ MONTH_01_ISP_BUILDS = {1: "Build B1 - The minimum ATmega328P board", 2: "Build B
 def month_01_isp():
     c = Circuit("Month 1 ISP")
     c.ic("J2", "USB-serial adapter", 4, "skinny", {1: "GND", 2: "TXD (to chip RXD)", 3: "RXD (from chip TXD)", 4: "DTR"},
-         at=(20, 40), sides={1: "R", 2: "R", 3: "R", 4: "R"}, connector=True, named_only=True)
-    c.ic("J3", "USBasp ISP", 6, "skinny", {1: "MISO", 3: "SCK", 4: "MOSI", 5: "RESET", 6: "GND"},
-         at=(20, 330), sides={1: "R", 3: "R", 4: "R", 5: "R", 6: "R"}, connector=True)
+         at=(20, 40), sides={p: "R" for p in range(1, 5)}, connector=True)
+    # Standard 6-pin AVR ISP header: 1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RESET, 6 GND.
+    # Pin 2 is not connected (the board powers the chip) - see the NC chain below.
+    c.ic("J3", "USBasp ISP", 6, "skinny", {1: "MISO", 2: "VCC", 3: "SCK", 4: "MOSI", 5: "RESET", 6: "GND"},
+         at=(20, 330), sides={p: "R" for p in range(1, 7)}, connector=True)
     names = {1: "RESET", 2: "RXD (PD0)", 3: "TXD (PD1)", 7: "VCC", 8: "GND", 9: "XTAL1", 10: "XTAL2", 13: "D7 (PD7)",
              14: "D8 (PB0)", 15: "D9 (PB1)", 16: "D10 (PB2)", 17: "MOSI (PB3)", 18: "MISO (PB4)", 19: "SCK (PB5)",
              20: "AVCC", 21: "AREF", 22: "GND"}
@@ -225,6 +234,7 @@ def month_01_isp():
     for p, nm in ((1, "MISO"), (3, "SCK"), (4, "MOSI")):
         c.chain(("J3", p), [f"NET:{nm}"], 1, until=1)
     c.chain(("J3", 5), ["NET:RESET"], 1, until=1); c.chain(("J3", 6), ["GND"], 1, until=1)
+    c.chain(("J3", 2), ["NC"], 1, until=1)      # VCC: the board powers the chip
     c.chain(("U1", 17), ["NET:MOSI"], 1); c.chain(("U1", 18), ["NET:MISO"], 1); c.chain(("U1", 19), ["NET:SCK"], 1)
     # ---- build 2: programmer indicator LEDs
     c.chain(("U1", 14), ["R:R5:680R", "LED:D2:red", "GND"], 2)
