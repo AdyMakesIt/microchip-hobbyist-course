@@ -1,8 +1,8 @@
 # Contributing
 
-Thank you for considering a contribution! This course is built with a specific structure and tooling. Please read this guide before submitting changes.
+Thank you for considering a contribution. This course is built with a specific structure and tooling. Please read this guide before submitting changes.
 
-## How the Course Works
+## How the course works
 
 - **One folder per month** (`month-NN-name/`) containing pages, images, and code
 - **One page per build** with a consistent 8-section template
@@ -11,7 +11,7 @@ Thank you for considering a contribution! This course is built with a specific s
 - **Machine-verified diagrams**: circuits → schematics + breadboard layouts that self-verify
 - **Simulation tests**: Every `main.c` runs against a PC model of chips/buses
 
-## Writing a New Month
+## Writing a new month
 
 See **[maintainer/AUTHORING_GUIDE.md](maintainer/AUTHORING_GUIDE.md)** for:
 - The 10 rules every month must follow
@@ -19,7 +19,7 @@ See **[maintainer/AUTHORING_GUIDE.md](maintainer/AUTHORING_GUIDE.md)** for:
 - Step-by-step workflow
 - Style guidelines
 
-## The Check Workflow
+## The check workflow
 
 Before committing, run:
 
@@ -29,7 +29,7 @@ python3 maintainer/tools/check_all.py
 
 This runs all logic tests, verifies layouts match schematics, regenerates diagrams, injects code/tables into pages, and checks links. **CI runs this on every PR.**
 
-## Reporting Issues
+## Reporting issues
 
 If you build a month on real hardware and something doesn't work:
 
@@ -37,7 +37,7 @@ If you build a month on real hardware and something doesn't work:
 2. **Attach a photo of your breadboard** — it's the fastest way to spot wiring slips
 3. Include: month, build, tool versions (MPLAB X, XC8, PlatformIO, etc.), exact error message
 
-## Code Style
+## Code style
 
 - Short sentences. Say what each part is *for* the first time it appears.
 - Use hole names (`16b`) and pin numbers, never "next to the chip".
@@ -55,4 +55,4 @@ See [LICENSE](LICENSE) for details.
 
 ## Questions?
 
-Open a GitHub Issue or start a Discussion — happy to help!
+Open a GitHub Issue or start a Discussion — happy to help.

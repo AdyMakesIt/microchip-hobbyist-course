@@ -31,7 +31,7 @@ What each part does:
 * **C1, 100 nF**: a small reservoir right next to the chip that smooths out power spikes. Always fit it.
 * **R1, 10 kΩ**: holds the reset pin (MCLR) high so the chip runs. The programmer can still pull it low.
 * **R5, 680 Ω + D4**: limits the LED current to about 4 mA (5 V minus about 2 V across the LED, divided by 680 Ω).
-* **J1**: not a part. It is the five wires from your PICkit 3 programmer.
+* **J1**: not a part. It is the **6-pin** PICkit 3 header. Four of its pins are used: MCLR, VSS, PGD and PGC. **Pins 2 (VDD) and 6 are left unconnected** on purpose — the breadboard supply powers the chip — and the schematic draws them with an X so the header never looks like a 4-pin plug.
 
 ## 2. Build it
 
@@ -160,7 +160,7 @@ void main(void)
 
 How it works, line by line:
 
-* `ANSELC = 0x00;` many pins start as *analog*. This makes all of port C *digital*.
+* `ANSELC = 0x00;` many pins start as *analogue*. This makes all of port C *digital*.
 * `LATC = 0x00;` sets every port C output to LOW before we use any of them.
 * `TRISC = 0xF7;` a **0** bit means output, a **1** means input. `0xF7` is `1111 0111`, so only RC3 is an output.
 * `LATC |= LED;` sets just the LED's bit HIGH and leaves the others alone. `LATC &= ~LED;` sets it LOW.
