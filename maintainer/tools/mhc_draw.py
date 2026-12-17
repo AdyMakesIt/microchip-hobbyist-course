@@ -1545,52 +1545,79 @@ class BBDraw:
             s.append(f'<path d="M {hx+2} {hy+2} l 6 0 l -3 5 z" fill="#ffe34d"/>')
         else:
             s.append(f'<path d="M {hx+2} {hy+2} l 6 0 l -3 5 z" fill="#ffe34d"/>')
-        # Pin pads and numbers
-        for p in range(1, pins + 1):
-            px, py = pin_coords[p]
-            if p in ic.pins:
-                colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
-                s.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.2}" fill="{colr}" stroke="#fff" stroke-width="0.6"/>')
-                s.append(f'<text x="{px:.1f}" y="{py+2.5:.1f}" font-size="6.5" font-weight="bold" fill="#fff" text-anchor="middle">{p}</text>')
-            else:
-                s.append(f'<text x="{px:.1f}" y="{py+3:.1f}" font-size="8" font-weight="bold" fill="#666" text-anchor="middle">×</text>')
-        # Legend: one label per leaded pin, printed beside ITS OWN pad and joined
-        # to it by a short leader tick.  A 2x3 header has two pads on the same row,
-        # so those two labels are staggered vertically (left-column label above the
-        # row, right-column label below it) instead of being pushed into each other.
+        # Which pins does this build actually lead?  A header pin with no lead is a
+        # real physical pin, so it is still drawn - greyed, numbered and crossed -
+        # otherwise the panel looks like a shorter plug (the schematic uses the same
+        # "not connected" rule).
         short = {}
-        col_of = {}
         for it in self.b.items:
             if (it["kind"] == "lead" and it["conn"] == ref
                     and it["build"] <= self.upto <= it.get("until", 99)):
                 p = int(it["pin"])
                 short[p] = it.get("label") or ic.pins.get(int(it["pin"]), "")
-                col_of[p] = (p - 1) % cols  # which column of the header
+        # Pin pads and numbers.  They are collected separately and drawn AFTER the
+        # leader ticks (see the join at the end), so a tick that has to cross another
+        # pad's position is interrupted by that pad instead of looking welded to it.
+        nc = []
+        pads = []
         for p in range(1, pins + 1):
-            if p not in short:
-                continue
             px, py = pin_coords[p]
-            label = short[p]
             colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
-            hwe = hdr[2]
-            if cols == 1:
+            if p in short:
+                pads.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.2}" fill="{colr}" stroke="#fff" stroke-width="0.6"/>')
+                pads.append(f'<text x="{px:.1f}" y="{py+2.5:.1f}" font-size="6.5" font-weight="bold" fill="#fff" text-anchor="middle">{p}</text>')
+            elif p in ic.pins:
+                # a named pin that is deliberately not connected (VCC/VDD): keep the
+                # pad and its number so the numbering stays complete, but grey it and
+                # add the X so nobody wires it
+                pads.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.2}" fill="#f2f2f2" stroke="#9a9a9a" stroke-width="0.8"/>')
+                pads.append(f'<text x="{px:.1f}" y="{py+2.5:.1f}" font-size="6.5" font-weight="bold" fill="#666" text-anchor="middle">{p}</text>')
+                pads.append(f'<text x="{px+6.2:.1f}" y="{py+3.4:.1f}" font-size="8.5" font-weight="bold" fill="#666">×</text>')
+                nc.append(p)
+            else:
+                pads.append(f'<text x="{px:.1f}" y="{py+3:.1f}" font-size="8" font-weight="bold" fill="#666" text-anchor="middle">×</text>')
+                nc.append(p)
+        ticks, labs = [], []
+        if cols == 2:
+            # A 2x3 header has two pads on every row, so a leader tick from the
+            # left pad would run straight through the right pad: the MISO tick
+            # looked welded to the VCC pin.  Print a numbered key instead - one
+            # line per PHYSICAL pin, in pin order and in the pad's own colour - so
+            # every name is tied to its number and an unused pin says so in words
+            # as well as with the X.
+            lx0 = hx + hw + 12
+            step = min(12.0, (hh - 16) / max(1, pins - 1))
+            for p in range(1, pins + 1):
+                y = hy + 10 + (p - 1) * step
+                colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
+                name = ic.pins.get(p, "")
+                if p in short:
+                    labs.append(f'<circle cx="{lx0:.1f}" cy="{y-2.3:.1f}" r="2.6" fill="{colr}"/>')
+                    labs.append(f'<text x="{lx0+7:.1f}" y="{y:.1f}" font-size="7" font-weight="600" '
+                                f'fill="{colr}">{p} {esc(name)}</text>')
+                else:
+                    labs.append(f'<circle cx="{lx0:.1f}" cy="{y-2.3:.1f}" r="2.6" fill="none" '
+                                f'stroke="#9a9a9a" stroke-width="0.9"/>')
+                    labs.append(f'<text x="{lx0+7:.1f}" y="{y:.1f}" font-size="7" font-weight="600" '
+                                f'fill="#666">{p} {esc(name or "not connected")} ×</text>')
+        else:
+            # Legend: one label per leaded pin, printed beside ITS OWN pad and
+            # joined to it by a short leader tick.
+            for p in range(1, pins + 1):
+                if p not in short:
+                    continue
+                px, py = pin_coords[p]
+                label = short[p]
+                colr = self.LEAD_COLS[(p - 1) % len(self.LEAD_COLS)]
+                hwe = hdr[2]
                 lx, ly = hx + hwe + 9.0, py + 2.5
                 tick = f'M {lx-2:.1f} {py:.1f} L {px+4.6:.1f} {py:.1f}'
-            elif col_of[p] == 0:
-                # left pad: label on the pad's own row, tick straight across
-                lx, ly = hx + hwe + 26.0, py + 2.5
-                tick = f'M {lx-2:.1f} {py:.1f} L {px+4.6:.1f} {py:.1f}'
-            else:
-                # right pad: label on the line below its row (never on the same
-                # line as the left pad's label); the tick runs under the left pad
-                # and rises into its own pad, so it cannot be misread
-                lx, ly = hx + hwe + 26.0, py + 13.0
-                tick = (f'M {lx-2:.1f} {ly-2:.1f} L {hx+hwe+6:.1f} {py+15:.1f} '
-                        f'L {px+4.6:.1f} {py+15:.1f} L {px+4.6:.1f} {py+3.8:.1f}')
-            s.append(f'<path d="{tick}" fill="none" stroke="{colr}" stroke-width="1" opacity=".6"/>')
-            s.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="7" fill="{colr}" text-anchor="start" '
-                     f'font-weight="600">{esc(label)}</text>')
-        return "\n".join(s)
+                ticks.append(f'<path d="{tick}" fill="none" stroke="{colr}" stroke-width="1" opacity=".6"/>')
+                labs.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="7" fill="{colr}" text-anchor="start" '
+                            f'font-weight="600">{esc(label)}</text>')
+        if nc:
+            labs.append(f'<text x="{hx+2:.1f}" y="{hy+hh+11:.1f}" font-size="7" fill="#666">× = not connected</text>')
+        return "\n".join(s + ticks + pads + labs)
 
     def lead_path(self, it):
         """The cable from the header pin to its hole.

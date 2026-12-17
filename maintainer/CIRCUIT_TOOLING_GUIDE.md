@@ -32,7 +32,7 @@ the circuit module cannot be imported (a Python error) or `verify()` returned a 
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `maintainer/tools/circuits/__init__.py`                   | the registry `CIRCUITS`: id, month, folder, prefix, image prefix, builds, function                                                    | no                                                       |
 | `maintainer/tools/circuits/month_01.py` ... `month_06.py` | the actual circuits (schematic chains + breadboard items)                                                                             | no                                                       |
-| `maintainer/tools/circuits/_helpers.py`                   | shared snippets: rails, decoupling cap, 5-pin ISP header, MB102/battery, LED unit, 6-pin PICkit header (optional VDD)                 | no                                                       |
+| `maintainer/tools/circuits/_helpers.py`                   | shared snippets: rails, decoupling cap, 6-pin ISP header, MB102/battery, LED unit, 6-pin PICkit header (optional VDD)                 | no                                                       |
 | `maintainer/tools/mhc_draw.py`                            | the model (`Circuit`, `Board`, `IC`), the checker (`verify`), the SVG renderers (`SchDraw`, `BBDraw`), the table helper (`pin_table`) | no                                                       |
 | `maintainer/tools/make_all.py`                            | verify + draw every build                                                                                                             | yes: `<month>/images/*.svg`, `*.png`                     |
 | `maintainer/tools/make_extra.py`                          | three teaching diagrams (dice pips, DIP numbering, breadboard strips)                                                                 | yes: images in month 1 and `start-here/images`           |
@@ -118,7 +118,7 @@ c.ic("U1", "ATmega328P-PU", 28, "skinny", {1: "RESET", 7: "VCC", ...}, at=(470, 
 | `at=(x, y)`       | position **of the schematic symbol** in SVG units (does not affect checks)                                                          |
 | `sides`           | `{pin: "L"|"R"}` which side of the schematic box the pin is drawn on                                                                |
 | `connector=True`  | an off-board plug (PICkit, USB-serial, ISP header). It is **not placed on the breadboard**; its connections come from `b.lead(...)` |
-| `named_only=True` | hide pin numbers on the schematic (used for USB-serial adapters where the plug's pin numbers are meaningless to the reader)         |
+| `named_only=True` | hide pin numbers on the schematic. **Not used any more:** every connector, including the USB-serial adapter, now prints its numbers |
 
 Pins that exist on the package but are not in `pins` still exist on the breadboard and
 still count for shorts; they just have no name and are not highlighted.

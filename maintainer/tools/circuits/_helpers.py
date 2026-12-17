@@ -24,7 +24,7 @@ def add_decoupling_cap(
     b.wire(gnd_pin_hole, rail_gnd, build, "GND")
     b.two(cap_name, cap_hole_a, cap_hole_b, build)
 
-def add_isp_5pin(
+def add_isp_header(
     c: Circuit,
     b: Board,
     ic_ref: str = "U1",
@@ -32,7 +32,13 @@ def add_isp_5pin(
     holes: dict[str, str] | None = None,
     build: int = 1,
 ) -> None:
-    """Wire a standard 5-pin ISP header (MISO, SCK, MOSI, RESET, GND) to the target IC."""
+    """Wire a standard 6-pin AVR ISP header to the target IC.
+
+    The pin numbers are the usual ones, the same the setup page prints:
+    1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RESET, 6 GND.  Pin 2 is left not connected
+    (the breadboard supply powers the chip), so it carries an NC chain and the
+    schematic prints "2 VCC" with the not-connected X instead of a 5-pin plug.
+    """
     if holes is None:
         holes = {
             "RESET": "8j",
@@ -43,22 +49,24 @@ def add_isp_5pin(
         }
     miso_pin, sck_pin, mosi_pin, rst_pin = pins
 
-    c.ic("J1", "ISP programmer", 5, "skinny", {1: "MISO", 2: "SCK", 3: "MOSI", 4: "RESET", 5: "GND"}, at=(20, 60),
-         sides={1: "R", 2: "R", 3: "R", 4: "R", 5: "R"}, connector=True, named_only=True)
-    c.chain(("U1", rst_pin), ["NET:RESET"], build)
+    c.ic("J1", "ISP programmer", 6, "skinny",
+         {1: "MISO", 2: "VCC", 3: "SCK", 4: "MOSI", 5: "RESET", 6: "GND"}, at=(20, 60),
+         sides={p: "R" for p in range(1, 7)}, connector=True)
+    c.chain((ic_ref, rst_pin), ["NET:RESET"], build)
     c.chain(("NET", "RESET"), ["R:R1:10k", "+5V"], build)
-    c.chain(("J1", 4), ["NET:RESET"], build)
-    for jp, up, nm in ((1, miso_pin, "MISO"), (2, sck_pin, "SCK"), (3, mosi_pin, "MOSI")):
+    c.chain(("J1", 5), ["NET:RESET"], build)
+    for jp, up, nm in ((1, miso_pin, "MISO"), (3, sck_pin, "SCK"), (4, mosi_pin, "MOSI")):
         c.chain(("J1", jp), [f"NET:{nm}"], build)
         c.chain((ic_ref, up), [f"NET:{nm}"], build)
-    c.chain(("J1", 5), ["GND"], build)
+    c.chain(("J1", 6), ["GND"], build)
+    c.chain(("J1", 2), ["NC"], build)
 
     b.two("R1", "8i", "BP8", build)
-    b.lead("J1", 4, holes["RESET"], build, "RESET")
+    b.lead("J1", 5, holes["RESET"], build, "RESET")
     b.lead("J1", 1, holes["MISO"], build, "MISO")
-    b.lead("J1", 2, holes["SCK"], build, "SCK")
-    b.lead("J1", 3, holes["MOSI"], build, "MOSI")
-    b.lead("J1", 5, holes["GND"], build, "GND")
+    b.lead("J1", 3, holes["SCK"], build, "SCK")
+    b.lead("J1", 4, holes["MOSI"], build, "MOSI")
+    b.lead("J1", 6, holes["GND"], build, "GND")
 
 def add_external_power(
     b,
