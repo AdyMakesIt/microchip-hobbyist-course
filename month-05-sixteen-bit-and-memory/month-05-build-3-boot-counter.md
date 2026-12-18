@@ -330,6 +330,15 @@ What is new:
 * Store **two** counters (power-ups and button presses) in different addresses. Which address would you pick, and why not 0 and 1 again?
 * Write 8 bytes starting at address **0x007C** (near the end of a 128-byte page) and read them back. Where do the last ones end up? This is the page wrap from Build 2.
 
+<details>
+<summary>Answer: two counters + press-and-hold reset</summary>
+
+The power-up counter keeps the build's addresses 0 and 1, and a second counter for button presses gets its own pair at `0x0100` — not 0 and 1 again, because those already hold the power-up counter, so the two sets of bytes would overwrite each other. Holding the button for 3 seconds (300 × 10 ms) sets both counters back to 0.
+
+<!-- code:code/month-05-build-3-boot-counter/try-this-1/main.c -->
+
+</details>
+
 ## 8. What you learned
 
 You used a 16-bit microcontroller at 3.3 V and a persistent memory, including its write delay, and made a device that remembers. The I2C routines are now the same on three different chip families.

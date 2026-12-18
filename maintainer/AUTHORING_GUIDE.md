@@ -12,6 +12,7 @@
 8. **Never put a version number in a file name.** Versions go in `CHANGELOG.md` and git tags.
 9. **State your confidence.** A page says what has been checked ([levels](VERIFICATION_LOG.md)). Do not call a build tested until it has been on a bench.
 10. **Do not copy boilerplate.** Anything true for every month lives once in `start-here/` and is linked.
+11. **Every "Try this" that changes code needs a solution.** Whenever a Try-this bullet asks the reader to write, change or restructure code, ship a full drop-in `main.c` at `code/build-N-name/try-this-N/main.c` and reference it with a `<!-- code:code/build-N-name/try-this-N/main.c -->` marker inside a `<details>`/`<summary>` answer block on the page. Skip bullets that are pure observation, or a single number or token (for example changing `0x013E` to `0x003E`); those need no file. Keep the solution a complete copy of the build's source with only the change applied, written in the same short readable style.
 
 ## Steps
 
@@ -40,7 +41,7 @@
 ## 4. Program it                 (<!-- code:... --> + how it works)
 ## 5. Pass check                 (tick boxes)
 ## 6. If it does not work        (table: what you see | likely cause | what to do)
-## 7. Try this                   (optional)
+## 7. Try this                   (optional; each exercise that changes code gets a `<details>`/`<summary>` answer with its own `<!-- code:... -->` marker)
 ```
 
 ## Style

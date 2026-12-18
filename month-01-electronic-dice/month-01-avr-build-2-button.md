@@ -124,4 +124,13 @@ How it works:
 
 * Make the LED toggle on each press (on, off, on...) instead of following the button. What problem appears? (Hint: one press is read many times.)
 
+<details>
+<summary>Answer: toggle on each press</summary>
+
+The problem is contact bounce: one press is read many times, so a naive toggle flips the LED several times in a row. The fix below acts only on the *edge* — the moment the button first becomes pressed — and waits out the bounce.
+
+<!-- code:code/month-01-avr-build-2-button/try-this-1/main.c -->
+
+</details>
+
 [← AVR Build 1](month-01-avr-build-1-blink.md) · [Month 1](README.md) · [Next: AVR Build 3 →](month-01-avr-build-3-dice.md)

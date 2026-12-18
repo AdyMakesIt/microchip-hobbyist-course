@@ -405,4 +405,13 @@ What to read first: `main()` at the bottom (fifteen lines). Then `spiSetup()` an
 * Change `SPI1CON1` from `0x013E` to `0x003E` (which turns off the "CKE" bit, the clock-edge setting). **Predict first:** will the EEPROM still answer? Then test it. Why does the SPI mode matter?
 * Read the datasheet's table of **status register** bits. Which other bits are there, and what do they do?
 
+<details>
+<summary>Answer: WREN without WRDI</summary>
+
+The program sends `WREN` once and never sends `WRDI`, so the write-enable latch stays set and LED 1 stays on. Then it `WRITEs` a single byte: while the chip is storing, WIP (bit 0) reads 1, so the LEDs briefly show `0x03`, and once the chip finishes they settle back on `0x02` because the latch was never cleared.
+
+<!-- code:code/month-06-build-1-hello-spi/try-this-1/main.c -->
+
+</details>
+
 [← Month 6](README.md) · [Next: Build 2 →](month-06-build-2-sram.md)

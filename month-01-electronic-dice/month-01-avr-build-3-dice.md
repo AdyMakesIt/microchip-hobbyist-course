@@ -233,6 +233,15 @@ How it works:
 * Make the centre LED flash on a six, as a celebration.
 * Add a second roll style: hold the button for a "high roll" (always 4, 5 or 6).
 
+<details>
+<summary>Answer: celebrate a six + high roll</summary>
+
+The answer does both: a short press rolls 1 to 6 as usual (and a six flashes its centre LED), while a long press rolls a "high roll" of 4, 5 or 6.
+
+<!-- code:code/month-01-avr-build-3-dice/try-this-1/main.c -->
+
+</details>
+
 ## 8. Where next
 
 You have built the same dice on an Arduino chip, in plain C, with the real tools. Next, the same circuit idea on a **PIC**, with Microchip's tools:

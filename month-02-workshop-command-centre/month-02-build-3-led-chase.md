@@ -332,4 +332,13 @@ What is new in `main()`:
 * Make the light run the other way (`>>`). What must the wrap-around test become?
 * Make *two* lights chase each other.
 
+<details>
+<summary>Answer: reverse chase with two lights</summary>
+
+The light now shifts right with `pattern >> 1`. With two lights starting at `0xC0`, the wrap-around test becomes `if (pattern == 0x01) pattern = 0xC0;` — when the shift would leave only one light, jump back to the top two.
+
+<!-- code:code/month-02-build-3-led-chase/try-this-1/main.c -->
+
+</details>
+
 [← Build 2](month-02-build-2-hello-expander.md) · [Month 2](README.md) · [Next: Build 4 →](month-02-build-4-command-centre.md)

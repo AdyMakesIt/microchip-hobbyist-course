@@ -188,4 +188,11 @@ How it works, line by line:
 * Make it blink twice as fast. Which numbers change?
 * Make it blink three short flashes, a pause, repeat.
 
+<details>
+<summary>Answer: three short flashes</summary>
+
+<!-- code:code/month-01-pic-build-1-blink/try-this-1/main.c -->
+
+</details>
+
 [← Month 1](README.md) · [Next: PIC Build 2 →](month-01-pic-build-2-button.md)

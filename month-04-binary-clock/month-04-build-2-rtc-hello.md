@@ -390,4 +390,13 @@ A quick check: 37 seconds is `100101` in binary, so RC5, RC2 and RC0 are lit.
 * Make the clock count **minutes** instead of seconds (register `REG_MIN`).
 * Make LED RC0 stay lit for exactly half of each second. What would you need to change in how you read the clock?
 
+<details>
+<summary>Answer: count minutes + half-second RC0</summary>
+
+The loop reads `REG_MIN` and shows the minutes on the LEDs. To keep RC0 lit for exactly half of each second, RC0 is turned on for 500 ms and off for 500 ms; the minutes are shown on RC1..RC6 so the blink does not disturb them.
+
+<!-- code:code/month-04-build-2-rtc-hello/try-this-1/main.c -->
+
+</details>
+
 [← Build 1](month-04-build-1-blink.md) · [Month 4](README.md) · [Next: Build 3 →](month-04-build-3-binary-clock.md)

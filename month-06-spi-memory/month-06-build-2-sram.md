@@ -361,4 +361,13 @@ What is new:
 * Set the mode to **byte mode** (`0x00`) and run. Which fault code do you get, and why does reading 256 bytes in one command not work any more?
 * Store a message (your name in ASCII) in the SRAM and scroll it across the LEDs.
 
+<details>
+<summary>Answer: store a name and scroll it</summary>
+
+The program stores a short ASCII message at `0x02000` in the SRAM. To scroll it, it reads the current character and the next one into a 16-bit window and shows the top 8 bits: shifting left one bit at a time, then filling from the next character, makes the letters move along the row like a sign.
+
+<!-- code:code/month-06-build-2-sram/try-this-1/main.c -->
+
+</details>
+
 [← Build 1](month-06-build-1-hello-spi.md) · [Month 6](README.md) · [Next: Build 3 →](month-06-build-3-fast-and-slow.md)

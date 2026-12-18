@@ -165,4 +165,13 @@ Open your Month 1 `pic-1-blink/main.c` beside this one. The differences are only
 * Port the **Month 1 dice** to this chip yourself. You need seven LEDs: RC0 to RC6 are all available. Which wires move?
 * Which pin on this 20-pin chip would you use for the button, and why not RA0, RA1 or RA3?
 
+<details>
+<summary>Answer: the Month 1 dice on the new chip</summary>
+
+The seven pips move to RC0..RC6 and the button to RA2. RA0 is not an input on this package, RA1 shares its pin with MCLR (reset), and RA3 is a supply pin, so RA2 is the natural button pin. The rest of the dice program (the `faces[]` table, the roll, the centre flash) carries straight over.
+
+<!-- code:code/month-04-build-1-blink/try-this-1/main.c -->
+
+</details>
+
 [← Month 4](README.md) · [Next: Build 2 →](month-04-build-2-rtc-hello.md)

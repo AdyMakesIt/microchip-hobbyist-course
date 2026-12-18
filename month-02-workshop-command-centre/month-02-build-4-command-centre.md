@@ -387,6 +387,15 @@ What is new:
 * Make the beep different for MODE and SPEED (change the `125` and the `200`).
 * Make **both buttons pressed together** switch everything off. Where would that test go?
 
+<details>
+<summary>Answer: bounce + different beeps + both-off</summary>
+
+The answer adds a fourth "bounce" animation (mode 3) that needs one extra variable, `dirUp`, for the direction; gives MODE a longer, lower beep and SPEED a shorter, higher one; and tests both buttons together before the individual MODE and SPEED presses.
+
+<!-- code:code/month-02-build-4-command-centre/try-this-1/main.c -->
+
+</details>
+
 ## 8. What you learned
 
 You built a real "peripheral" project: a controller chip, a port expander, I2C, polling with edge detection, and a fault

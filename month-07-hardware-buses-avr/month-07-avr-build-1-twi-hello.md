@@ -262,4 +262,13 @@ How it works:
 * Make the LED follow a pattern (two short blinks, a pause) by writing GPIO several times in a row.
 * Read the GPIO register while GP0 is an **input** and touch GP0 to +5 V or GND. The byte you read tells you which pins are high.
 
+<details>
+<summary>Answer: new address + a two-blink pattern</summary>
+
+The address bytes become `0x42 / 0x43` to match A2 tied to +5 V, so this chip no longer answers on the build's address. The GPIO register is then written several times in a row to build a pattern: on for 150 ms, off for 150 ms, on again for 150 ms, then a longer pause, repeated forever.
+
+<!-- code:code/month-07-avr-build-1-twi-hello/try-this-1/main.c -->
+
+</details>
+
 [← Month 7](README.md) · [Next: Build 2 →](month-07-avr-build-2-spi-hello.md)

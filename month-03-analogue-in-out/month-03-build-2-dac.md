@@ -292,4 +292,13 @@ What is new:
 * Make A output the **inverse** of the knob (`4095 - code`).
 * Use the multimeter to check the DAC's accuracy at three different values. How many millivolts is it off by?
 
+<details>
+<summary>Answer: square wave B + inverse A</summary>
+
+Channel A outputs `4095 - code` (the inverse of the knob) instead of `code`. Channel B toggles a `squareHigh` flag every 200 ms and writes either `3000` or `0`, so its LED flashes on and off.
+
+<!-- code:code/month-03-build-2-dac/try-this-1/main.c -->
+
+</details>
+
 [← Build 1](month-03-build-1-adc-bar-graph.md) · [Month 3](README.md) · [Next: Build 3 →](month-03-build-3-loopback.md)

@@ -346,6 +346,15 @@ Reading the display: with RC7 lit and the six LEDs showing `010111`, the hour is
 * Add a mode that shows **seconds + 1 minute** as a bar: sixty LEDs would be needed, so how would you compress it?
 * Make a **12-hour** display with an AM/PM LED. The clock chip can do this for you (bit 6 of the hours register): find it in the datasheet.
 
+<details>
+<summary>Answer: compressed bar + 12-hour AM/PM</summary>
+
+For the bar, "seconds + 1 minute" runs 0..59, far too many for eight LEDs, so it is compressed: each LED stands for 8 seconds (0..7 LEDs). For the 12-hour display, bit 6 of the hours register switches the chip to 12-hour mode and then bit 5 reads 1 for PM and 0 for AM, which lights an AM/PM LED.
+
+<!-- code:code/month-04-build-3-binary-clock/try-this-1/main.c -->
+
+</details>
+
 ## 8. What you learned
 
 You moved a program between chips of one family and noticed what stays the same (the code) and what changes (the pins). You used a real-time clock through I2C, decoded BCD, and handled a button with edge detection. In Month 5 the I2C routines move to a 16-bit chip.

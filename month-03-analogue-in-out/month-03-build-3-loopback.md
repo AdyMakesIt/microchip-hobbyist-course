@@ -277,6 +277,15 @@ What is new:
 * Channel 6 is wired to +5 V and always reads about 1023, whatever your supply voltage is. Why? What does that tell you about measuring the supply voltage with this ADC?
 * Write a function that returns the DAC's error in millivolts at a given code, using the ADC as the referee. What limits its accuracy?
 
+<details>
+<summary>Answer: DAC error in millivolts</summary>
+
+The `dacError(code)` function sets the DAC to `code` millivolts, reads the loop-back wire on the ADC and converts the counts to millivolts against the assumed 5.000 V supply, then returns requested minus measured. Its accuracy is limited by that assumption: the ADC measures against the real supply, which is never exactly 5.000 V, so the reported millivolts are only as good as the supply.
+
+<!-- code:code/month-03-build-3-loopback/try-this-1/main.c -->
+
+</details>
+
 ## 8. What you learned
 
 You built a complete data-conversion loop: a number becomes a voltage, the voltage becomes a number again, and the program checks its own hardware. The same idea (self-test with known values) returns in later months.

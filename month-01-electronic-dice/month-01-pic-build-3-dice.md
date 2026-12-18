@@ -242,4 +242,13 @@ How it works:
 * Add a second roll style: hold the button for a "high roll" (always 4, 5 or 6). (Hint: you can read `PORTA` for how long it stays down.)
 * Make the centre LED flash on a six, as a celebration.
 
+<details>
+<summary>Answer: high roll + celebrate a six</summary>
+
+The answer does both: a short press rolls 1 to 6 as usual, while a long press (checked by reading `PORTA`) rolls a "high roll" of 4, 5 or 6. A six also flashes its centre LED.
+
+<!-- code:code/month-01-pic-build-3-dice/try-this-1/main.c -->
+
+</details>
+
 [← PIC Build 2](month-01-pic-build-2-button.md) · [Month 1](README.md)

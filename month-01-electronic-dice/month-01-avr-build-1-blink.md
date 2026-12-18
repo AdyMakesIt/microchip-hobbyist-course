@@ -189,4 +189,11 @@ How it works, line by line:
 * Make it blink three short flashes, a pause, repeat.
 * Compare `main.c` with the PIC version of the same build ([PIC Build 1](month-01-pic-build-1-blink.md)) when you reach it: the structure is the same, only the register names differ.
 
+<details>
+<summary>Answer: three short flashes</summary>
+
+<!-- code:code/month-01-avr-build-1-blink/try-this-1/main.c -->
+
+</details>
+
 [← Month 1](README.md) · [Next: AVR Build 2 →](month-01-avr-build-2-button.md)

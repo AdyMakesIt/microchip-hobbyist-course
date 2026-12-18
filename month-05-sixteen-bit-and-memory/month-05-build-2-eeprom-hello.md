@@ -375,4 +375,13 @@ What to read first: `main()` at the bottom. Then the EEPROM routines `eeWrite()`
 * **Break it on purpose:** disconnect the WP wire from ground and see which fault code you get.
 * Write 8 different bytes starting at address 0x0100. How would you check them all?
 
+<details>
+<summary>Answer: eight bytes from 0x0100</summary>
+
+The program fills a `written[8]` array, writes all eight at `0x0100` (all in the same 128-byte page), waits, reads all eight back and checks each one against what was written. A single mismatch is a fault.
+
+<!-- code:code/month-05-build-2-eeprom-hello/try-this-1/main.c -->
+
+</details>
+
 [← Build 1](month-05-build-1-blink.md) · [Month 5](README.md) · [Next: Build 3 →](month-05-build-3-boot-counter.md)

@@ -324,4 +324,13 @@ That last pair of checks is the real lesson: two buses, two independent sets of 
 * Write the two bytes in the **other order** (SPI first, then TWI) and look closely at the top of the fill. You may see one LED arrive a fraction of a millisecond late – that is the two buses running one after the other in a single-threaded program.
 * Add a third MCP23S17 with A0 tied to +5 V (opcode 0x42/0x43) for eight more outputs on the same four SPI wires.
 
+<details>
+<summary>Answer: a third expander, and a Knight Rider</summary>
+
+A third MCP23S17 is added on the same four SPI wires, with A0 tied to +5 V so it answers on opcode `0x42/0x43`. The mask grows to 24 bits, split across the three chips. Instead of a growing bar, one LED runs up and down the row – the mask is `1 << position`.
+
+<!-- code:code/month-07-avr-build-3-sixteen-leds/try-this-1/main.c -->
+
+</details>
+
 [← Build 2](month-07-avr-build-2-spi-hello.md) · [Month 7](README.md)

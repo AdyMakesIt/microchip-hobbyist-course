@@ -356,4 +356,13 @@ What to read first: `main()` at the bottom (twelve lines). Then `spiTransfer()` 
 * Change the self-test limit `16` to `0` and see if it still passes. How much does an ADC reading of 0 V jump about? (A real 10-bit ADC is only good to about ±1 or 2 counts.)
 * Change `bar()` so it lights **one** LED that moves along the row instead of a growing bar.
 
+<details>
+<summary>Answer: one moving LED + faster heartbeat</summary>
+
+`bar()` becomes `1u << lit` (a single LED that moves) instead of `(1u << lit) - 1u` (a growing bar). The heartbeat's toggle interval is scaled by the reading so it flashes faster as the knob rises.
+
+<!-- code:code/month-03-build-1-adc-bar-graph/try-this-1/main.c -->
+
+</details>
+
 [← Month 3](README.md) · [Next: Build 2 →](month-03-build-2-dac.md)

@@ -431,6 +431,15 @@ Reading the display: with LED 0 as the right-most digit, `0001 1010` is 16 + 8 +
 * **See the page wrap.** Write 256 bytes starting at `0x01280` (halfway through a page) and read them back. Which bytes are wrong, and where did they go?
 * **Measure the write cycle alone.** Take the time from the end of the data to the end of `eeWaitReady()`.
 
+<details>
+<summary>Answer: time the write cycle alone</summary>
+
+The timer starts only *after* `eeWritePage()` returns — that is the instant the last data byte has gone out and CS has gone HIGH — and stops at the end of `eeWaitReady()`. That way the 256-byte transfer is not counted, so the number shown is just how long the EEPROM spends storing the page.
+
+<!-- code:code/month-06-build-3-fast-and-slow/try-this-1/main.c -->
+
+</details>
+
 ## 10. What you learned
 
 You used a hardware SPI module with pin mapping, shared one bus between two chips, and measured the real difference between two kinds of memory: the SRAM's speed, and the EEPROM's patience. Next you will meet more ways to talk to chips.

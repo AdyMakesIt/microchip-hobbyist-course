@@ -222,4 +222,13 @@ How it works:
 * Read **GPIOA** while GPA0 is an input and touch GPA0 to +5 V or GND – the top bit of the byte you read follows your finger.
 * Change `SPR0` to `SPR1` in `SPCR` and see whether the LED still blinks. The expander is happy up to 10 MHz; the limit is the wire length on a breadboard.
 
+<details>
+<summary>Answer: both ports in one CS-low period</summary>
+
+A helper writes port A and port B in a *single* CS-low period: the address pointer counts up by itself, so after the command byte and the address of `GPIOA` (0x12) the second data byte lands in `GPIOB` (0x13). Both LEDs therefore change together in one transaction.
+
+<!-- code:code/month-07-avr-build-2-spi-hello/try-this-1/main.c -->
+
+</details>
+
 [← Build 1](month-07-avr-build-1-twi-hello.md) · [Next: Build 3 →](month-07-avr-build-3-sixteen-leds.md)
