@@ -55,7 +55,7 @@ The lesson for the rest of the course: *the code often ports easily; the wiring 
 |   10 | PICkit 3 ICSP lead: PGC             |    U1:18     | from PICkit 3 ICSP pin **5** (PGC) to **10b**                                                                                                              | female-to-male Dupont lead                                                                            |
 |   11 | jumper wire                         |    U1:16     | **12b** → **28a**                                                                                                                                          | signal RC0 (any colour)                                                                               |
 |   12 | R2 680 Ω resistor                   |      –       | **28d** and **28g**                                                                                                                                        | either way round                                                                                      |
-|   13 | D1 red LED                          |      –       | **long leg** in **28h**, **short leg** in bottom **blue** rail (−), near column 28                                                                         | the long leg (+) goes towards the resistor                                                            |
+|   13 | D1 LED                              |      –       | **long leg** in **28h**, **short leg** in bottom **blue** rail (−), near column 28                                                                         | the long leg (+) goes towards the resistor                                                            |
 <!-- /placement -->
 
 Same circuit as a connection list:

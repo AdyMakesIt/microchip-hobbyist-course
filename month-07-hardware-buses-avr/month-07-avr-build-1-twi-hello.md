@@ -58,7 +58,7 @@ Why bother? The ATmega328P has plenty of pins, but the same idea lets you add ei
 |   26 | R4 10 kΩ resistor                   |     U2:6      | **27i** and bottom **red** rail (+), near column 27                                                                                                         | either way round                                                                                      |
 |   27 | jumper wire                         |     U2:10     | **30e** → **31a**                                                                                                                                           | signal GP0 (any colour)                                                                               |
 |   28 | R6 680 Ω resistor                   |       –       | **31d** and **31g**                                                                                                                                         | either way round                                                                                      |
-|   29 | D1 red LED                          |       –       | **long leg** in **31h**, **short leg** in bottom **blue** rail (−), near column 31                                                                          | the long leg (+) goes towards the resistor                                                            |
+|   29 | D1 LED                              |       –       | **long leg** in **31h**, **short leg** in bottom **blue** rail (−), near column 31                                                                          | the long leg (+) goes towards the resistor                                                            |
 <!-- /placement -->
 
 A few things to notice:

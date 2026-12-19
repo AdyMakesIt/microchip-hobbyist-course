@@ -42,7 +42,7 @@ You also need the **PIC24FJ64GA002-I/SP** from Month 5 and the same PICkit 3 pro
 | Resistor                                                 | 330 Ω            |        9 |           11 |
 | Ceramic capacitor                                        | 100nF            |        3 |            4 |
 | Ceramic capacitor                                        | 10uF             |        1 |            2 |
-| LED, 5 mm                                                | red              |        9 |           11 |
+| LED, 5 mm                                                |                  |        9 |           11 |
 | Push button (4-leg tact switch)                          | 6 mm             |        1 |            2 |
 | Jumper wires, solid or male-to-male                      | assorted lengths |       32 |           38 |
 | Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        4 |            5 |

@@ -57,7 +57,7 @@ Hole names such as **16c** mean *column 16, row c*; see the
 |   11 | PICkit 3 ICSP lead: PGC             |   27    | from PICkit 3 ICSP pin **5** (PGC) to **9c**                                                                                                               | female-to-male Dupont lead                                                                            |
 |   12 | jumper wire                         |   14    | **21j** → **29j**                                                                                                                                          | signal RC3 (any colour)                                                                               |
 |   13 | R5 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
-|   14 | D4 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
+|   14 | D4 LED                              |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
 <!-- /placement -->
 
 **The PICkit 3 leads:** pin 1 of the PICkit 3 is the one marked with an arrow or triangle on the case.

@@ -30,7 +30,7 @@ def month_03():
     c.chain(("U1", 40), ["NET:PGD"], 1); c.chain(("U1", 39), ["NET:PGC"], 1)
     c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 33), ["R:R2:680R", "LED:D1:red", "GND"], 1)
+    c.chain(("U1", 33), ["R:R2:680R", "LED:D1:green", "GND"], 1)   # heartbeat
     for i, p in enumerate((19, 20, 21, 22, 27, 28, 29, 30)):
         c.chain(("U1", p), [f"R:R{3+i}:680R", f"LED:D{2+i}:red", "GND"], 1)
     c.chain(("U1", 15), ["NET:SCK"], 1); c.chain(("U1", 16), ["NET:MOSI"], 1)

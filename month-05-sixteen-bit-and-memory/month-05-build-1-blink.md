@@ -59,7 +59,7 @@ Power OFF, and **breadboard supply at 3.3 V**.
 |   14 | PICkit 3 ICSP lead: PGC               |  U1:5  | from PICkit 3 ICSP pin **5** (PGC) to **12j**                                                                                                              | female-to-male Dupont lead                                                                              |
 |   15 | jumper wire                           |  U1:2  | **9h** → **39a**                                                                                                                                           | signal RA0 (any colour)                                                                                 |
 |   16 | R2 330 Ω resistor                     |   –    | **39d** and **39g**                                                                                                                                        | either way round                                                                                        |
-|   17 | D1 red LED                            |   –    | **long leg** in **39h**, **short leg** in bottom **blue** rail (−), near column 39                                                                         | the long leg (+) goes towards the resistor                                                              |
+|   17 | D1 LED                                |   –    | **long leg** in **39h**, **short leg** in bottom **blue** rail (−), near column 39                                                                         | the long leg (+) goes towards the resistor                                                              |
 <!-- /placement -->
 
 Same circuit as a connection list:

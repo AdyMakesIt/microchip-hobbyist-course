@@ -41,7 +41,7 @@ def month_06():
     c.chain(("U1", 4), ["NET:PGD"], 1); c.chain(("U1", 5), ["NET:PGC"], 1)
     c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 2), ["R:R2:330R", "LED:D1:red", "GND"], 1)
+    c.chain(("U1", 2), ["R:R2:330R", "LED:D1:green", "GND"], 1)   # build-1 blink (heartbeat)
     for i, p in enumerate((17, 18, 21, 22, 23, 24, 25, 26)):
         c.chain(("U1", p), [f"R:R{3+i}:330R", f"LED:D{2+i}:red", "GND"], 1)
     c.chain(("U1", 14), ["NET:SCK"], 1); c.chain(("U1", 15), ["NET:MOSI"], 1); c.chain(("U1", 16), ["NET:MISO"], 1)

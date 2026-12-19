@@ -48,7 +48,7 @@ The right-hand half of your power rails needs the four short bridging wires (col
 |   15 | jumper wire               | U1:19 / U2:19 | **17b** → **39b**                                                                                                                                            | signal SCK (any colour)                                                                |
 |   16 | jumper wire               |     U2:15     | **43b** → **46a**                                                                                                                                            | signal D9 (any colour)                                                                 |
 |   17 | R4 680 Ω resistor         |       –       | **46d** and **46g**                                                                                                                                          | either way round                                                                       |
-|   18 | D4 red LED                |       –       | **long leg** in **46h**, **short leg** in bottom **blue** rail (−), near column 46                                                                           | the long leg (+) goes towards the resistor                                             |
+|   18 | D4 LED                    |       –       | **long leg** in **46h**, **short leg** in bottom **blue** rail (−), near column 46                                                                           | the long leg (+) goes towards the resistor                                             |
 <!-- /placement -->
 
 Same circuit as a connection list:

@@ -49,7 +49,7 @@ Power OFF. Hole names such as **14h** mean *column 14, row h*; see the
 |   14 | ISP programmer lead: GND            |    –    | from ISP programmer pin **6** (GND) to top **blue** rail (−), near column 35                                                                               | female-to-male Dupont lead                                                                            |
 |   15 | jumper wire                         |    5    | **12j** → **29j**                                                                                                                                          | signal PD3 (any colour)                                                                               |
 |   16 | R5 680 Ω resistor                   |    –    | **29d** and top **blue** rail (−), near column 29                                                                                                          | either way round                                                                                      |
-|   17 | D4 red LED                          |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
+|   17 | D4 LED                              |    –    | **long leg** in **29f**, **short leg** in **29e**                                                                                                          | the long leg (+) goes towards the chip                                                                |
 <!-- /placement -->
 
 **Which programmer pin goes to each lead:**

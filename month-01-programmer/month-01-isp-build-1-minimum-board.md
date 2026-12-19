@@ -53,7 +53,7 @@ Power OFF. **Do not connect the USB-serial adapter's VCC lead.** The adapter's T
 |   23 | USBasp ISP lead: GND                |       –       | from USBasp ISP pin **6** (GND) to top **blue** rail (−), near column 10                                                                                   | female-to-male Dupont lead                                                                            |
 |   24 | jumper wire                         |     U1:15     | **21b** → **22a**                                                                                                                                          | signal D9 (any colour)                                                                                |
 |   25 | R2 680 Ω resistor                   |       –       | **22d** and **22g**                                                                                                                                        | either way round                                                                                      |
-|   26 | D1 red LED                          |       –       | **long leg** in **22h**, **short leg** in bottom **blue** rail (−), near column 22                                                                         | the long leg (+) goes towards the resistor                                                            |
+|   26 | D1 green LED                        |       –       | **long leg** in **22h**, **short leg** in bottom **blue** rail (−), near column 22                                                                         | the long leg (+) goes towards the resistor                                                            |
 <!-- /placement -->
 
 Same circuit as a connection list:

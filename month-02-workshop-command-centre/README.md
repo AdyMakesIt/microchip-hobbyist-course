@@ -46,7 +46,7 @@ Ask for the **P** (PDIP) package of the PIC18F47K42 and the **SP** (skinny) pack
 | Resistor                                                 | 4.7 kΩ           |        2 |            3 |
 | Resistor                                                 | 680 Ω            |        9 |           11 |
 | Ceramic capacitor                                        | 100nF            |        3 |            4 |
-| LED, 5 mm                                                | red              |        9 |           11 |
+| LED, 5 mm                                                |                  |        9 |           11 |
 | Push button (4-leg tact switch)                          | 6 mm             |        2 |            3 |
 | Piezo disc (passive)                                     |                  |        1 |            2 |
 | Jumper wires, solid or male-to-male                      | assorted lengths |       25 |           31 |

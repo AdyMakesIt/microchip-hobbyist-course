@@ -82,7 +82,7 @@ def stock(name, spec, search, commodity, order=0, unit="pcs"):
     return dict(kind="stock", name=name, spec=spec, search=search, commodity=commodity, order=order, unit=unit)
 
 STOCK = {
-    "led":      stock("LED, 5 mm, red", "forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA", "5mm red LED assortment 100", True, 1),
+    "led":      stock("LED, 5 mm (any colour)", "forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA", "5mm LED assortment 100 colours", True, 1),
     "r100":     stock("Resistor 100 Ω", "1/4 W metal film, E12 series", "resistor kit 1/4W E12 assortment", True, 2),
     "r330":     stock("Resistor 330 Ω", "LED resistor at 3.3 V", "resistor kit 1/4W E12 assortment", True, 3),
     "r680":     stock("Resistor 680 Ω", "LED resistor at 5 V", "resistor kit 1/4W E12 assortment", True, 4),

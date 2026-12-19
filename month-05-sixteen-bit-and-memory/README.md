@@ -42,7 +42,7 @@ Do them in order. Each ends with a **pass check**.
 | Resistor                                                 | 4.7 kΩ           |        2 |            3 |
 | Ceramic capacitor                                        | 100nF            |        2 |            3 |
 | Ceramic capacitor                                        | 10uF             |        1 |            2 |
-| LED, 5 mm                                                | red              |        9 |           11 |
+| LED, 5 mm                                                |                  |        9 |           11 |
 | Push button (4-leg tact switch)                          | 6 mm             |        1 |            2 |
 | Jumper wires, solid or male-to-male                      | assorted lengths |       24 |           30 |
 | Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        4 |            5 |

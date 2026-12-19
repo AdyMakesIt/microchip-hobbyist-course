@@ -50,7 +50,7 @@ The registers we need are the same idea as before: **IODIRA** (0x00, 1 = input, 
 |   12 | R5 10 kΩ resistor  |     U3:18     | **49d** and top **red** rail (+), near column 49                                                                                                             | either way round                                                                       |
 |   13 | jumper wire        |     U3:21     | **46e** → **53a**                                                                                                                                            | signal GPA0 (any colour)                                                               |
 |   14 | R14 680 Ω resistor |       –       | **53d** and **53g**                                                                                                                                          | either way round                                                                       |
-|   15 | D9 red LED         |       –       | **long leg** in **53h**, **short leg** in bottom **blue** rail (−), near column 53                                                                           | the long leg (+) goes towards the resistor                                             |
+|   15 | D9 LED             |       –       | **long leg** in **53h**, **short leg** in bottom **blue** rail (−), near column 53                                                                           | the long leg (+) goes towards the resistor                                             |
 <!-- /placement -->
 
 A few things to notice:

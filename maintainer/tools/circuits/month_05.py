@@ -27,7 +27,7 @@ def month_05():
     c.chain(("U1", 4), ["NET:PGD"], 1); c.chain(("U1", 5), ["NET:PGC"], 1)
     c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 2), ["R:R2:330R", "LED:D1:red", "GND"], 1)
+    c.chain(("U1", 2), ["R:R2:330R", "LED:D1:green", "GND"], 1)   # build-1 blink (heartbeat)
     # ---- build 2: EEPROM + 8 LEDs
     for p in (1, 2, 3, 4, 7): c.chain(("U2", p), ["GND"], 2)
     c.chain(("U2", 8), ["+5V"], 2); c.decouple(("U2", 8), "C:C3:100nF", 2)

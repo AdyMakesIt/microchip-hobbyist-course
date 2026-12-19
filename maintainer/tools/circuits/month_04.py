@@ -24,7 +24,7 @@ def month_04():
     c.chain(("U1", 19), ["NET:PGD"], 1); c.chain(("U1", 18), ["NET:PGC"], 1)
     c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 16), ["R:R2:680R", "LED:D1:red", "GND"], 1)
+    c.chain(("U1", 16), ["R:R2:680R", "LED:D1:green", "GND"], 1)   # build-1 blink (heartbeat)
     # ---- build 2: the clock chip and LEDs RC1..RC5
     c.chain(("U2", 8), ["+5V"], 2); c.chain(("U2", 4), ["GND"], 2); c.chain(("U2", 3), ["GND"], 2)
     c.decouple(("U2", 8), "C:C2:100nF", 2)

@@ -6,7 +6,7 @@ C1,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
 C2,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
 C3,10pF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
 C4,10pF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
-D1,red,LED,LED_THT:LED_D5.0mm,1
+D1,green,LED,LED_THT:LED_D5.0mm,1
 D2,red,LED,LED_THT:LED_D5.0mm,2
 D3,red,LED,LED_THT:LED_D5.0mm,2
 D4,red,LED,LED_THT:LED_D5.0mm,2

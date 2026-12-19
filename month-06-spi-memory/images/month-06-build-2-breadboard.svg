@@ -1051,7 +1051,7 @@
 <circle cx="1057.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="1057.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="1057.0" y1="286.0" x2="1057.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="1057.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="1057.0" cy="322.0" r="8.6" fill="#43a047" stroke="#1f6e23"/>
 <text x="1057.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D1</text>
 <text x="1063.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="1057.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1061,7 +1061,7 @@
 <circle cx="877.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="877.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="877.0" y1="286.0" x2="877.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="877.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="877.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="877.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D2</text>
 <text x="883.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="877.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1071,7 +1071,7 @@
 <circle cx="895.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="895.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="895.0" y1="286.0" x2="895.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="895.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="895.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="895.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D3</text>
 <text x="901.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="895.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1081,7 +1081,7 @@
 <circle cx="913.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="913.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="913.0" y1="286.0" x2="913.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="913.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="913.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="913.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D4</text>
 <text x="919.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="913.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1091,7 +1091,7 @@
 <circle cx="931.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="931.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="931.0" y1="286.0" x2="931.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="931.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="931.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="931.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D5</text>
 <text x="937.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="931.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1101,7 +1101,7 @@
 <circle cx="949.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="949.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="949.0" y1="286.0" x2="949.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="949.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="949.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="949.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D6</text>
 <text x="955.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="949.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1111,7 +1111,7 @@
 <circle cx="967.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="967.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="967.0" y1="286.0" x2="967.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="967.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="967.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="967.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D7</text>
 <text x="973.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="967.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1121,7 +1121,7 @@
 <circle cx="985.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="985.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="985.0" y1="286.0" x2="985.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="985.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="985.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="985.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D8</text>
 <text x="991.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="985.0" cy="286.0" r="2.6" fill="#555"/>
@@ -1131,7 +1131,7 @@
 <circle cx="1003.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="1003.0" cy="268.0" r="2.6" fill="#555"/>
 <line x1="1003.0" y1="286.0" x2="1003.0" y2="358.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="1003.0" cy="322.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="1003.0" cy="322.0" r="8.6" fill="#e53935" stroke="#8e1c13"/>
 <text x="1003.0" y="325.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D9</text>
 <text x="1009.0" y="282.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="1003.0" cy="286.0" r="2.6" fill="#555"/>

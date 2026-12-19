@@ -77,8 +77,9 @@ def month_07():
     c.chain(("NET", "I2C_RESET"), ["R:R4:10k", "+5V"], 1)
     c.chain(("U2", 1), ["NET:SCL"], 1)
     c.chain(("U2", 2), ["NET:SDA"], 1)
-    # GP0 drives D1 in build 1; GP1..GP7 join in build 3
-    c.chain(("U2", 10), ["R:R6:680R", "LED:D1:red", "GND"], 1)
+    # GP0 drives D1 (the build-1 blink/heartbeat, drawn green) in build 1;
+    # GP1..GP7 join in build 3, all drawn red (project colour).
+    c.chain(("U2", 10), ["R:R6:680R", "LED:D1:green", "GND"], 1)
     for i, p in enumerate(range(11, 18)):
         c.chain(("U2", p), [f"R:R{7+i}:680R", f"LED:D{2+i}:red", "GND"], 3)
 
@@ -98,7 +99,7 @@ def month_07():
     c.chain(("U3", 12), ["NET:SCK"], 2)
     c.chain(("U3", 13), ["NET:MOSI"], 2)
     c.chain(("U3", 14), ["NET:MISO"], 2)
-    # GPA0 drives D9 in build 2; GPA1..GPA7 join in build 3
+    # GPA0 drives D9 in build 2; GPA1..GPA7 join in build 3, all drawn red.
     c.chain(("U3", 21), ["R:R14:680R", "LED:D9:red", "GND"], 2)
     for i, p in enumerate(range(22, 29)):
         c.chain(("U3", p), [f"R:R{15+i}:680R", f"LED:D{10+i}:red", "GND"], 3)

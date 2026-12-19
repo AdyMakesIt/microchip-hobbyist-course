@@ -32,46 +32,46 @@ A sixteen-bit number holds the whole picture. The **low byte** goes to the MCP23
 | ---: | ------------------ | :----: | ---------------------------------------------------------------------------------- | ------------------------------------------ |
 |    1 | jumper wire        | U2:11  | **29e** → **32a**                                                                  | signal GP1 (any colour)                    |
 |    2 | R7 680 Ω resistor  |   –    | **32d** and **32g**                                                                | either way round                           |
-|    3 | D2 red LED         |   –    | **long leg** in **32h**, **short leg** in bottom **blue** rail (−), near column 32 | the long leg (+) goes towards the resistor |
+|    3 | D2 LED             |   –    | **long leg** in **32h**, **short leg** in bottom **blue** rail (−), near column 32 | the long leg (+) goes towards the resistor |
 |    4 | jumper wire        | U2:12  | **28e** → **33a**                                                                  | signal GP2 (any colour)                    |
 |    5 | R8 680 Ω resistor  |   –    | **33d** and **33g**                                                                | either way round                           |
-|    6 | D3 red LED         |   –    | **long leg** in **33h**, **short leg** in bottom **blue** rail (−), near column 33 | the long leg (+) goes towards the resistor |
+|    6 | D3 LED             |   –    | **long leg** in **33h**, **short leg** in bottom **blue** rail (−), near column 33 | the long leg (+) goes towards the resistor |
 |    7 | jumper wire        | U2:13  | **27e** → **34a**                                                                  | signal GP3 (any colour)                    |
 |    8 | R9 680 Ω resistor  |   –    | **34d** and **34g**                                                                | either way round                           |
-|    9 | D4 red LED         |   –    | **long leg** in **34h**, **short leg** in bottom **blue** rail (−), near column 34 | the long leg (+) goes towards the resistor |
+|    9 | D4 LED             |   –    | **long leg** in **34h**, **short leg** in bottom **blue** rail (−), near column 34 | the long leg (+) goes towards the resistor |
 |   10 | jumper wire        | U2:14  | **26e** → **35a**                                                                  | signal GP4 (any colour)                    |
 |   11 | R10 680 Ω resistor |   –    | **35d** and **35g**                                                                | either way round                           |
-|   12 | D5 red LED         |   –    | **long leg** in **35h**, **short leg** in bottom **blue** rail (−), near column 35 | the long leg (+) goes towards the resistor |
+|   12 | D5 LED             |   –    | **long leg** in **35h**, **short leg** in bottom **blue** rail (−), near column 35 | the long leg (+) goes towards the resistor |
 |   13 | jumper wire        | U2:15  | **25e** → **36a**                                                                  | signal GP5 (any colour)                    |
 |   14 | R11 680 Ω resistor |   –    | **36d** and **36g**                                                                | either way round                           |
-|   15 | D6 red LED         |   –    | **long leg** in **36h**, **short leg** in bottom **blue** rail (−), near column 36 | the long leg (+) goes towards the resistor |
+|   15 | D6 LED             |   –    | **long leg** in **36h**, **short leg** in bottom **blue** rail (−), near column 36 | the long leg (+) goes towards the resistor |
 |   16 | jumper wire        | U2:16  | **24e** → **37a**                                                                  | signal GP6 (any colour)                    |
 |   17 | R12 680 Ω resistor |   –    | **37d** and **37g**                                                                | either way round                           |
-|   18 | D7 red LED         |   –    | **long leg** in **37h**, **short leg** in bottom **blue** rail (−), near column 37 | the long leg (+) goes towards the resistor |
+|   18 | D7 LED             |   –    | **long leg** in **37h**, **short leg** in bottom **blue** rail (−), near column 37 | the long leg (+) goes towards the resistor |
 |   19 | jumper wire        | U2:17  | **23e** → **38a**                                                                  | signal GP7 (any colour)                    |
 |   20 | R13 680 Ω resistor |   –    | **38d** and **38g**                                                                | either way round                           |
-|   21 | D8 red LED         |   –    | **long leg** in **38h**, **short leg** in bottom **blue** rail (−), near column 38 | the long leg (+) goes towards the resistor |
+|   21 | D8 LED             |   –    | **long leg** in **38h**, **short leg** in bottom **blue** rail (−), near column 38 | the long leg (+) goes towards the resistor |
 |   22 | jumper wire        | U3:22  | **45e** → **54a**                                                                  | signal GPA1 (any colour)                   |
 |   23 | R15 680 Ω resistor |   –    | **54d** and **54g**                                                                | either way round                           |
-|   24 | D10 red LED        |   –    | **long leg** in **54h**, **short leg** in bottom **blue** rail (−), near column 54 | the long leg (+) goes towards the resistor |
+|   24 | D10 LED            |   –    | **long leg** in **54h**, **short leg** in bottom **blue** rail (−), near column 54 | the long leg (+) goes towards the resistor |
 |   25 | jumper wire        | U3:23  | **44e** → **55a**                                                                  | signal GPA2 (any colour)                   |
 |   26 | R16 680 Ω resistor |   –    | **55d** and **55g**                                                                | either way round                           |
-|   27 | D11 red LED        |   –    | **long leg** in **55h**, **short leg** in bottom **blue** rail (−), near column 55 | the long leg (+) goes towards the resistor |
+|   27 | D11 LED            |   –    | **long leg** in **55h**, **short leg** in bottom **blue** rail (−), near column 55 | the long leg (+) goes towards the resistor |
 |   28 | jumper wire        | U3:24  | **43e** → **56a**                                                                  | signal GPA3 (any colour)                   |
 |   29 | R17 680 Ω resistor |   –    | **56d** and **56g**                                                                | either way round                           |
-|   30 | D12 red LED        |   –    | **long leg** in **56h**, **short leg** in bottom **blue** rail (−), near column 56 | the long leg (+) goes towards the resistor |
+|   30 | D12 LED            |   –    | **long leg** in **56h**, **short leg** in bottom **blue** rail (−), near column 56 | the long leg (+) goes towards the resistor |
 |   31 | jumper wire        | U3:25  | **42e** → **57a**                                                                  | signal GPA4 (any colour)                   |
 |   32 | R18 680 Ω resistor |   –    | **57d** and **57g**                                                                | either way round                           |
-|   33 | D13 red LED        |   –    | **long leg** in **57h**, **short leg** in bottom **blue** rail (−), near column 57 | the long leg (+) goes towards the resistor |
+|   33 | D13 LED            |   –    | **long leg** in **57h**, **short leg** in bottom **blue** rail (−), near column 57 | the long leg (+) goes towards the resistor |
 |   34 | jumper wire        | U3:26  | **41e** → **58a**                                                                  | signal GPA5 (any colour)                   |
 |   35 | R19 680 Ω resistor |   –    | **58d** and **58g**                                                                | either way round                           |
-|   36 | D14 red LED        |   –    | **long leg** in **58h**, **short leg** in bottom **blue** rail (−), near column 58 | the long leg (+) goes towards the resistor |
+|   36 | D14 LED            |   –    | **long leg** in **58h**, **short leg** in bottom **blue** rail (−), near column 58 | the long leg (+) goes towards the resistor |
 |   37 | jumper wire        | U3:27  | **40e** → **59a**                                                                  | signal GPA6 (any colour)                   |
 |   38 | R20 680 Ω resistor |   –    | **59d** and **59g**                                                                | either way round                           |
-|   39 | D15 red LED        |   –    | **long leg** in **59h**, **short leg** in bottom **blue** rail (−), near column 59 | the long leg (+) goes towards the resistor |
+|   39 | D15 LED            |   –    | **long leg** in **59h**, **short leg** in bottom **blue** rail (−), near column 59 | the long leg (+) goes towards the resistor |
 |   40 | jumper wire        | U3:28  | **39e** → **60a**                                                                  | signal GPA7 (any colour)                   |
 |   41 | R21 680 Ω resistor |   –    | **60d** and **60g**                                                                | either way round                           |
-|   42 | D16 red LED        |   –    | **long leg** in **60h**, **short leg** in bottom **blue** rail (−), near column 60 | the long leg (+) goes towards the resistor |
+|   42 | D16 LED            |   –    | **long leg** in **60h**, **short leg** in bottom **blue** rail (−), near column 60 | the long leg (+) goes towards the resistor |
 <!-- /placement -->
 
 A few things to notice:

@@ -32,7 +32,7 @@ def month_02():
     c.chain(("U1", 40), ["NET:PGD"], 1); c.chain(("U1", 39), ["NET:PGC"], 1)
     c.chain(("J1", 1), ["NET:MCLR"], 1); c.chain(("J1", 3), ["GND"], 1)
     c.chain(("J1", 4), ["NET:PGD"], 1); c.chain(("J1", 5), ["NET:PGC"], 1)
-    c.chain(("U1", 19), ["R:R2:680R", "LED:D1:red", "GND"], 1)
+    c.chain(("U1", 19), ["R:R2:680R", "LED:D1:green", "GND"], 1)   # build-1 blink (heartbeat)
     # ---- build 2
     c.chain(("U1", 18), ["NET:SCL"], 2); c.chain(("U1", 23), ["NET:SDA"], 2)
     c.chain(("NET", "SCL"), ["R:R3:4k7", "+5V"], 2); c.chain(("NET", "SDA"), ["R:R4:4k7", "+5V"], 2)
@@ -41,7 +41,8 @@ def month_02():
     c.decoupleIC(("U2", 9), ("U2", 10), "C:C3:100nF", 2)
     for p in (15, 16, 17): c.chain(("U2", p), ["GND"], 2)
     c.chain(("U2", 18), ["R:R5:10k", "+5V"], 2)
-    # GPA LEDs: GPA0 in build 2, the rest in build 3
+    # GPA LEDs: GPA0 in build 2, the rest in build 3.  All project LEDs are drawn
+    # red (the default colour); the text does not prescribe a physical colour.
     for i, p in enumerate(range(21, 29)):
         c.chain(("U2", p), [f"R:R{6+i}:680R", f"LED:D{2+i}:red", "GND"], 2 if i == 0 else 3)
     # ---- build 3 / 4

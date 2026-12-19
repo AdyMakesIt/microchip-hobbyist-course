@@ -771,7 +771,7 @@
 <circle cx="769.0" cy="178.0" r="2.6" fill="#555"/>
 <circle cx="769.0" cy="70.0" r="2.6" fill="#555"/>
 <line x1="769.0" y1="250.0" x2="769.0" y2="196.0" stroke="#9aa0a6" stroke-width="2"/>
-<circle cx="769.0" cy="223.0" r="8.6" fill="#d32f2f" stroke="#7a1010"/>
+<circle cx="769.0" cy="223.0" r="8.6" fill="#43a047" stroke="#1f6e23"/>
 <text x="769.0" y="226.0" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">D4</text>
 <text x="775.0" y="246.0" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>
 <circle cx="769.0" cy="250.0" r="2.6" fill="#555"/>

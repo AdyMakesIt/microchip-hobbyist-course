@@ -43,7 +43,7 @@ You also need the **PIC18F47K42-I/P** from Month 2 and the same PICkit 3 program
 | Resistor                                                 | 680 Ω            |        9 |           11 |
 | Ceramic capacitor                                        | 100nF            |        4 |            5 |
 | Potentiometer (rotary or trimmer)                        | 10 kΩ            |        1 |            2 |
-| LED, 5 mm                                                | red              |       10 |           12 |
+| LED, 5 mm                                                |                  |       10 |           12 |
 | Jumper wires, solid or male-to-male                      | assorted lengths |       34 |           40 |
 | Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        4 |            5 |
 <!-- /bom -->

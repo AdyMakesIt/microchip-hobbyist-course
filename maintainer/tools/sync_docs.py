@@ -96,8 +96,16 @@ def describe(c, b, it):
             "ceramic: either way round; keep the legs short",
         )
     if k == "LED":
+        # Most LEDs can be any colour, so the parts table does not prescribe one.
+        # The AVR programmer's three status LEDs are the exception: their colour is
+        # functional (D1 green, D2 red, D3 green), so it is kept in the text.
+        if c.title == "Month 1 ISP" and it["ref"] in ("D1", "D2", "D3"):
+            colour = {"D1": "green", "D2": "red", "D3": "green"}[it["ref"]]
+            name = f"{it['ref']} {colour} LED"
+        else:
+            name = f"{it['ref']} LED"
         return (
-            f"{it['ref']} red LED",
+            name,
             f"**long leg** in {hole(it['a'])}, **short leg** in {hole(it['b'])}",
             f"the long leg (+) goes towards {led_towards(c, it['ref'])}",
         )
@@ -234,7 +242,9 @@ def bom_counts(c, b):
         elif kind == "C":
             cnt[("Ceramic capacitor", val)] += 1
         elif kind == "LED":
-            cnt[("LED, 5 mm", "red")] += 1
+            # The programmer's status LEDs are functionally coloured, so keep their
+            # colour in the BOM.  Elsewhere an LED can be any colour.
+            cnt[("LED, 5 mm", val if c.title == "Month 1 ISP" else "")] += 1
         elif kind == "SW":
             cnt[("Push button (4-leg tact switch)", "6 mm")] += 1
         elif kind == "PIEZO":

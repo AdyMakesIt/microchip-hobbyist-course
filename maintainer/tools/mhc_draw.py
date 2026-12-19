@@ -19,6 +19,21 @@ import re, html, math, collections
 FONT = "DejaVu Sans, Verdana, Arial, sans-serif"
 MONO = "DejaVu Sans Mono, Consolas, monospace"
 
+# Per-LED body colours (fill, stroke), keyed by the colour token in the chain
+# element ("LED:D1:red").  The docs no longer prescribe a physical LED colour;
+# on the breadboard every project LED is drawn red (the default when no colour
+# token is given) so they all look the same, and only the heartbeat / blink LED
+# is green so the reader can tell it apart at a glance.  A small palette of the
+# five common LED colours is supported for the rare builds that need a specific
+# one (e.g. the programmer's status LEDs).
+LED_COLOURS = {
+    "red":    ("#e53935", "#8e1c13"),
+    "green":  ("#43a047", "#1f6e23"),
+    "blue":   ("#1e88e5", "#0d47a1"),
+    "yellow": ("#fdd835", "#b8860b"),
+    "white":  ("#ffffff", "#616161"),
+}
+
 # ----------------------------------------------------------------------------
 # 1. Circuit description
 # ----------------------------------------------------------------------------
@@ -171,6 +186,20 @@ class Board:
     def __init__(self, circuit):
         self.c = circuit
         self.items = []     # dicts
+        self._led_colours = {}
+
+    def led_colour(self, ref):
+        """The (fill, stroke) pair for an LED, from its chain colour token."""
+        if ref in self._led_colours:
+            return self._led_colours[ref]
+        for ch in self.c.chains:
+            for e in ch.elems:
+                p = e.split(":")
+                if p[0] == "LED" and p[1] == ref:
+                    self._led_colours[ref] = LED_COLOURS.get(p[2] if len(p) > 2 else "red", LED_COLOURS["red"])
+                    return self._led_colours[ref]
+        self._led_colours[ref] = LED_COLOURS["red"]
+        return self._led_colours[ref]
 
     def ic(self, ref, col, build, rows=None):
         ic = self.c.ics[ref]
@@ -801,7 +830,8 @@ class BBDraw:
             )
 
         elif k == "LED":
-            s.append(f'<circle cx="{mx}" cy="{my}" r="8.6" fill="#d32f2f" stroke="#7a1010"/>')
+            led_fill, led_stroke = self.b.led_colour(ref)
+            s.append(f'<circle cx="{mx}" cy="{my}" r="8.6" fill="{led_fill}" stroke="{led_stroke}"/>')
             s.append(f'<text x="{mx}" y="{my+3}" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">{esc(ref)}</text>')
             s.append(f'<text x="{xa+6}" y="{ya-4}" font-size="11" font-weight="bold" fill="#c00" stroke="#fff" stroke-width="2.4" paint-order="stroke">+</text>')
 
@@ -1964,22 +1994,18 @@ class SchDraw:
             s.append(f'<rect x="{cx-18}" y="{y-6}" width="36" height="12" fill="#fff" stroke="{col}" stroke-width="1.8"/>')
             s.append(lab + val_tag(y + 21, pretty_ohms(val)))
         elif kind == "LED":
-            # triangle pointing in the direction of current flow (away from the pin)
+            # triangle pointing in the direction of current flow (away from the pin).
+            # The body is filled with the LED's own token colour so the reader can
+            # tell LEDs apart, but the label is just the designator: the docs no
+            # longer prescribe a particular physical LED colour.
+            led_fill, led_stroke = LED_COLOURS.get(val, LED_COLOURS["red"])
             tip = cx + d * 8; base = cx - d * 8
-            s.append(f'<polygon points="{base},{y-9} {base},{y+9} {tip},{y}" fill="#fff" stroke="{col}" stroke-width="1.8"/>')
-            s.append(f'<line x1="{tip}" y1="{y-9}" x2="{tip}" y2="{y+9}" stroke="{col}" stroke-width="1.8"/>')
+            s.append(f'<polygon points="{base},{y-9} {base},{y+9} {tip},{y}" fill="{led_fill}" stroke="{led_stroke}" stroke-width="1.8"/>')
+            s.append(f'<line x1="{tip}" y1="{y-9}" x2="{tip}" y2="{y+9}" stroke="{led_stroke}" stroke-width="1.8"/>')
             s.append(f'<path d="M {cx-2} {y-12} l 7 -7 m -3 0 h 3 v 3 M {cx+6} {y-9} l 7 -7 m -3 0 h 3 v 3" fill="none" stroke="{col}" stroke-width="1.1"/>')
-            # The designator and the optional colour (D3 green) share ONE line above
-            # the symbol.  Chains are 46 px apart, so a colour under the LED (y+21)
-            # landed 2 px from the next chain's designator (y+23) and the two texts
-            # overwrote each other - see the ISP build-3 page.
-            if val:
-                s.append(
-                    f'<text x="{cx}" y="{y-23}" font-size="10" fill="{col}" text-anchor="middle">'
-                    f'<tspan font-weight="bold">{esc(ref)}</tspan>'
-                    f'<tspan dx="3.5" font-weight="600">{esc(val)}</tspan></text>')
-            else:
-                s.append(lab.replace(f'y="{y-12}"', f'y="{y-23}"'))
+            # The designator sits on the line above the symbol (see the ISP build-3
+            # page: a colour under the LED overwrote the next chain's designator).
+            s.append(lab.replace(f'y="{y-12}"', f'y="{y-23}"'))
         elif kind == "POT":
             s.append(f'<rect x="{cx-18}" y="{y-6}" width="36" height="12" fill="#fff" stroke="{col}" stroke-width="1.8"/>')
             s.append(f'<path d="M {cx} {y-20} L {cx} {y-7} M {cx-4} {y-12} L {cx} {y-7} L {cx+4} {y-12}" fill="none" stroke="{col}" stroke-width="1.6"/>')

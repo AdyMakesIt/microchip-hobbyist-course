@@ -66,7 +66,7 @@ The MCP23017 is a *skinny* chip: it goes across the centre channel in rows **e**
 |   12 | R5 10 kΩ resistor  |     U2:18     | **40d** and top **red** rail (+), near column 40                                                                                                             | either way round                                                                       |
 |   13 | jumper wire        |     U2:21     | **37b** → **44a**                                                                                                                                            | signal GPA0 (any colour)                                                               |
 |   14 | R6 680 Ω resistor  |       –       | **44d** and **44g**                                                                                                                                          | either way round                                                                       |
-|   15 | D2 red LED         |       –       | **long leg** in **44h**, **short leg** in bottom **blue** rail (−), near column 44                                                                           | the long leg (+) goes towards the resistor                                             |
+|   15 | D2 LED             |       –       | **long leg** in **44h**, **short leg** in bottom **blue** rail (−), near column 44                                                                           | the long leg (+) goes towards the resistor                                             |
 <!-- /placement -->
 
 Same circuit as a connection list:

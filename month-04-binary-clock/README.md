@@ -40,7 +40,7 @@ Do them in order. Each ends with a **pass check**.
 | Ceramic capacitor                                        | 100nF            |        2 |            3 |
 | Ceramic capacitor                                        | 10pF             |        2 |            3 |
 | Crystal                                                  | 32.768kHz        |        1 |            2 |
-| LED, 5 mm                                                | red              |        8 |           10 |
+| LED, 5 mm                                                |                  |        8 |           10 |
 | Push button (4-leg tact switch)                          | 6 mm             |        1 |            2 |
 | Jumper wires, solid or male-to-male                      | assorted lengths |       17 |           23 |
 | Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        4 |            5 |

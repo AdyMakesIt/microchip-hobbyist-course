@@ -50,7 +50,7 @@ Unlike the ADC (which measures against the 5 V supply), the DAC's voltage is set
 |    8 | jumper wire        | U3:4 / U2:11 | **43g** → **35d**                                                                                                                                         | signal MOSI (any colour)                                                               |
 |    9 | jumper wire        |     U3:6     | **42b** → **54a**                                                                                                                                         | signal VOUTB (any colour)                                                              |
 |   10 | R11 1 kΩ resistor  |      –       | **54d** and **54g**                                                                                                                                       | either way round                                                                       |
-|   11 | D10 red LED        |      –       | **long leg** in **54h**, **short leg** in bottom **blue** rail (−), near column 54                                                                        | the long leg (+) goes towards the resistor                                             |
+|   11 | D10 LED            |      –       | **long leg** in **54h**, **short leg** in bottom **blue** rail (−), near column 54                                                                        | the long leg (+) goes towards the resistor                                             |
 <!-- /placement -->
 
 Same circuit as a connection list:
