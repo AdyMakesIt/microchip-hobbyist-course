@@ -19,7 +19,7 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 2,lab stock,Resistor 10 kΩ,reset and button pull-ups,2,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
 2,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,3,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 2,lab stock,"Push button, 6 mm",4-leg tact switch,2,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
-2,lab stock,"Piezo disc, passive",no oscillator inside,1,,https://www.aliexpress.com/wholesale?SearchText=passive+piezo+buzzer+disc
+2,lab stock,"Piezo buzzer, passive, cased",no oscillator inside; cased (with a resonance cavity) so it is loud enough to hear clearly,1,,https://www.aliexpress.com/wholesale?SearchText=passive+piezo+buzzer+12mm
 2,lab stock,"Jumper wires, male-to-male",assorted lengths,25,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
 2,lab stock,"Dupont leads, female-to-male",programmer leads,4,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 3,sample (free),MCP3008-I/P,8-channel 10-bit SPI analogue-to-digital converter,3,PDIP-16,https://www.microchip.com/en-us/product/MCP3008

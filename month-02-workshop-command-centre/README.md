@@ -48,7 +48,7 @@ Ask for the **P** (PDIP) package of the PIC18F47K42 and the **SP** (skinny) pack
 | Ceramic capacitor                                        | 100nF            |        3 |            4 |
 | LED, 5 mm                                                |                  |        9 |           11 |
 | Push button (4-leg tact switch)                          | 6 mm             |        2 |            3 |
-| Piezo disc (passive)                                     |                  |        1 |            2 |
+| Piezo buzzer (passive, cased)                            |                  |        1 |            2 |
 | Jumper wires, solid or male-to-male                      | assorted lengths |       25 |           31 |
 | Female-to-male Dupont leads (PICkit 3 ICSP → breadboard) |                  |        4 |            5 |
 <!-- /bom -->

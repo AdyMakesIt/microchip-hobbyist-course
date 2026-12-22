@@ -93,7 +93,7 @@ Page: `month-02-build-4-command-centre.md`
 
 - [ ] +5 V to GND: no short.
 - [ ] Pin 2 of the MCP23017 to GND beeps only while SW2 is pressed.
-- [ ] The piezo disc is wired through R14, **not** straight to the pin.
+- [ ] The piezo buzzer is wired through R14, **not** straight to the pin.
 
 **Programming:**
 

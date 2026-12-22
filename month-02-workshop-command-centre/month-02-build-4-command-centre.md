@@ -13,9 +13,10 @@
 ![Schematic for build 4](images/month-02-build-4-schematic.svg)
 
 * **SW2** on GPB1 (pin 2): the SPEED button.
-* **R14 (100 Ω) + BZ1**: a piezo disc on RD3. The PIC makes a beep by switching RD3 on and off about 4000 times a second.
+* **R14 (100 Ω) + BZ1**: a piezo buzzer on RD3. The PIC makes a beep by switching RD3 on and off about 4000 times a second.
 
-Use a **passive** piezo disc (a bare disc, or a buzzer that makes no sound when you just connect it to 5 V). An *active* buzzer, which beeps by itself on DC power, will
+Use a **passive cased piezo buzzer** (a 12 mm buzzer with a resonance cavity that makes no sound when you just connect it to 5 V).
+A bare piezo wafer also works, but it has no cavity to amplify the sound and is barely audible in free air. An *active* buzzer, which beeps by itself on DC power, will
 only make a constant buzz with this program.
 
 ## 2. Build it
@@ -30,7 +31,7 @@ only make a constant buzz with this program.
 |    3 | jumper wire        |  U2:2  | **57g** → **31h**                                                 | signal GPB1 (any colour)                                                                               |
 |    4 | jumper wire        | U1:22  | **26c** → **58a**                                                 | signal RD3 (any colour)                                                                                |
 |    5 | R14 100 Ω resistor |   –    | **58d** and **58g**                                               | either way round                                                                                       |
-|    6 | BZ1 piezo          |   –    | **58h** and bottom **blue** rail (−), near column 58              | a bare piezo disc has no polarity                                                                      |
+|    6 | BZ1 piezo          |   –    | **58h** and bottom **blue** rail (−), near column 58              | a passive piezo buzzer has no polarity                                                                 |
 <!-- /placement -->
 
 Same circuit as a connection list:
@@ -46,7 +47,7 @@ Same circuit as a connection list:
 
 1. +5 V to GND: no short.
 2. Pin 2 of the MCP23017 to GND beeps only while SW2 is pressed.
-3. The piezo disc is wired through R14, **not** straight to the pin.
+3. The piezo buzzer is wired through R14, **not** straight to the pin.
 
 ## 4. Program it
 
@@ -362,7 +363,7 @@ What is new:
 
 * Three **modes** (`mode` 0, 1, 2) and three **speeds** (`speed` 0, 1, 2). `stepTicks[]` says how many 10 ms ticks to wait between animation steps.
 * `nextStep()` has one small block per animation. Adding a fourth animation means adding one more block and changing `3` to `4`.
-* `beep()` toggles RD3 200 times, 125 µs apart: a short click of about 4 kHz, near the loudest pitch of a typical piezo disc.
+* `beep()` toggles RD3 200 times, 125 µs apart: a short click of about 4 kHz, near the loudest pitch of a typical cased passive piezo buzzer.
 * Timings are *about* right. Each step takes slightly longer than its nominal 400, 200 or 100 ms because every cycle also spends a little time talking over I2C. That is normal.
 
 ## 5. Pass check
@@ -374,12 +375,13 @@ What is new:
 
 ## 6. If it does not work
 
-| What you see                 | Most likely cause                     | What to do                                                                         |
-| ---------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------- |
-| No beep                      | piezo not wired, or active buzzer     | continuity from RD3 (pin 22) through R14 to the piezo to GND; try a different disc |
-| Constant buzz                | active buzzer                         | use a passive disc                                                                 |
-| Beep but the animation stops | a loose I2C wire jolted by the buzzer | firm up SDA/SCL; heartbeat will show fault code 1 or 2                             |
-| SPEED does nothing           | SW2 not on GPB1                       | pin 2 of the MCP23017 ↔ **31h** ↔ **28h** ↔ SW2                                    |
+| What you see                 | Most likely cause                      | What to do                                                                           |
+| ---------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------ |
+| No beep                      | piezo not wired, or active buzzer      | continuity from RD3 (pin 22) through R14 to the piezo to GND; try a different buzzer |
+| Beep is very quiet           | bare piezo wafer (no resonance cavity) | use a cased passive 12 mm buzzer (4 kHz); a bare wafer is faint in free air          |
+| Constant buzz                | active buzzer                          | use a passive buzzer                                                                 |
+| Beep but the animation stops | a loose I2C wire jolted by the buzzer  | firm up SDA/SCL; heartbeat will show fault code 1 or 2                               |
+| SPEED does nothing           | SW2 not on GPB1                        | pin 2 of the MCP23017 ↔ **31h** ↔ **28h** ↔ SW2                                      |
 
 ## 7. Try this
 

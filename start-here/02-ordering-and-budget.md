@@ -18,7 +18,7 @@ Buy this once. Prices are **rough hobby-market guides, not quotes**; they vary b
 | LEDs                                                  | 5 mm red, at least 20                                                                                                                 |         £2–4 |
 | Ceramic capacitors                                    | assortment that includes 100 nF (0.1 µF)                                                                                              |         £3–6 |
 | Push buttons                                          | 6 mm, 4-leg tact switches, at least 10                                                                                                |         £2–4 |
-| Piezo discs                                           | **passive** discs (no oscillator inside), at least 2                                                                                  |         £1–3 |
+| Piezo buzzers (passive, cased)                        | **passive** 12 mm buzzers (no oscillator inside, cased for volume), at least 2                                                        |         £1–3 |
 | Multimeter                                            | any basic one with continuity beep and DC volts                                                                                       |       £10–20 |
 | **PIC programmer: PICkit 3**                          | an original or a clone, with USB cable                                                                                                |       £10–25 |
 | **AVR programmer: USBasp** *or* an **Arduino Uno R3** | either works as the ATmega328P programmer (see [AVR setup](03-avr-setup.md)); a USBasp costs a few pounds, an Uno you may already own |         £2–5 |

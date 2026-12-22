@@ -113,7 +113,7 @@ def describe(c, b, it):
         return (
             f"{it['ref']} piezo",
             f"{hole(it['a'])} and {hole(it['b'])}",
-            "a bare piezo disc has no polarity",
+            "a passive piezo buzzer has no polarity",
         )
     if k == "wire":
         lab = it.get("label", "")
@@ -248,7 +248,7 @@ def bom_counts(c, b):
         elif kind == "SW":
             cnt[("Push button (4-leg tact switch)", "6 mm")] += 1
         elif kind == "PIEZO":
-            cnt[("Piezo disc (passive)", "")] += 1
+            cnt[("Piezo buzzer (passive, cased)", "")] += 1
         elif kind == "XTAL":
             cnt[("Crystal", val)] += 1
         elif kind == "POT":
@@ -277,7 +277,7 @@ def bom_md(circuits):
         "Potentiometer (rotary or trimmer)",
         "LED, 5 mm",
         "Push button (4-leg tact switch)",
-        "Piezo disc (passive)",
+        "Piezo buzzer (passive, cased)",
         "Jumper wires, solid or male-to-male",
         "LEADS",
     ]

@@ -100,7 +100,7 @@ STOCK = {
     "c100u":    stock("Capacitor 100 µF, electrolytic", "audio and supply smoothing", "electrolytic capacitor assortment kit", True, 16),
     "btn":      stock("Push button, 6 mm", "4-leg tact switch", "6x6mm tactile push button switch", True, 17),
     "pot10k":   stock("Potentiometer 10 kΩ, linear", "rotary or trimmer, 3 legs", "10K potentiometer B10K", True, 18),
-    "piezo":    stock("Piezo disc, passive", "no oscillator inside", "passive piezo buzzer disc", True, 19),
+    "piezo":    stock("Piezo buzzer, passive, cased", "no oscillator inside; cased (with a resonance cavity) so it is loud enough to hear clearly", "passive piezo buzzer 12mm", True, 19),
     "ldr":      stock("LDR (light-dependent resistor)", "a few kΩ in light, hundreds of kΩ in the dark", "LDR photoresistor 5mm", False, 20),
     "speaker":  stock("Speaker, 8 Ω, small", "0.25 to 0.5 W", "8 ohm 0.5W small speaker", False, 21),
     "xtal32k":  stock("Crystal, 32.768 kHz watch type", "6 pF to 9 pF load, 2 legs", "32.768kHz crystal 6pF", False, 22),
