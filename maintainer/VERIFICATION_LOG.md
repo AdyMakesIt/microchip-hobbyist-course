@@ -15,10 +15,10 @@ An honest record of what has been checked. Update it whenever a build is compile
 | 1 ISP | B1 Minimum board  |        n/a (Arduino tools)        |       n/a       |         Yes         |  Not yet   |  Not yet   |
 | 1 ISP | B2 Programmer     | n/a (standard ArduinoISP example) |       n/a       |         Yes         |  Not yet   |  Not yet   |
 | 1 ISP | B3 Program a chip |                n/a                |       n/a       |         Yes         |  Not yet   |  Not yet   |
-|   2   | 1 Blink           |           Yes 3 checks            |       n/a       |         Yes         |  Not yet   |  Not yet   |
-|   2   | 2 Hello expander  |           Yes 16 checks           |       Yes       |         Yes         |  Not yet   |  Not yet   |
-|   2   | 3 LED chase       |           Yes 14 checks           |       Yes       |         Yes         |  Not yet   |  Not yet   |
-|   2   | 4 Command centre  |           Yes 19 checks           |       Yes       |         Yes         |  Not yet   |  Not yet   |
+|   2   | 1 Blink           |           Yes 3 checks            |       n/a       |         Yes         |    Yes     |    Yes     |
+|   2   | 2 Hello expander  |           Yes 16 checks           |       Yes       |         Yes         |    Yes     |    Yes     |
+|   2   | 3 LED chase       |           Yes 14 checks           |       Yes       |         Yes         |    Yes     |    Yes     |
+|   2   | 4 Command centre  |           Yes 19 checks           |       Yes       |         Yes         |    Yes     |    Yes     |
 |   3   | 1 ADC bar graph   |           Yes 14 checks           |       Yes       |         Yes         |  Not yet   |  Not yet   |
 |   3   | 2 DAC             |           Yes 11 checks           |       Yes       |         Yes         |  Not yet   |  Not yet   |
 |   3   | 3 Loop-back       |           Yes 11 checks           |       Yes       |         Yes         |  Not yet   |  Not yet   |
