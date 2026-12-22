@@ -182,11 +182,14 @@ unsigned char dirUp   = 1;        /* bounce direction: 1 = right, 0 = left */
  * microseconds between them. MODE and SPEED use different values. */
 static void beep(unsigned char length, unsigned char halfPeriod)
 {
-    unsigned char n;
+    unsigned char n, i;
     for (n = 0; n < length; n++)
     {
         LATD ^= PIEZO;
-        __delay_us(halfPeriod);
+        for (i = halfPeriod / 5; i > 0; i--)
+        {
+            __delay_us(5);
+        }
     }
     LATD &= ~PIEZO;                    /* leave the piezo pin LOW */
 }
@@ -215,7 +218,12 @@ static void nextStep(void)
     }
     else                               /* mode 3: bounce right, then left */
     {
-        if (dirUp)
+        if (pattern == 0)
+        {
+            pattern = 0x01;
+            dirUp = 1;
+        }
+        else if (dirUp)
         {
             pattern = (unsigned char)(pattern << 1);
             if (pattern == 0x80) { dirUp = 0; }    /* reached the top end: turn round */
@@ -223,7 +231,7 @@ static void nextStep(void)
         else
         {
             pattern = (unsigned char)(pattern >> 1);
-            if (pattern == 0)   { pattern = 0x01; dirUp = 1; } /* back to the bottom */
+            if (pattern == 0x01) { dirUp = 1; }    /* back to the bottom */
         }
     }
 }
@@ -291,7 +299,7 @@ void main(void)
         speedWas = speedDown;
 
         ticks++;
-        if (ticks >= stepTicks[speed])
+        if (ticks >= stepTicks[speed] && !(modeDown && speedDown))
         {
             ticks = 0;
             nextStep();
