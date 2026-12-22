@@ -38,11 +38,22 @@ The same rules apply every time:
 
 * **Order three of each chip.** Chips are easy to damage while learning (wrong supply, backwards in the breadboard), and a spare saves waiting a month.
 * **Choose the through-hole package** (named SPDIP, PDIP or DIP in the part number's suffix). Surface-mount packages cannot be used on a breadboard.
-* **Use the exact part number** from the month's page. Near-identical part numbers can be a different package or a different supply voltage.
+* **Use the exact part number** from the month's page where possible, but see below for safe substitutions if a variant is out of stock.
 * **Check Microchip's current sample rules** (limits per part, per order and per account, and which countries and email addresses qualify) before you order. They change over time.
 * **If a chip is out of stock or your order is declined,** report it, so the page can be corrected for everyone.
 
 Order the chips for a month **a few weeks before you need them**, since delivery times vary.
+
+#### Understanding Microchip part suffixes and substitutions
+Microchip part numbers follow a standard format: `FAMILY/DEVICE - TEMPERATURE / PACKAGE` (for example, `PIC18F47K42-I/SP` or `MCP23017-E/SP`). If your preferred variant is out of stock when ordering free samples, you can safely substitute using these rules:
+
+* **Temperature grade (`I` vs `E`):** 
+  * **`I` (Industrial):** −40°C to +85°C.
+  * **`E` (Extended):** −40°C to +125°C.
+  * **Substitution:** **`I` and `E` are completely interchangeable** for bench and hobbyist work. An `E` rated chip works identically to an `I` rated chip at room temperature; it simply has a wider certified thermal operating window.
+* **Package type (`SP`, `P`, `PU`):** 
+  * **`SP` (Skinny PDIP, 0.3" width)** and **`P` / `PU` (Standard PDIP, 0.3" or 0.6" width)** are both **through-hole DIP packages** and will plug directly into breadboards (check pin count and width).
+  * **`SO` / `SS` / `ML` / `ST`:** Surface-mount packages (SOIC, SSOP, QFN). **Never substitute** these unless you have a breakout adapter.
 
 ## 3. Buying the small parts
 

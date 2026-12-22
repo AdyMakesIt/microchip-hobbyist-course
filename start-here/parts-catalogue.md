@@ -2,6 +2,8 @@
 
 Every chip and every everyday part in the course, with its specification and links. Chip links open the manufacturer's product page (specifications, datasheet and sample button). If a link has moved, search the part number.
 
+**Part suffixes and substitutions.** Microchip part numbers end in `-temperature/package` (for example `-I/SP` or `-E/SP`). The temperature grade (`I` = Industrial, -40 to +85 C; `E` = Extended, -40 to +125 C) is interchangeable for bench work: an `E` part works the same as an `I` part at room temperature. The package must be through-hole DIP (`SP`, `P` or `PU`) to fit a breadboard; never substitute a surface-mount package (`SO`, `SS`, `ML`, `ST`) without a breakout adapter. See [ordering and budget](02-ordering-and-budget.md#understanding-microchip-part-suffixes-and-substitutions).
+
 ## Chips (free samples)
 
 | Part                                  | Package  | Supply          | What it is                                                                              |                     Used from                      | Links                                                                                                                                           |
