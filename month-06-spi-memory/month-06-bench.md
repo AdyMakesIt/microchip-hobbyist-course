@@ -90,11 +90,11 @@ Page: `month-06-build-3-fast-and-slow.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                                                                                                                                                                              | Confirmed? |
-| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  1  | The **PICkit 3 supports** the PIC18F47K42, PIC16F18446 and PIC24FJ64GA002 in MPLAB X v6.20                                                                                                                                                              |    [ ]     |
-|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, 25LC1024, 23LC1024, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins |    [ ]     |
-| 19  | Month 6: the 25LC1024 and 23LC1024 pin tables (HOLD and WP tied high, CS on PIC pins 11 and 7), the SPI pin-map entries for SCK1/SDO1/SDI1, the 23LC1024 needing its mode register set before use, and the EEPROM write cycle being under 6 ms          |    [ ]     |
+|  #  | Assumption                                                                                                                                                                                                                             | Confirmed? |
+| :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
+|  1  | The PICkit 3 supports the PIC24FJ64GA002 in MPLAB X v6.20.                                                                                                                                                                             |    [ ]     |
+|  2  | Pin numbers for the PIC24FJ64GA002 (28-pin SPDIP), 25LC1024 and 23LC1024 were taken from recalled datasheet tables.                                                                                                                    |    [ ]     |
+|  3  | The 25LC1024 and 23LC1024 pin tables (HOLD and WP tied high, CS on PIC pins 11 and 7), the SPI pin-map entries for SCK1/SDO1/SDI1, the 23LC1024 needing its mode register set before use, and the EEPROM write cycle being under 6 ms. |    [ ]     |
 
 ## Summary
 

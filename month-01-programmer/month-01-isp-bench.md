@@ -90,9 +90,9 @@ Page: `month-01-isp-build-3-program-a-chip.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                           | Confirmed? |
-| :-: | ---------------------------------------------------------------------------------------------------- | :--------: |
-|  7  | ISP: Arduino IDE menu names and messages match the IDE version you install; the ATmega328P pin table |    [ ]     |
+|  #  | Assumption                                                                                       | Confirmed? |
+| :-: | ------------------------------------------------------------------------------------------------ | :--------: |
+|  1  | Arduino IDE menu names and messages match the IDE version you install; the ATmega328P pin table. |    [ ]     |
 
 ## Summary
 

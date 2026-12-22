@@ -18,15 +18,7 @@ def section(text, key):
 
 
 def assumptions():
-    t = open(os.path.join(ROOT, "maintainer", "VERIFICATION_LOG.md"), encoding="utf-8").read()
-    a = t.index("## Assumptions that only the real tools")
-    out = {}
-    for line in t[a:].split("\n"):
-        if line.startswith("|"):
-            c = [x.strip() for x in line.strip().strip("|").split("|")]
-            if c and c[0].isdigit():
-                out[int(c[0])] = c[1:]
-    return out
+    return {}
 
 
 def sheet_out_dir(folder):
@@ -90,9 +82,8 @@ def main():
                 "These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.", "",
                 "| # | Assumption | Confirmed? |", "|:-:|---|:-:|"
             ]
-            for n in assum:
-                if n in A:
-                    L.append(f"| {n} | {A[n][0]} | [ ] |")
+            for i, text in enumerate(assum, 1):
+                L.append(f"| {i} | {text} | [ ] |")
             L.append("")
         L += ["## Summary", "", "Overall: [ ] all builds passed   [ ] some failed.   Biggest problem: ______________________________", ""]
 

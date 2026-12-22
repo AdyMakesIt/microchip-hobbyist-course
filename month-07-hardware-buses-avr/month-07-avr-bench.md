@@ -101,11 +101,11 @@ Page: `month-07-avr-build-3-sixteen-leds.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                                                                                                                                                                              | Confirmed? |
-| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, 25LC1024, 23LC1024, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins |    [ ]     |
-|  6  | The AVR track: the chip's factory fuses give 1 MHz; `-B10` is slow enough for a factory-fresh chip with your USBasp; the USBasp header numbering matches your board; an Uno works as programmer without the reset capacitor                             |    [ ]     |
-| 20  | Month 7: the MCP23008 and MCP23S17 pin tables, TWI address 0x20 and SPI opcode 0x40/0x41 with A2:A0 at 0, the ATmega328P TWI pins PC4/PC5 and SPI pins PB2..PB5, and `TWBR = 0` giving about 62.5 kHz at 1 MHz                                          |    [ ]     |
+|  #  | Assumption                                                                                                                                                                                                    | Confirmed? |
+| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
+|  1  | Pin numbers for the ATmega328P (28-pin PDIP), MCP23008 and MCP23S17 were taken from recalled datasheet tables.                                                                                                |    [ ]     |
+|  2  | The chip's factory fuses give 1 MHz; `-B10` is slow enough for a factory-fresh chip with your USBasp; the USBasp header numbering matches your board; an Uno works as programmer without the reset capacitor. |    [ ]     |
+|  3  | The MCP23008 and MCP23S17 pin tables, TWI address 0x20 and SPI opcode 0x40/0x41 with A2:A0 at 0, the ATmega328P TWI pins PC4/PC5 and SPI pins PB2..PB5, and `TWBR = 0` giving about 62.5 kHz at 1 MHz.        |    [ ]     |
 
 ## Summary
 

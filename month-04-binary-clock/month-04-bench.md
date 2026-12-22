@@ -90,11 +90,12 @@ Page: `month-04-build-3-binary-clock.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                                                                                                 | Confirmed? |
-| :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  1  | The **PICkit 3 supports** the PIC18F47K42, PIC16F18446 and PIC24FJ64GA002 in MPLAB X v6.20                                                                                 |    [ ]     |
-|  9  | Month 4: the MCP7940N register bits (`ST`, `OSCRUN`, `VBATEN`), I2C address 0x6F, crystal load capacitors of about 10 pF, and VBAT tied to ground when there is no battery |    [ ]     |
-| 11  | `__TIME__` is supported by XC8 and returns "hh:mm:ss"                                                                                                                      |    [ ]     |
+|  #  | Assumption                                                                                                                                                         | Confirmed? |
+| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------: |
+|  1  | The PICkit 3 supports the PIC16F18446 in MPLAB X v6.20.                                                                                                            |    [ ]     |
+|  2  | Pin numbers for the PIC16F18446 (20-pin PDIP) and the MCP7940N were taken from recalled datasheet tables.                                                          |    [ ]     |
+|  3  | The MCP7940N register bits (`ST`, `OSCRUN`, `VBATEN`), I2C address 0x6F, crystal load capacitors of about 10 pF, and VBAT tied to ground when there is no battery. |    [ ]     |
+|  4  | `__TIME__` is supported by XC8 and returns "hh:mm:ss".                                                                                                             |    [ ]     |
 
 ## Summary
 

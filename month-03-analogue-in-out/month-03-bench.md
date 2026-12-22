@@ -92,10 +92,12 @@ Page: `month-03-build-3-loopback.md`
 
 These were written from datasheets and published examples, not from a real build. Tick each when you have confirmed it, or note what differs.
 
-|  #  | Assumption                                                                                                                                                                                                                                               | Confirmed? |
-| :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
-|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), MCP23017, MCP3008, 24LC512, 25LC1024, 23LC1024, ATmega328P and PIC24FJ64GA002 (28-pin SPDIP) were taken from recalled datasheet tables; the PIC16F18857 pins are bench-proven for RC0 and the power pins  |    [ ]     |
-|  8  | Month 3: MCP3008 pin table and the 3-byte read; the MCP4822 gain-2x setting gives 1 mV per step; the loop-back test limits (readings rise by at least 60 counts per step; 3.5 V reads 600 to 850 counts) are loose enough for a real 4.5 to 5.5 V supply |    [ ]     |
+|  #  | Assumption                                                                                                                                                                                                                                       | Confirmed? |
+| :-: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------: |
+|  1  | The PICkit 3 supports the PIC18F47K42 in MPLAB X v6.20.                                                                                                                                                                                          |    [ ]     |
+|  2  | Pin numbers for the PIC18F47K42 (40-pin PDIP), the MCP3008 and the MCP4822 were taken from recalled datasheet tables.                                                                                                                            |    [ ]     |
+|  3  | A 600-mil 40-pin DIP straddles an 830-point breadboard with pins in rows d and h.                                                                                                                                                                |    [ ]     |
+|  4  | MCP3008 pin table and the 3-byte read; the MCP4822 gain-2x setting gives 1 mV per step; the loop-back test limits (readings rise by at least 60 counts per step; 3.5 V reads 600 to 850 counts) are loose enough for a real 4.5 to 5.5 V supply. |    [ ]     |
 
 ## Summary
 
