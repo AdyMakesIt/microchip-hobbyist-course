@@ -3,11 +3,11 @@
 A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
 this month with the others:
 
-| File                     | Name                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| project                  | `month-03-analogue-in-out.kicad_pro`                                           |
-| schematic                | `month-03-analogue-in-out.kicad_sch`                                           |
-| PCB (if you make one)    | `month-03-analogue-in-out.kicad_pcb`                                           |
+| File | Name |
+|---|---|
+| project | `month-03-analogue-in-out.kicad_pro` |
+| schematic | `month-03-analogue-in-out.kicad_sch` |
+| PCB (if you make one) | `month-03-analogue-in-out.kicad_pcb` |
 | schematic printed to PDF | `month-03-analogue-in-out-schematic.pdf` (so people can read it without KiCad) |
 
 Tips:

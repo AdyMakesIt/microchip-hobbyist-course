@@ -3,11 +3,11 @@
 A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
 this month with the others:
 
-| File                     | Name                                                                              |
-| ------------------------ | --------------------------------------------------------------------------------- |
-| project                  | `month-07-hardware-buses-avr.kicad_pro`                                           |
-| schematic                | `month-07-hardware-buses-avr.kicad_sch`                                           |
-| PCB (if you make one)    | `month-07-hardware-buses-avr.kicad_pcb`                                           |
+| File | Name |
+|---|---|
+| project | `month-07-hardware-buses-avr.kicad_pro` |
+| schematic | `month-07-hardware-buses-avr.kicad_sch` |
+| PCB (if you make one) | `month-07-hardware-buses-avr.kicad_pcb` |
 | schematic printed to PDF | `month-07-hardware-buses-avr-schematic.pdf` (so people can read it without KiCad) |
 
 Tips:

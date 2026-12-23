@@ -3,11 +3,11 @@
 A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
 this month with the others:
 
-| File                     | Name                                                                                   |
-| ------------------------ | -------------------------------------------------------------------------------------- |
-| project                  | `month-02-workshop-command-centre.kicad_pro`                                           |
-| schematic                | `month-02-workshop-command-centre.kicad_sch`                                           |
-| PCB (if you make one)    | `month-02-workshop-command-centre.kicad_pcb`                                           |
+| File | Name |
+|---|---|
+| project | `month-02-workshop-command-centre.kicad_pro` |
+| schematic | `month-02-workshop-command-centre.kicad_sch` |
+| PCB (if you make one) | `month-02-workshop-command-centre.kicad_pcb` |
 | schematic printed to PDF | `month-02-workshop-command-centre-schematic.pdf` (so people can read it without KiCad) |
 
 Tips:
