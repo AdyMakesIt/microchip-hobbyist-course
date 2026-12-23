@@ -43,3 +43,6 @@ working/
 test_noisy.py
 AGENTS.md
 PROFILE.md
+
+# MPLAB X Private files (recursive)
+**/nbproject/private/
