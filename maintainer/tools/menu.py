@@ -277,7 +277,15 @@ ACTIONS = [
         "hint": "Read-only PASS/FAIL for every build; flags: --id, --verbose, --pins U1",
         "script": "circuit_status.py",
         "cwd": ROOT,
-    },]
+    },
+    {
+        "key": "13",
+        "label": "Generate KiCad schematics & PCBs (generate_kicad.py)",
+        "hint": "Creates .kicad_sch and .kicad_pcb for every month; never overwrites without --force",
+        "script": "generate_kicad.py",
+        "cwd": ROOT,
+    },
+]
 
 
 def execute_action(action, extra_args):
