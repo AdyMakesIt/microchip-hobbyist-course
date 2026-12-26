@@ -27,7 +27,7 @@
 				(effects
 					(font
 						(size 1.524 1.524))))
-			(property "Footprint" "PDIP8_300MC_MCH"
+			(property "Footprint" "AMI_Microchip:PDIP8_300MC_MCH"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -217,7 +217,7 @@
 				(effects
 					(font
 						(size 1.524 1.524))))
-			(property "Footprint" "SPDIP28_300MC_MCH"
+			(property "Footprint" "AMI_Microchip:SPDIP28_300MC_MCH"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1454,7 +1454,7 @@
 	)
 	(symbol
 		(lib_id "AMI_Microchip:PIC24FJ64GA002-I/SP")
-		(at 330 40 0)
+		(at 90.0 40.0 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1465,7 +1465,7 @@
 		(fields_autoplaced yes)
 		(uuid "8a381d78-3d49-5f5b-a4c9-f9773cf7bb2e")
 		(property "Reference" "U1"
-			(at 417.63 29.84 0)
+			(at 177.63 29.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1475,7 +1475,7 @@
 			)
 		)
 		(property "Value" "PIC24FJ64GA002-I/SP"
-			(at 417.63 32.38 0)
+			(at 177.63 32.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1484,8 +1484,8 @@
 				)
 			)
 		)
-		(property "Footprint" "SPDIP28_300MC_MCH"
-			(at 330.0 40.0 0)
+		(property "Footprint" "AMI_Microchip:SPDIP28_300MC_MCH"
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1497,7 +1497,7 @@
 			)
 		)
 		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/39881e.pdf"
-			(at 330.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1509,7 +1509,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1520,7 +1520,7 @@
 			)
 		)
 		(property "ki_keywords" "PIC24FJ64GA002-I/SP"
-			(at 330.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1531,7 +1531,7 @@
 			)
 		)
 		(property "ki_fp_filters" "SPDIP28_300MC_MCH"
-			(at 330.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1634,9 +1634,51 @@
 			)
 		)
 	)
+	(global_label "MCLR"
+		(shape output)
+		(at 95.00 40.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1587cb2a-7ca9-55ba-a5b3-a1ba52ed37e2")
+	)
+	(global_label "BTN"
+		(shape output)
+		(at 95.00 45.08 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e702c443-1f0b-5071-94c4-77aad7fa2f44")
+	)
+	(global_label "PGD"
+		(shape output)
+		(at 95.00 47.62 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ce6c557e-4cc1-5c6d-9d25-61a60a8da2ef")
+	)
+	(global_label "PGC"
+		(shape output)
+		(at 95.00 50.16 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9d15d65a-95f0-5eb6-8d81-d5f69739c4fe")
+	)
+	(global_label "SCL"
+		(shape input)
+		(at 260.26 67.94 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "67e604a4-7eeb-5fac-9f4d-7b14386aae60")
+	)
+	(global_label "SDA"
+		(shape input)
+		(at 260.26 65.40 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "2eb3e4cb-c552-56c6-8c23-de8381ea7851")
+	)
 	(symbol
 		(lib_id "AMI_Microchip:24LC512-I/P")
-		(at 330 760 0)
+		(at 90.0 110.0 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1647,7 +1689,7 @@
 		(fields_autoplaced yes)
 		(uuid "a59dabbf-693a-52ed-9e3f-f79368f4f654")
 		(property "Reference" "U2"
-			(at 357.94 749.84 0)
+			(at 117.94 99.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1657,7 +1699,7 @@
 			)
 		)
 		(property "Value" "24LC512-I/P"
-			(at 357.94 752.38 0)
+			(at 117.94 102.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1666,8 +1708,8 @@
 				)
 			)
 		)
-		(property "Footprint" "PDIP8_300MC_MCH"
-			(at 330.0 760.0 0)
+		(property "Footprint" "AMI_Microchip:PDIP8_300MC_MCH"
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1679,7 +1721,7 @@
 			)
 		)
 		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA512-24LC512-24FC512-512-Kbit-I2C-Serial-EEPROM-DS20001754.pdf"
-			(at 330.0 760.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1691,7 +1733,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.0 760.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1702,7 +1744,7 @@
 			)
 		)
 		(property "ki_keywords" "24LC512-I/P"
-			(at 330.0 760.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1713,7 +1755,7 @@
 			)
 		)
 		(property "ki_fp_filters" "PDIP8_300MC_MCH"
-			(at 330.0 760.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1755,6 +1797,20 @@
 				)
 			)
 		)
+	)
+	(global_label "SDA"
+		(shape input)
+		(at 140.88 117.62 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "6b094dd9-ebf8-5f4b-8687-de6e2754980a")
+	)
+	(global_label "SCL"
+		(shape input)
+		(at 140.88 115.08 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e65da1fc-8888-54c6-9535-c4734f529357")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x03_Odd_Even")
@@ -1869,6 +1925,27 @@
 				)
 			)
 		)
+	)
+	(global_label "MCLR"
+		(shape output)
+		(at 20.73 62.54 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b5b3aecf-8ee3-5b5f-bccf-7f2621f5cd57")
+	)
+	(global_label "PGD"
+		(shape output)
+		(at 25.81 60.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1d653437-98a8-5e85-a1cf-3b2916f27da6")
+	)
+	(global_label "PGC"
+		(shape output)
+		(at 20.73 57.46 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "fcc2f9ed-f0c0-578f-b16b-ba1b2c1d27ca")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4612,7 +4689,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 5.0 60 270)
+		(at 75.0 40.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4621,9 +4698,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f0241d1e-db36-5589-aee8-9ba9183401e5")
+		(uuid "359d498b-ed14-5936-9797-1bb7086dce6f")
 		(property "Reference" "#PWR0"
-			(at 5.0 63.81 270)
+			(at 75.0 43.81 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4634,7 +4711,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 5.0 56.444 270)
+			(at 75.0 36.444 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4644,7 +4721,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 5.0 60.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4655,7 +4732,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 5.0 60.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4666,7 +4743,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 5.0 60.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4677,7 +4754,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 5.0 60.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4688,7 +4765,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9ef6ff7-1e74-54ca-aeb9-047cfcb97efe")
+			(uuid "398a3a8b-a541-5f05-bf24-c0777eec20c4")
 		)
 		(instances
 			(project "month-05-sixteen-bit-and-memory"
@@ -4701,7 +4778,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.0 60 270)
+		(at 105.0 40.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4710,9 +4787,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c76bc689-075a-5b31-86f4-7e38207f7e5c")
+		(uuid "3e3875d6-3c69-55f6-ba85-5961b8682289")
 		(property "Reference" "#PWR1"
-			(at 35.0 66.35 270)
+			(at 105.0 46.35 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4723,7 +4800,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.0 63.81 270)
+			(at 105.0 43.81 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4733,7 +4810,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.0 60.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4744,7 +4821,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.0 60.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4755,7 +4832,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 35.0 60.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4766,7 +4843,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 35.0 60.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4777,7 +4854,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d85a8655-bed9-54ad-8b76-7d091a11cc89")
+			(uuid "c2110b80-2648-5084-bda7-39ed817ba1e6")
 		)
 		(instances
 			(project "month-05-sixteen-bit-and-memory"
@@ -4790,7 +4867,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 315.0 40 270)
+		(at 75.0 110.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4799,9 +4876,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "82da000b-5cf5-53ae-af26-5d3f5dee4b86")
+		(uuid "34393ad9-bc84-5eb6-a813-cd93e2c6b456")
 		(property "Reference" "#PWR2"
-			(at 315.0 43.81 270)
+			(at 75.0 113.81 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4812,7 +4889,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 315.0 36.444 270)
+			(at 75.0 106.444 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4822,7 +4899,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 315.0 40.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4833,7 +4910,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 315.0 40.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4844,7 +4921,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 315.0 40.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4855,7 +4932,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 315.0 40.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4866,7 +4943,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a685d00-35fb-544d-92a2-1745abe347fa")
+			(uuid "53618230-8314-5259-bc6c-c7ad0cba544a")
 		)
 		(instances
 			(project "month-05-sixteen-bit-and-memory"
@@ -4879,7 +4956,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 345.0 40 270)
+		(at 105.0 110.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4888,9 +4965,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5f0b2777-f8d2-5f2f-a721-62a34948018f")
+		(uuid "8cf4a35d-51a1-59fe-a1b6-648a9faa8db4")
 		(property "Reference" "#PWR3"
-			(at 345.0 46.35 270)
+			(at 105.0 116.35 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4901,7 +4978,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 345.0 43.81 270)
+			(at 105.0 113.81 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4911,7 +4988,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 345.0 40.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4922,7 +4999,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 345.0 40.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4933,7 +5010,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 345.0 40.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4944,7 +5021,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 345.0 40.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4955,190 +5032,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcf0e81a-c1e1-58c7-9b3c-907a3728c52e")
+			(uuid "0a0a60ab-c4af-5e07-8b19-2c1723657690")
 		)
 		(instances
 			(project "month-05-sixteen-bit-and-memory"
 				(path "/eece7863-91d6-5889-9571-a5baec1971f1"
 					(reference "#PWR3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 315.0 760 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1e4fd21c-7fa7-588a-90cc-be5ec0317c33")
-		(property "Reference" "#PWR4"
-			(at 315.0 763.81 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 315.0 756.444 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 315.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 315.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 315.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 315.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "98877b31-0cba-5765-8c6d-96e4106b416d")
-		)
-		(instances
-			(project "month-05-sixteen-bit-and-memory"
-				(path "/eece7863-91d6-5889-9571-a5baec1971f1"
-					(reference "#PWR4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 345.0 760 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "50bf37b1-e827-51d2-831e-55ccaf0a1656")
-		(property "Reference" "#PWR5"
-			(at 345.0 766.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 345.0 763.81 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 345.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 345.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 345.0 760.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c9666b83-3751-50ed-a9cb-97766d794f9d")
-		)
-		(instances
-			(project "month-05-sixteen-bit-and-memory"
-				(path "/eece7863-91d6-5889-9571-a5baec1971f1"
-					(reference "#PWR5")
 					(unit 1)
 				)
 			)

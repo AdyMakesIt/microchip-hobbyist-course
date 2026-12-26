@@ -27,7 +27,7 @@
 				(effects
 					(font
 						(size 1.524 1.524))))
-			(property "Footprint" "28P3_ATM"
+			(property "Footprint" "AMI_Microchip:28P3_ATM"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1470,7 +1470,7 @@
 	)
 	(symbol
 		(lib_id "AMI_Microchip:ATMEGA328P-PU")
-		(at 470 40 0)
+		(at 90.0 40.0 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1481,7 +1481,7 @@
 		(fields_autoplaced yes)
 		(uuid "360741d1-6869-5d6b-83ba-f879c7476e0a")
 		(property "Reference" "U1"
-			(at 530.96 29.84 0)
+			(at 150.96 29.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1491,7 +1491,7 @@
 			)
 		)
 		(property "Value" "ATmega328P-PU"
-			(at 530.96 32.38 0)
+			(at 150.96 32.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1500,8 +1500,8 @@
 				)
 			)
 		)
-		(property "Footprint" "28P3_ATM"
-			(at 470.0 40.0 0)
+		(property "Footprint" "AMI_Microchip:28P3_ATM"
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1513,7 +1513,7 @@
 			)
 		)
 		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
-			(at 470.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1525,7 +1525,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 470.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1536,7 +1536,7 @@
 			)
 		)
 		(property "ki_keywords" "ATMEGA328P-PU"
-			(at 470.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1547,7 +1547,7 @@
 			)
 		)
 		(property "ki_fp_filters" "28P3_ATM"
-			(at 470.0 40.0 0)
+			(at 90.0 40.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1650,9 +1650,72 @@
 			)
 		)
 	)
+	(global_label "RESET"
+		(shape output)
+		(at 95.00 40.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1bfca044-b482-52f4-a7b7-cf892dc6fd88")
+	)
+	(global_label "TO_RXD"
+		(shape output)
+		(at 95.00 42.54 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "25e7c960-8d8e-58e3-b70e-1d073b963f5b")
+	)
+	(global_label "FROM_TXD"
+		(shape output)
+		(at 95.00 45.08 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ad8d3839-bd91-57af-b589-4526ac7aa899")
+	)
+	(global_label "XTAL1"
+		(shape output)
+		(at 95.00 60.32 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b1eab460-491f-58e9-9bec-8848eb654544")
+	)
+	(global_label "XTAL2"
+		(shape output)
+		(at 95.00 62.86 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9b395d31-a9ab-5f0b-90fe-c2f23f85ac0c")
+	)
+	(global_label "TRESET"
+		(shape input)
+		(at 206.92 70.48 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "8d5c664e-ab14-5472-9180-6cf74d921ead")
+	)
+	(global_label "MOSI"
+		(shape input)
+		(at 206.92 67.94 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b31e5c44-5907-5e9e-b08e-0aba86adb93f")
+	)
+	(global_label "MISO"
+		(shape input)
+		(at 206.92 65.40 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "70c9cf1f-2d2b-5e31-92fb-b7a653056990")
+	)
+	(global_label "SCK"
+		(shape input)
+		(at 206.92 62.86 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "774b1f47-b32d-5d35-8602-2e68713af78e")
+	)
 	(symbol
 		(lib_id "AMI_Microchip:ATMEGA328P-PU")
-		(at 470 640 0)
+		(at 90.0 110.0 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1663,7 +1726,7 @@
 		(fields_autoplaced yes)
 		(uuid "20dac1fa-aae2-5619-91ec-b7a2820a75dd")
 		(property "Reference" "U2"
-			(at 530.96 629.84 0)
+			(at 150.96 99.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1673,7 +1736,7 @@
 			)
 		)
 		(property "Value" "ATmega328P-PU"
-			(at 530.96 632.38 0)
+			(at 150.96 102.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1682,8 +1745,8 @@
 				)
 			)
 		)
-		(property "Footprint" "28P3_ATM"
-			(at 470.0 640.0 0)
+		(property "Footprint" "AMI_Microchip:28P3_ATM"
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1695,7 +1758,7 @@
 			)
 		)
 		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
-			(at 470.0 640.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1707,7 +1770,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 470.0 640.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1718,7 +1781,7 @@
 			)
 		)
 		(property "ki_keywords" "ATMEGA328P-PU"
-			(at 470.0 640.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1729,7 +1792,7 @@
 			)
 		)
 		(property "ki_fp_filters" "28P3_ATM"
-			(at 470.0 640.0 0)
+			(at 90.0 110.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1831,6 +1894,48 @@
 				)
 			)
 		)
+	)
+	(global_label "TRESET"
+		(shape output)
+		(at 95.00 110.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1b6e2f92-6214-5761-83fd-e551dc4c3bbd")
+	)
+	(global_label "XTAL1B"
+		(shape output)
+		(at 95.00 130.32 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "aef9bcb6-a351-54ca-b583-fedc6b6aa127")
+	)
+	(global_label "XTAL2B"
+		(shape output)
+		(at 95.00 132.86 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f0bb1252-0033-5477-a7bc-6e7aefe5563a")
+	)
+	(global_label "MOSI"
+		(shape input)
+		(at 206.92 137.94 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "769855c0-ee88-535a-a6f9-2b3a1ff5b10e")
+	)
+	(global_label "MISO"
+		(shape input)
+		(at 206.92 135.40 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "44225116-4e2c-5b59-b5e5-4e560cc2eac0")
+	)
+	(global_label "SCK"
+		(shape input)
+		(at 206.92 132.86 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "4dff8075-9ed6-5fc1-9657-713abe155bbe")
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x04_Socket")
@@ -1950,6 +2055,27 @@
 			)
 		)
 	)
+	(global_label "TO_RXD"
+		(shape output)
+		(at 20.73 40.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9f0991fb-255d-57d6-9b51-0a247175371e")
+	)
+	(global_label "FROM_TXD"
+		(shape output)
+		(at 20.73 37.46 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ad583f08-a53c-5d62-9d28-e40bd4533b60")
+	)
+	(global_label "RESET"
+		(shape output)
+		(at 20.73 34.92 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "09576c1e-568d-5332-b83f-e2b9e8fa8e51")
+	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x03_Odd_Even")
 		(at 20 330 0)
@@ -2063,6 +2189,34 @@
 				)
 			)
 		)
+	)
+	(global_label "MISO"
+		(shape output)
+		(at 20.73 332.54 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ffcfb833-38a6-5e86-9b7d-b5ccd1be5bb2")
+	)
+	(global_label "SCK"
+		(shape output)
+		(at 20.73 330.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "8a1148d3-5924-5338-b70f-de3f089de466")
+	)
+	(global_label "MOSI"
+		(shape output)
+		(at 25.81 330.00 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f8ba7b69-3b7e-5000-a6ce-33d011b5e5dd")
+	)
+	(global_label "RESET"
+		(shape output)
+		(at 20.73 327.46 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "19b24cf6-a6c4-5ad6-9fcb-31109edf569e")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4252,7 +4406,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 5.0 40 270)
+		(at 75.0 40.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4261,9 +4415,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "790193bf-38a0-5865-938b-bb46439ac0d6")
+		(uuid "b143be80-2b10-5598-a514-a1376fc3e9b9")
 		(property "Reference" "#PWR0"
-			(at 5.0 43.81 270)
+			(at 75.0 43.81 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4274,7 +4428,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 5.0 36.444 270)
+			(at 75.0 36.444 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4284,7 +4438,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 5.0 40.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4295,7 +4449,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 5.0 40.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4306,7 +4460,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 5.0 40.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4317,7 +4471,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 5.0 40.0 270)
+			(at 75.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4328,7 +4482,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcc0cfdc-b699-536e-9423-0f01df136dfc")
+			(uuid "0718279c-3ad0-5137-a9f3-89f14600b924")
 		)
 		(instances
 			(project "month-01-isp-programmer"
@@ -4341,7 +4495,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.0 40 270)
+		(at 105.0 40.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4350,9 +4504,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "9f920fd9-12ee-5b2f-9c80-1bd195a98678")
+		(uuid "126ccf6f-c21c-5646-8bc5-84a3687f2db3")
 		(property "Reference" "#PWR1"
-			(at 35.0 46.35 270)
+			(at 105.0 46.35 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4363,7 +4517,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.0 43.81 270)
+			(at 105.0 43.81 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4373,7 +4527,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.0 40.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4384,7 +4538,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.0 40.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4395,7 +4549,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 35.0 40.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4406,7 +4560,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 35.0 40.0 270)
+			(at 105.0 40.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4417,7 +4571,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bad3c387-c28c-53bc-a445-aec0993abcbf")
+			(uuid "da45b67a-ffe2-549b-af03-f96ea22f99b5")
 		)
 		(instances
 			(project "month-01-isp-programmer"
@@ -4430,7 +4584,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 5.0 330 270)
+		(at 75.0 110.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4439,9 +4593,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b36b086e-a2ef-58c7-a6e8-f8924567ff38")
+		(uuid "5ddea83b-83e7-5f31-9dcd-d9a77b70bd9e")
 		(property "Reference" "#PWR2"
-			(at 5.0 333.81 270)
+			(at 75.0 113.81 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4452,7 +4606,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 5.0 326.444 270)
+			(at 75.0 106.444 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4462,7 +4616,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 5.0 330.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4473,7 +4627,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 5.0 330.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4484,7 +4638,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 5.0 330.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4495,7 +4649,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 5.0 330.0 270)
+			(at 75.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4506,7 +4660,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed6ac8c8-725c-5b68-9255-532e8ee9125f")
+			(uuid "7839f0a3-8381-56e8-8e84-6535e9a870b7")
 		)
 		(instances
 			(project "month-01-isp-programmer"
@@ -4519,7 +4673,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.0 330 270)
+		(at 105.0 110.0 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4528,9 +4682,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2e6f6bd0-4698-55c3-b65e-b8f2a21790b6")
+		(uuid "07295edb-e3c6-5568-b8f6-24a75c945a51")
 		(property "Reference" "#PWR3"
-			(at 35.0 336.35 270)
+			(at 105.0 116.35 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4541,7 +4695,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.0 333.81 270)
+			(at 105.0 113.81 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4551,7 +4705,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.0 330.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4562,7 +4716,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.0 330.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4573,7 +4727,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 35.0 330.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4584,7 +4738,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 35.0 330.0 270)
+			(at 105.0 110.0 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4595,368 +4749,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "63172894-269e-512e-b679-5c6918684000")
+			(uuid "734e1106-3167-5189-b340-ff2e0b5e2d1f")
 		)
 		(instances
 			(project "month-01-isp-programmer"
 				(path "/3c2c973f-170b-5c30-8f9b-917cf6ba6bde"
 					(reference "#PWR3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 455.0 40 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "031cd762-5e5a-5481-906a-45f038abdf92")
-		(property "Reference" "#PWR4"
-			(at 455.0 43.81 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 455.0 36.444 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 455.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 455.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 455.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 455.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "341853ad-4a15-50c4-b980-9505148105a9")
-		)
-		(instances
-			(project "month-01-isp-programmer"
-				(path "/3c2c973f-170b-5c30-8f9b-917cf6ba6bde"
-					(reference "#PWR4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 485.0 40 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "cba41a62-b719-5114-b4b7-8f1f951af65c")
-		(property "Reference" "#PWR5"
-			(at 485.0 46.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 485.0 43.81 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 485.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 485.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 485.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 485.0 40.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bf488fdb-d9d8-5cf4-98cd-290538f1b4ae")
-		)
-		(instances
-			(project "month-01-isp-programmer"
-				(path "/3c2c973f-170b-5c30-8f9b-917cf6ba6bde"
-					(reference "#PWR5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 455.0 640 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "cf0351d3-8bf5-598d-a43f-c020e735f9da")
-		(property "Reference" "#PWR6"
-			(at 455.0 643.81 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 455.0 636.444 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 455.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 455.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"+5V\\"
-			(at 455.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 455.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9ed5ffd2-a8e7-565d-a2a7-741b48917e3e")
-		)
-		(instances
-			(project "month-01-isp-programmer"
-				(path "/3c2c973f-170b-5c30-8f9b-917cf6ba6bde"
-					(reference "#PWR6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 485.0 640 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "79759b08-ae94-5a19-8367-c6c8a654c129")
-		(property "Reference" "#PWR7"
-			(at 485.0 646.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 485.0 643.81 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 485.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 485.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 485.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 485.0 640.0 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9fb53ef5-a25b-5262-8b2b-7ec245e1a282")
-		)
-		(instances
-			(project "month-01-isp-programmer"
-				(path "/3c2c973f-170b-5c30-8f9b-917cf6ba6bde"
-					(reference "#PWR7")
 					(unit 1)
 				)
 			)

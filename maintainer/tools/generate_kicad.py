@@ -179,6 +179,50 @@ def def_font(node, prop_name):
 
 
 def def_pins(node):
+    # Legacy: returns list of pin numbers (strings)
+    # New: use def_pin_geos for geometry
+    pins = []
+    def walk(n):
+        if isinstance(n, list):
+            if n and n[0] == "pin" and len(n) > 2:
+                for c in n:
+                    if isinstance(c, list) and c[0] == "number":
+                        pins.append(c[1].strip('"'))
+                return
+            for c in n:
+                walk(c)
+    walk(node)
+    return pins
+
+def def_pin_geos(node):
+    """Return a dict mapping pin number string to (at_x, at_y, angle, length)."""
+    geos = {}
+    def walk(n):
+        if isinstance(n, list):
+            if n and n[0] == "pin" and len(n) > 2:
+                number = None
+                at = (0.0, 0.0, 0.0)
+                length = 0.0
+                for c in n:
+                    if isinstance(c, list):
+                        if c[0] == "number":
+                            number = c[1].strip('"')
+                        elif c[0] == "at":
+                            # at may have 3 or 4 entries (x y angle?)
+                            x = float(c[1])
+                            y = float(c[2])
+                            ang = float(c[3]) if len(c) > 3 else 0.0
+                            at = (x, y, ang)
+                        elif c[0] == "length":
+                            length = float(c[1])
+                if number is not None:
+                    geos[number] = (at[0], at[1], at[2], length)
+                return
+            for c in n:
+                walk(c)
+    walk(node)
+    return geos
+
     pins = []
 
     def walk(n):
@@ -399,15 +443,102 @@ def generate_project(circuit_info, out_root, libs, force=False):
             '\t(paper "A4")',
         ] + lib_symbol_lines
 
+        # Map pins to named nets for label generation
+        net_map = {}
+        for ch in c.chains:
+            # chains can start with ('NET', name) and connect to pins,
+            # or start with (ref, pin) and connect to 'NET:name'
+            if isinstance(ch.start, tuple) and ch.start[0] == 'NET':
+                net_name = ch.start[1]
+                for e in ch.elems:
+                    if isinstance(e, tuple) and len(e) == 2:
+                        net_map[(e[0], str(e[1]))] = net_name
+            elif isinstance(ch.start, tuple) and len(ch.start) == 2:
+                for e in ch.elems:
+                    if isinstance(e, str) and e.startswith('NET:'):
+                        net_map[(ch.start[0], str(ch.start[1]))] = e.split(':')[1]
+
+        # Determine layout position on A4 sheet (297 x 210 mm)
+        # Place connectors on the left (x = 30), ICs in columns/rows starting at x = 90, y = 40
+        # Passives placed on the right or bottom
+        # Let's assign deterministic positions per IC ref or index
+        ic_list = sorted([r for r, i in c.ics.items() if not getattr(i, 'connector', False)])
+        conn_list = sorted([r for r, i in c.ics.items() if getattr(i, 'connector', False)])
+
+        # Calculate layout positions
+        ic_positions = {}
+        for idx, r in enumerate(ic_list):
+            # stack vertically or in a 2-column grid if > 2 ICs
+            if len(ic_list) <= 2:
+                ic_positions[r] = (90.0, 40.0 + idx * 70.0)
+            elif len(ic_list) == 3:
+                if idx < 2:
+                    ic_positions[r] = (90.0, 30.0 + idx * 75.0)
+                else:
+                    ic_positions[r] = (175.0, 30.0) # third IC to the right
+            else: # 4 ICs
+                col = idx % 2
+                row = idx // 2
+                ic_positions[r] = (80.0 + col * 85.0, 30.0 + row * 70.0)
+
+        conn_positions = {}
+        for idx, r in enumerate(conn_list):
+            conn_positions[r] = (25.0, 40.0 + idx * 80.0)
+
         # Place ICs
+        project = slug  # For UUID generation
         for ref, ic in sorted(c.ics.items()):
             if getattr(ic, "connector", False):
                 continue
             cache_name, _ = libs.ic(ic.part)
-            sym_uuid = det_uuid(slug, ref)
-            sx, sy = ic.at
+            sym_uuid = det_uuid(project, ref)
+            sx, sy = ic_positions[ref]
             value = ic.part.split()[0]
-            sch_lines += symbol_block(sym_uuid, cache_name, resolved_symbols[cache_name], sx, sy, 0, ref, value, sheet_uuid, slug)
+            sch_lines += symbol_block(sym_uuid, cache_name, resolved_symbols[cache_name], sx, sy, 0, ref, value, sheet_uuid, project)
+
+            # Add global labels for connected nets
+            # Symbol origin (sx, sy). Pin local (px, py).
+            # Pin position (global): x = sx + px, y = sy - py. (Verified from template: U1 at 93.98, 82.55. Pin 1 at 83.82, 82.55)
+            # Pin 1 local x = 83.82 - 93.98 = -10.16. (Wait, schematic pin local coords seem to be just relative to origin)
+            # Let's use simple sx + px, sy - py as the connection point (tip).
+            pin_geos = def_pin_geos(resolved_symbols[cache_name])
+            for pin_num, (px, py, ang, length) in pin_geos.items():
+                if (ref, pin_num) in net_map:
+                    net_name = net_map[(ref, pin_num)]
+                    shape = "input" if not ic.connector else "output"
+                    # Correct tip coordinate: connection is exactly at pin point
+                    # Pin point is (sx + px, sy - py)
+                    tip_x = sx + px
+                    tip_y = sy - py
+                    
+                    # Offset the label outward based on pin direction (ang)
+                    offset = 5.0  # mm outward - increased to avoid overlap
+                    # Pin direction (ang) in symbol local coords: 0 is right, 180 is left.
+                    # This corresponds to direction on the sheet.
+                    label_y = tip_y
+                    if ang == 0: # Pin on right side, points right
+                        label_x = tip_x + offset
+                        rot = 0
+                        shape = "output" # For IC pins, this is weird? No, shape is based on function.
+                    elif ang == 180: # Pin on left side, points left
+                        label_x = tip_x - offset
+                        rot = 180
+                        shape = "input"
+                    else: # Need to handle 90/270 for top/bottom pins
+                        # Let's stick to simple horizontal for now or extend logic
+                        label_x = tip_x
+                        rot = 0
+                    
+                    sch_lines += [
+                        f"\t(global_label {q(net_name)}",
+                        f"\t\t(shape {shape})",
+                        f"\t\t(at {label_x:.2f} {label_y:.2f} {rot})",
+                        "\t\t(fields_autoplaced yes)",
+                        "\t\t(effects (font (size 1.27 1.27)))",
+                        f"\t\t(uuid {q(det_uuid(project, ref, pin_num, net_name))})",
+                        "\t)",
+                    ]
+
 
         # Place Connectors
         for ref, ic in sorted(c.ics.items()):
@@ -416,6 +547,41 @@ def generate_project(circuit_info, out_root, libs, force=False):
                 sym_uuid = det_uuid(slug, ref)
                 sx, sy = ic.at
                 sch_lines += symbol_block(sym_uuid, lib_id, resolved_symbols[lib_id], sx, sy, 0, ref, ic.part, sheet_uuid, slug)
+
+                # Add global labels for connected nets on connectors
+                pin_geos = def_pin_geos(resolved_symbols[lib_id])
+                for pin_num, (px, py, ang, length) in pin_geos.items():
+                    if (ref, pin_num) in net_map:
+                        net_name = net_map[(ref, pin_num)]
+                        shape = "output" # connectors drive or receive signals
+                        if ang == 0:
+                            tip_x = sx + px + length
+                            tip_y = sy + py
+                        elif ang == 180:
+                            tip_x = sx + px - length
+                            tip_y = sy + py
+                        elif ang == 90:
+                            tip_x = sx + px
+                            tip_y = sy + py - length
+                        elif ang == 270:
+                            tip_x = sx + px
+                            tip_y = sy + py + length
+                        else:
+                            tip_x = sx + px
+                            tip_y = sy + py
+                        offset = 2.0
+                        label_x = tip_x + offset
+                        label_y = tip_y
+                        rot = 0
+                        sch_lines += [
+                            f"\t(global_label {q(net_name)}",
+                            f"\t\t(shape {shape})",
+                            f"\t\t(at {label_x:.2f} {label_y:.2f} {rot})",
+                            "\t\t(fields_autoplaced yes)",
+                            "\t\t(effects (font (size 1.27 1.27)))",
+                            f"\t\t(uuid {q(det_uuid(project, ref, pin_num, net_name))})",
+                            "\t)",
+                        ]
 
         # Place Passives & Switches on a grid
         x_pos, y_pos, idx = 40.0, 140.0, 0
@@ -433,7 +599,8 @@ def generate_project(circuit_info, out_root, libs, force=False):
         # Place power symbols near each IC
         pwr_idx = 0
         for ref, ic in sorted(c.ics.items()):
-            sx, sy = ic.at
+            if getattr(ic, "connector", False): continue
+            sx, sy = ic_positions[ref]
             for p_id, dx in (("power:+5V", -15.0), ("power:GND", 15.0)):
                 pwr_uuid = det_uuid(slug, f"pwr_{ref}_{pwr_idx}")
                 sch_lines += symbol_block(pwr_uuid, p_id, resolved_symbols[p_id], sx + dx, sy, 270, f"#PWR{pwr_idx}", p_id.split(":")[1], sheet_uuid, slug)
