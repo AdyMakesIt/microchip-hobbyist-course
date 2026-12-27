@@ -33,7 +33,7 @@ CHIPS = {
     # ---- months 7 to 24
     "mcp23s17":     chip("MCP23S17-E/SP", "MCP23S17", "SPDIP-28", "1.8–5.5 V", "16-bit SPI I/O expander"),
     "mcp23008":     chip("MCP23008-E/P", "MCP23008", "PDIP-18", "1.8–5.5 V", "8-bit I2C I/O expander"),
-    "mcp2221a":     chip("MCP2221A-I/P", "MCP2221A", "PDIP-14", "3.0–5.5 V", "USB to UART / I2C / GPIO bridge"),
+    "pic16f1455":   chip("PIC16F1455-I/P", "PIC16F1455", "PDIP-14", "2.3–5.5 V", "8-bit PIC with full-speed USB built in"),
     "pic16f1454":   chip("PIC16F1454-I/P", "PIC16F1454", "PDIP-14", "2.3–5.5 V", "8-bit PIC with full-speed USB built in"),
     "mcp9700a":     chip("MCP9700A-E/TO", "MCP9700A", "TO-92", "2.3–5.5 V", "analogue temperature sensor: 10 mV per °C, 500 mV at 0 °C"),
     "tc74":         chip("TC74A0-5.0VAT", "TC74", "TO-220-5", "4.5–5.5 V", "digital I2C temperature sensor"),
@@ -71,7 +71,7 @@ CHIPS = {
     "mcp3208":      chip("MCP3208-CI/P", "MCP3208", "PDIP-16", "2.7–5.5 V", "8-channel 12-bit SPI ADC"),
     "mcp9701a":     chip("MCP9701A-E/TO", "MCP9701A", "TO-92", "3.1–5.5 V", "analogue temperature sensor with a steeper slope than the MCP9700A"),
     "attiny84a":    chip("ATtiny84A-PU", "ATtiny84A", "PDIP-14", "1.7–5.5 V", "14-pin AVR with more pins than the ATtiny85"),
-    "mcp2200":      chip("MCP2200-I/P", "MCP2200", "PDIP-20", "3.0–5.5 V", "USB to UART bridge"),
+    "mcp2200":      chip("MCP2200-I/SS", "MCP2200", "SSOP-20", "3.0–5.5 V", "USB to UART bridge"),
 }
 CAPSTONE_SHORTLIST = ["mcp23s08", "mcp4261", "mcp3208", "mcp9701a", "attiny84a", "mcp2200"]
 
@@ -156,9 +156,9 @@ PLAN = [
           "The ATmega328P's SPI and TWI hardware; comparing SPI and I2C", ["TWI hello (MCP23008)", "SPI hello (MCP23S17)", "Both: 16 LEDs"],
           ["16-LED bar graph", "Keypad scanner", "A memory-game"],
           {"led": 16, "r680": 16, "r10k": 2, "r4k7": 2, "c100n": 4, "btn": 2, "keypad": 1, "wires": 45, "dupont": 5}, status="built", uses=["atmega328p"]),
-    month(8, "USB two ways", "a USB bridge and native USB", "PC + PIC16F1454, PIC18F47K42", ["mcp2221a", "pic16f1454"],
-          "A USB-to-serial bridge; a PIC with USB built in; the first use of Microchip's code generator (MCC) for a large library",
-          ["USB serial echo (MCP2221A)", "A PC command console", "A native USB device (PIC16F1454)"],
+    month(8, "USB two ways", "write USB firmware: a bridge, then a device", "PC + PIC16F1455, PIC18F47K42", ["pic16f1455", "pic16f1454"],
+          "USB basics; programming the PIC16F1455 with MCC's USB CDC stack as a serial bridge; then native USB on the PIC16F1454",
+          ["USB serial echo (PIC16F1455)", "A PC command console", "A native USB device (PIC16F1454)"],
           ["Serial dashboard of ADC readings", "Set the clock chip from a PC", "A USB HID button box"],
           {"led": 4, "r680": 4, "r10k": 1, "c100n": 3, "c1u": 2, "btn": 1, "usbbrk": 1, "wires": 30, "dupont": 5}, uses=["pic18f47k42"]),
     month(9, "Sensing the world", "analogue and digital temperature sensors", "ATmega328P", ["mcp9700a", "tc74"],
