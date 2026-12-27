@@ -5,6 +5,7 @@ from .month_04 import month_04, MONTH_04_BUILDS
 from .month_05 import month_05, MONTH_05_BUILDS
 from .month_06 import month_06, MONTH_06_BUILDS
 from .month_07 import month_07, MONTH_07_BUILDS
+from .month_08 import month_08, MONTH_08_BUILDS
 
 __all__ = [
     "month_01", "month_01_avr", "month_01_isp",
