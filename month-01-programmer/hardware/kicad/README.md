@@ -3,11 +3,11 @@
 A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
 this month with the others:
 
-| File | Name |
-|---|---|
-| project | `month-01-programmer.kicad_pro` |
-| schematic | `month-01-programmer.kicad_sch` |
-| PCB (if you make one) | `month-01-programmer.kicad_pcb` |
+| File                     | Name                                                                      |
+| ------------------------ | ------------------------------------------------------------------------- |
+| project                  | `month-01-programmer.kicad_pro`                                           |
+| schematic                | `month-01-programmer.kicad_sch`                                           |
+| PCB (if you make one)    | `month-01-programmer.kicad_pcb`                                           |
 | schematic printed to PDF | `month-01-programmer-schematic.pdf` (so people can read it without KiCad) |
 
 Tips:
@@ -17,4 +17,10 @@ Tips:
 * Use the **parts list** in `../exports/` for values and footprints, and the **connection list** to check your wiring.
 * You do not need to keep KiCad backups or caches.
 
-*No schematic has been drawn here yet.*
+**Present in this folder:**
+
+* `month-01-isp-programmer/month-01-isp-programmer.kicad_pcb`
+* `month-01-isp-programmer/month-01-isp-programmer.kicad_pro`
+* `month-01-isp-programmer/month-01-isp-programmer.kicad_sch`
+
+Check the names above against the table: if a KiCad project sits in its own subfolder, say so here so people can find it.

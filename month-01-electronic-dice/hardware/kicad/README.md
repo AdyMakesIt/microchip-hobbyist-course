@@ -3,11 +3,11 @@
 A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
 this month with the others:
 
-| File | Name |
-|---|---|
-| project | `month-01-electronic-dice.kicad_pro` |
-| schematic | `month-01-electronic-dice.kicad_sch` |
-| PCB (if you make one) | `month-01-electronic-dice.kicad_pcb` |
+| File                     | Name                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| project                  | `month-01-electronic-dice.kicad_pro`                                           |
+| schematic                | `month-01-electronic-dice.kicad_sch`                                           |
+| PCB (if you make one)    | `month-01-electronic-dice.kicad_pcb`                                           |
 | schematic printed to PDF | `month-01-electronic-dice-schematic.pdf` (so people can read it without KiCad) |
 
 Tips:
@@ -22,5 +22,8 @@ Tips:
 * `month-01-avr-electronic-dice/month-01-avr-electronic-dice.kicad_pcb`
 * `month-01-avr-electronic-dice/month-01-avr-electronic-dice.kicad_pro`
 * `month-01-avr-electronic-dice/month-01-avr-electronic-dice.kicad_sch`
+* `month-01-pic-electronic-dice/month-01-pic-electronic-dice.kicad_pcb`
+* `month-01-pic-electronic-dice/month-01-pic-electronic-dice.kicad_pro`
+* `month-01-pic-electronic-dice/month-01-pic-electronic-dice.kicad_sch`
 
 Check the names above against the table: if a KiCad project sits in its own subfolder, say so here so people can find it.
