@@ -74,17 +74,15 @@ Month,Type,Item,Part number / specification,Quantity,Package,Link
 7,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,4,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
 7,lab stock,"Jumper wires, male-to-male",assorted lengths,36,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
 7,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
-8,sample (free),MCP2221A-I/P,USB to UART / I2C / GPIO bridge,3,PDIP-14,https://www.microchip.com/en-us/product/MCP2221A
+8,sample (free),PIC16F1455-I/P,8-bit PIC with full-speed USB built in,3,PDIP-14,https://www.microchip.com/en-us/product/PIC16F1455
 8,sample (free),PIC16F1454-I/P,8-bit PIC with full-speed USB built in,3,PDIP-14,https://www.microchip.com/en-us/product/PIC16F1454
 8,lab stock,"LED, 5 mm (any colour)","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",4,,https://www.aliexpress.com/wholesale?SearchText=5mm+LED+assortment+100+colours
 8,lab stock,Resistor 680 Ω,LED resistor at 5 V,4,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
-8,lab stock,Resistor 10 kΩ,reset and button pull-ups,1,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
-8,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,3,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
-8,lab stock,"Capacitor 1 µF, ceramic",reference and regulator capacitor,2,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+1uF
-8,lab stock,"Push button, 6 mm",4-leg tact switch,1,,https://www.aliexpress.com/wholesale?SearchText=6x6mm+tactile+push+button+switch
-8,lab stock,USB socket breakout board,micro-USB or USB-B with 0.1 inch pins,1,,https://www.aliexpress.com/wholesale?SearchText=micro+USB+breakout+board+2.54mm
-8,lab stock,"Jumper wires, male-to-male",assorted lengths,30,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
-8,lab stock,"Dupont leads, female-to-male",programmer leads,5,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
+8,lab stock,Resistor 10 kΩ,reset and button pull-ups,3,,https://www.aliexpress.com/wholesale?SearchText=resistor+kit+1%2F4W+E12+assortment
+8,lab stock,"Capacitor 100 nF, ceramic",decoupling: one next to every chip,4,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+100nF
+8,lab stock,"Capacitor 470 nF, ceramic",VUSB3V3 filter on the USB bridge chip,2,,https://www.aliexpress.com/wholesale?SearchText=ceramic+capacitor+assortment+kit+470nF
+8,lab stock,"Jumper wires, male-to-male",assorted lengths,16,,https://www.aliexpress.com/wholesale?SearchText=jumper+wire+kit+male+to+male+65pcs
+8,lab stock,"Dupont leads, female-to-male",programmer leads,16,,https://www.aliexpress.com/wholesale?SearchText=dupont+wire+female+to+male+20cm
 9,sample (free),MCP9700A-E/TO,"analogue temperature sensor: 10 mV per °C, 500 mV at 0 °C",3,TO-92,https://www.microchip.com/en-us/product/MCP9700A
 9,sample (free),TC74A0-5.0VAT,digital I2C temperature sensor,3,TO-220-5,https://www.microchip.com/en-us/product/TC74
 9,lab stock,"LED, 5 mm (any colour)","forward voltage about 2 V, 20 mA maximum; we run them at about 4 mA",8,,https://www.aliexpress.com/wholesale?SearchText=5mm+LED+assortment+100+colours

@@ -1,0 +1,20 @@
+# KiCad project files: Month 8 (PIC16F1455/PIC16F1454/PIC18F47K42)
+
+A KiCad schematic or PCB for this month can live here. If you draw one, use these names so it is easy to compare
+this month with the others:
+
+| File                     | Name                                                                        |
+| ------------------------ | --------------------------------------------------------------------------- |
+| project                  | `month-08-usb-two-ways.kicad_pro`                                           |
+| schematic                | `month-08-usb-two-ways.kicad_sch`                                           |
+| PCB (if you make one)    | `month-08-usb-two-ways.kicad_pcb`                                           |
+| schematic printed to PDF | `month-08-usb-two-ways-schematic.pdf` (so people can read it without KiCad) |
+
+Tips:
+
+* One project per month. To show which build it matches, add a **field** (for example `Build = 2`), or draw one sheet per build.
+* Use KiCad's standard symbol and footprint libraries. If a part is missing, make it in KiCad's editors and keep the library **in this folder** (`mhc-parts.kicad_sym`, `mhc-parts.pretty/`), so the project opens on any computer.
+* Use the **parts list** in `../exports/` for values and footprints, and the **connection list** to check your wiring.
+* You do not need to keep KiCad backups or caches.
+
+*No schematic has been drawn here yet.*

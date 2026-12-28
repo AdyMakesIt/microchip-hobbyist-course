@@ -1,0 +1,23 @@
+Reference,Value / part,Type,Suggested KiCad footprint (check it matches your part),Added in build
+J1,PICkit 3 ICSP,connector,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,1
+J2,USB-A breakout,connector,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,1
+U2,PIC16F1455-I/P,IC,Package_DIP:DIP-14_W7.62mm,1
+U1,PIC18F47K42-I/P,IC,Package_DIP:DIP-40_W15.24mm,2
+U3,PIC16F1454-I/P,IC,Package_DIP:DIP-14_W7.62mm,3
+C1,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C2,470nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,1
+C3,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
+C4,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2
+C5,100nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,3
+C6,470nF,capacitor,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,3
+D1,green,LED,LED_THT:LED_D5.0mm,1
+D2,green,LED,LED_THT:LED_D5.0mm,2
+D3,red,LED,LED_THT:LED_D5.0mm,2
+D4,red,LED,LED_THT:LED_D5.0mm,3
+R1,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R2,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+R3,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,2
+R4,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,2
+R5,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,2
+R6,10 kΩ,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R7,680 Ω,resistor,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3

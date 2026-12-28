@@ -32,7 +32,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "start-here")
 MONTH_DIRS = month_dirs_from_registry(CIRCUITS)
 RES = {"100 Ω": "r100", "330 Ω": "r330", "680 Ω": "r680", "1 kΩ": "r1k", "4.7 kΩ": "r4k7", "10 kΩ": "r10k", "100 kΩ": "r100k", "120 Ω": "r120"}
-CAP = {"10pF": "c10p", "22pF": "c22p", "100nF": "c100n", "1uF": "c1u", "10uF": "c10u", "100uF": "c100u"}
+CAP = {"10pF": "c10p", "22pF": "c22p", "100nF": "c100n", "470nF": "c470n", "1uF": "c1u", "10uF": "c10u", "100uF": "c100u"}
 XT = {"16MHz": "xtal16m", "32.768kHz": "xtal32k", "8MHz": "xtal8m"}
 
 
