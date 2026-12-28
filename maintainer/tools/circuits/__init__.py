@@ -10,10 +10,10 @@ from .month_08 import month_08, MONTH_08_BUILDS
 __all__ = [
     "month_01", "month_01_avr", "month_01_isp",
     "month_02", "month_03", "month_04", "month_05",
-    "month_06", "month_07",
+    "month_06", "month_07", "month_08",
     "MONTH_01_PIC_BUILDS", "MONTH_01_AVR_BUILDS", "MONTH_01_ISP_BUILDS",
     "MONTH_02_BUILDS", "MONTH_03_BUILDS", "MONTH_04_BUILDS", "MONTH_05_BUILDS",
-    "MONTH_06_BUILDS", "MONTH_07_BUILDS",
+    "MONTH_06_BUILDS", "MONTH_07_BUILDS", "MONTH_08_BUILDS",
     "CIRCUITS",
 ]
 
@@ -221,5 +221,29 @@ CIRCUITS = [
         ],
         "proj_label": "Month 7",
         "compiler": "avr-gcc",
+    },
+    {
+        "id": "month_08",
+        "month": 8,
+        "folder": "month-08-usb-two-ways",
+        "prefix": "month-08-usb",
+        "img_prefix": "month-08-usb-build",
+        "title": "Month 8 (PIC16F1455 USB bridge)",
+        "hw_title": "Month 8 (PIC16F1455/PIC16F1454/PIC18F47K42)",
+        "builds": MONTH_08_BUILDS,
+        "fn": month_08,
+        "sheet_file": "month-08-usb-bench",
+        "sheet_title": "Month 8, USB two ways (PIC16F1455 bridge, then PIC16F1454 device)",
+        "pages": ["month-08-usb-build-1-bridge.md", "month-08-usb-build-2-console.md", "month-08-usb-build-3-native.md"],
+        "tools": "MPLAB X v6.20, XC8, MPLAB Code Configurator (MCC), PICkit 3, multimeter",
+        "assumptions": [
+            "The PICkit 3 supports the PIC16F1455 and PIC16F1454 in MPLAB X v6.20.",
+            "Pin numbers for the PIC16F1455/1454 (14-pin PDIP) and the PIC18F47K42 (40-pin PDIP) were taken from recalled datasheet tables; check each against the datasheet.",
+            "The bridge is programmed with MCC's USB CDC stack (no external crystal: the USB peripheral self-tunes from the host), VUSB3V3 needs its 470 nF capacitor, and USB needs VDD at 5 V (the -I/P parts are the 2.3-5.5 V versions).",
+            "Only one PIC is wired to the PICkit header in any build: two chips sharing MCLR/PGD/PGC would both enter programming mode.",
+        ],
+        "proj_label": "Month 8",
+        "pic_device": "PIC16F1455",
+        "compiler": "XC8",
     },
 ]
