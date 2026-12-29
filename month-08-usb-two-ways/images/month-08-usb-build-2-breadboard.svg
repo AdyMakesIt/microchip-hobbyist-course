@@ -1136,17 +1136,17 @@
 <path d="M 553.0 178.0 L 553.0 175.5 Q 553.0 173.0 555.5 173.0 L 557.5 173.0 Q 562.0 173.0 562.0 168.5 L 562.0 74.5 Q 562.0 70.0 557.5 70.0 L 553.0 70.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
 <path d="M 553.0 178.0 L 553.0 175.5 Q 553.0 173.0 555.5 173.0 L 557.5 173.0 Q 562.0 173.0 562.0 168.5 L 562.0 74.5 Q 562.0 70.0 557.5 70.0 L 553.0 70.0" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="553.0" cy="178.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/><circle cx="553.0" cy="70.0" r="3" fill="#222222" stroke="#fff" stroke-width=".8"/>
-<path d="M 859.0 250.0 L 859.0 254.5 Q 859.0 259.0 854.5 259.0 L 641.0 259.0 Q 634.0 259.0 634.0 252.0 L 634.0 182.5 Q 634.0 178.0 638.5 178.0 L 643.0 178.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 859.0 250.0 L 859.0 254.5 Q 859.0 259.0 854.5 259.0 L 641.0 259.0 Q 634.0 259.0 634.0 252.0 L 634.0 182.5 Q 634.0 178.0 638.5 178.0 L 643.0 178.0" fill="none" stroke="#bcbd22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 859.0 250.0 L 859.0 270.0 Q 859.0 277.0 866.0 277.0 L 912.0 277.0 Q 919.0 277.0 919.0 270.0 L 919.0 122.0 Q 919.0 115.0 912.0 115.0 L 650.0 115.0 Q 643.0 115.0 643.0 122.0 L 643.0 178.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 859.0 250.0 L 859.0 270.0 Q 859.0 277.0 866.0 277.0 L 912.0 277.0 Q 919.0 277.0 919.0 270.0 L 919.0 122.0 Q 919.0 115.0 912.0 115.0 L 650.0 115.0 Q 643.0 115.0 643.0 122.0 L 643.0 178.0" fill="none" stroke="#bcbd22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="859.0" cy="250.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/><circle cx="643.0" cy="178.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/>
-<path d="M 877.0 250.0 L 877.0 252.5 Q 877.0 255.0 874.5 255.0 L 677.0 255.0 Q 670.0 255.0 670.0 248.0 L 670.0 182.5 Q 670.0 178.0 665.5 178.0 L 661.0 178.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 877.0 250.0 L 877.0 252.5 Q 877.0 255.0 874.5 255.0 L 677.0 255.0 Q 670.0 255.0 670.0 248.0 L 670.0 182.5 Q 670.0 178.0 665.5 178.0 L 661.0 178.0" fill="none" stroke="#e377c2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 877.0 250.0 L 877.0 254.5 Q 877.0 259.0 881.5 259.0 L 900.0 259.0 Q 907.0 259.0 907.0 252.0 L 907.0 140.0 Q 907.0 133.0 900.0 133.0 L 668.0 133.0 Q 661.0 133.0 661.0 140.0 L 661.0 178.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 877.0 250.0 L 877.0 254.5 Q 877.0 259.0 881.5 259.0 L 900.0 259.0 Q 907.0 259.0 907.0 252.0 L 907.0 140.0 Q 907.0 133.0 900.0 133.0 L 668.0 133.0 Q 661.0 133.0 661.0 140.0 L 661.0 178.0" fill="none" stroke="#e377c2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="877.0" cy="250.0" r="3" fill="#e377c2" stroke="#fff" stroke-width=".8"/><circle cx="661.0" cy="178.0" r="3" fill="#e377c2" stroke="#fff" stroke-width=".8"/>
 <path d="M 715.0 286.0 L 715.0 290.5 Q 715.0 295.0 719.5 295.0 L 735.0 295.0 Q 742.0 295.0 742.0 288.0 L 742.0 128.5 Q 742.0 124.0 746.5 124.0 L 751.0 124.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
 <path d="M 715.0 286.0 L 715.0 290.5 Q 715.0 295.0 719.5 295.0 L 735.0 295.0 Q 742.0 295.0 742.0 288.0 L 742.0 128.5 Q 742.0 124.0 746.5 124.0 L 751.0 124.0" fill="none" stroke="#17becf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="715.0" cy="286.0" r="3" fill="#17becf" stroke="#fff" stroke-width=".8"/><circle cx="751.0" cy="124.0" r="3" fill="#17becf" stroke="#fff" stroke-width=".8"/>
-<path d="M 733.0 286.0 L 737.5 286.0 Q 742.0 286.0 742.0 281.5 L 742.0 140.0 Q 742.0 133.0 749.0 133.0 L 764.5 133.0 Q 769.0 133.0 769.0 128.5 L 769.0 124.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<path d="M 733.0 286.0 L 737.5 286.0 Q 742.0 286.0 742.0 281.5 L 742.0 140.0 Q 742.0 133.0 749.0 133.0 L 764.5 133.0 Q 769.0 133.0 769.0 128.5 L 769.0 124.0" fill="none" stroke="#bcbd22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 733.0 286.0 L 737.5 286.0 Q 742.0 286.0 742.0 281.5 L 742.0 136.0 Q 742.0 129.0 749.0 129.0 L 766.5 129.0 Q 769.0 129.0 769.0 126.5 L 769.0 124.0" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<path d="M 733.0 286.0 L 737.5 286.0 Q 742.0 286.0 742.0 281.5 L 742.0 136.0 Q 742.0 129.0 749.0 129.0 L 766.5 129.0 Q 769.0 129.0 769.0 126.5 L 769.0 124.0" fill="none" stroke="#bcbd22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="733.0" cy="286.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/><circle cx="769.0" cy="124.0" r="3" fill="#bcbd22" stroke="#fff" stroke-width=".8"/>
 <line x1="787.0" y1="250.0" x2="895.0" y2="196.0" stroke="#9aa0a6" stroke-width="2"/>
 <ellipse cx="841.0" cy="223.0" rx="9.5" ry="8.5" fill="#f2c94c" stroke="#8a6d00"/>
@@ -1271,10 +1271,10 @@
 <text x="1510.0" y="302.5" font-size="7" fill="#d97706" text-anchor="start" font-weight="600">D-</text>
 <text x="1485.0" y="362.0" font-size="7" fill="#666">× = not connected</text>
 <text x="919.5" y="145.0" font-size="9.5" font-weight="bold" fill="#1f77b4" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">RC3</text>
-<text x="746.5" y="253.0" font-size="9.5" font-weight="bold" fill="#bcbd22" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">UART_TX</text>
-<text x="773.5" y="267.0" font-size="9.5" font-weight="bold" fill="#e377c2" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">UART_RX</text>
+<text x="781.0" y="109.0" font-size="9.5" font-weight="bold" fill="#bcbd22" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">UART_TX</text>
+<text x="784.0" y="145.0" font-size="9.5" font-weight="bold" fill="#e377c2" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">UART_RX</text>
 <text x="728.5" y="289.0" font-size="9.5" font-weight="bold" fill="#17becf" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">RD0</text>
-<text x="755.5" y="145.0" font-size="9.5" font-weight="bold" fill="#bcbd22" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">RD1</text>
+<text x="752.8" y="141.0" font-size="9.5" font-weight="bold" fill="#bcbd22" text-anchor="middle" stroke="#fff" stroke-width="2.6" paint-order="stroke">RD1</text>
 <circle cx="877.0" cy="70.0" r="3.4" fill="#2a9d8f" stroke="#fff" stroke-width=".8"/>
 <text transform="translate(872.0,73.0) rotate(-90)" font-size="7.2" font-weight="bold" fill="#2a9d8f" stroke="#fff" stroke-width="2.2" paint-order="stroke">VSS</text>
 <circle cx="967.0" cy="88.0" r="3.4" fill="#7a3fb0" stroke="#fff" stroke-width=".8"/>

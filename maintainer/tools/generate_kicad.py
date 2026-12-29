@@ -77,6 +77,7 @@ CONNECTOR_MAP = {
 IC_ALIASES = {
     "PIC18F47K42-I/P": "PIC18F47K42-E/P",
     "MCP23008-E/SP": "MCP23008-E/P",
+    "PIC16F1455-I/P": "PIC16F1454-I/P",
 }
 
 KICAD_CLI = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
@@ -337,6 +338,7 @@ def generate_project(circuit_info, out_root, libs, force=False):
         "month_05": "month-05-sixteen-bit-and-memory",
         "month_06": "month-06-spi-memory",
         "month_07": "month-07-avr-hardware-buses-avr",
+        "month_08": "month-08-usb-two-ways",
     }
     slug = SLUGS[cid]
 

@@ -184,9 +184,15 @@ def month_08():
     b.lead("J1", 1, "8j", 2, "MCLR", until=2)
     b.lead("J1", 4, "8d", 2, "PGD", until=2)
     b.lead("J1", 5, "9d", 2, "PGC", until=2)
-    # UART crossover
-    b.wire("34f", "22d", 2, "UART_TX")
-    b.wire("35f", "23d", 2, "UART_RX")
+    # UART crossover: both jumpers leave the bridge's bottom pins, run right to
+    # the free corridor past U2 (columns 30-36), rise above the R1 reset pull-up
+    # capsule, cross back left above the chips, then drop straight down onto U1's
+    # two UART pins from above.  TX and RX use separate horizontal lanes so no run
+    # touches either package, a component body, or the other jumper.
+    b.wire("34f", "22d", 2, "UART_TX", lane=0,
+           via=[("34f", 0, 27), ("38g", -12, 9), ("38b", -12, -27), ("22b", 0, -27)])
+    b.wire("35f", "23d", 2, "UART_RX", lane=0,
+           via=[("35f", 0, 9), ("37g", -6, -9), ("37b", -6, -9), ("23b", 0, -9)])
     # Console LEDs
     b.wire("26h", "28a", 2, "RD0")
     b.two("R4", "28d", "28g", 2)
